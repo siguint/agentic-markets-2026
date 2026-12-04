@@ -1,1 +1,374 @@
-[{"project":"Bluefin Perps","date":"2022-12-25","event":"Tracking starts on Arbitrum","link":"https://defillama.com/protocol/bluefin-legacy"},{"project":"Bluefin Perps","date":"2023-10-10","event":"Goes live on Sui","link":"https://defillama.com/protocol/bluefin-legacy"},{"project":"Bluefin Perps","date":"2025-07-18","event":"Bluefin Pro launches on Sui","link":"https://defillama.com/protocol/bluefin-pro"},{"project":"Bluefin Perps","date":"2026-11-26","event":"Shutdown announced","link":"https://x.com/bluefinapp/status/2125928029692002355"},{"project":"Bluefin Perps","date":"2026-12-04","event":"Trading ends at 21:00 UTC; withdrawals stay open for a while","link":"https://x.com/bluefinapp/status/2125928029692002355"},{"project":"Drake Exchange","date":"2026-10-08","event":"Drake reports $120M in cumulative volume","link":"https://x.com/DrakeExchange/status/2108269761700237494"},{"project":"Drake Exchange","date":"2026-11-27","event":"Reduce-only mode starts; no new positions","link":"https://x.com/DrakeExchange/status/2126528750980379031"},{"project":"Drake Exchange","date":"2026-11-28","event":"Wind-down announced","link":"https://x.com/DrakeExchange/status/2126528750980379031"},{"project":"Drake Exchange","date":"2026-12-04","event":"Remaining open positions force-closed","link":"https://x.com/DrakeExchange/status/2126528750980379031"},{"project":"Drake Exchange","date":"2026-12-31","event":"Last day the platform stays online for withdrawals","link":"https://x.com/DrakeExchange/status/2126528750980379031"},{"project":"Ferra Perp","date":"2026-11-30","event":"Ferra announces Perp sunset","link":"https://x.com/ferra_protocol/status/2127424176583749945"},{"project":"Ferra Perp","date":"2026-12-07","event":"Deadline to withdraw from the Perp Vault","link":"https://x.com/ferra_protocol/status/2127424176583749945"},{"project":"ZetaChain L1","date":"2026-09-21","event":"Proposal 68 to move ZETA to Solana passes","link":"https://x.com/ZetaChain/status/2102051386858828263"},{"project":"ZetaChain L1","date":"2026-11-04","event":"Proposal 2 with snapshot and dates goes onchain","link":"https://www.zetachain.com/blog/zeta-moves-to-solana-dec-9"},{"project":"ZetaChain L1","date":"2026-11-07","event":"Proposal 2 passes; Dec 9 confirmed","link":"https://x.com/ZetaChain/status/2119101912180281422"},{"project":"ZetaChain L1","date":"2026-12-09","event":"L1 halts at block 20,755,000; ZETA minted on Solana; claims open","link":"https://hub.zetachain.com/migrate"},{"project":"Abstract","date":"2026-10-06","event":"Abstract announces it is winding down","link":"https://x.com/AbstractChain/status/2107554632675340420"},{"project":"Abstract","date":"2026-12-15","event":"Chain shuts down; unbridged funds become inaccessible","link":"https://x.com/AbstractChain/status/2107554632675340420"},{"project":"Abracadabra","date":"2026-06-02","event":"Snapshot vote on transferring stewardship of Abracadabra and SPELL to a new team","link":"https://snapshot.box/#/s:abracadabrabymerlinthemagician.eth/proposal/0x27be62399e3d209505653f27432d9c65dd6cbe4680f79e574e98c141ffafbfc8"},{"project":"Abracadabra","date":"2026-09-29","event":"First wind-down proposal posted on Snapshot (vote closed Sep 30)","link":"https://snapshot.box/#/s:abracadabrabymerlinthemagician.eth/proposal/0x75596fc0bf2d86573de1754f4c8cf1228a4795ffa48ce47013cedb1daf2ae23e"},{"project":"Abracadabra","date":"2026-10-15","event":"Refined wind-down vote closes with ~396m votes For, above its stated 309m threshold","link":"https://snapshot.box/#/s:abracadabrabymerlinthemagician.eth/proposal/0x917c7a04fc4665028cb2701ab140462096362d22ea91137518f0ab23385776fd"},{"project":"Abracadabra","date":"2026-10-20","event":"Earliest date for the snapshot of MIM balances and cauldron positions","link":"https://snapshot.box/#/s:abracadabrabymerlinthemagician.eth/proposal/0x917c7a04fc4665028cb2701ab140462096362d22ea91137518f0ab23385776fd"},{"project":"Abracadabra","date":"2026-12-15","event":"LayerZero V1 relayer deadline cited for Stargate cauldron collateral","link":"https://snapshot.box/#/s:abracadabrabymerlinthemagician.eth/proposal/0x917c7a04fc4665028cb2701ab140462096362d22ea91137518f0ab23385776fd"},{"project":"DefiTuna","date":"2024-12-01","event":"DefiTuna launches (month only: December 2024)","link":"https://x.com/DeFiTuna/status/2128573541272424675"},{"project":"DefiTuna","date":"2026-12-03","event":"Wind-down announced on X (19:34 UTC)","link":"https://x.com/DeFiTuna/status/2128573541272424675"},{"project":"DefiTuna","date":"2026-12-31","event":"Deadline to withdraw all funds, 15:00 UTC","link":"https://x.com/DeFiTuna/status/2128573541272424675"},{"project":"Neon EVM","date":"2026-09-24","event":"Official docs updated: NeonPass deposits deprecated, withdrawal guide changed","link":"https://github.com/neonlabsorg/neon-evm.docs/commits/main"},{"project":"Neon EVM","date":"2026-10-01","event":"Development, maintenance and team support end","link":"https://www.neonevm.org/"},{"project":"Neon EVM","date":"2026-12-31","event":"Deadline to finish migration and withdrawals","link":"https://www.neonevm.org/"},{"project":"Silicon Network","date":"2026-09-02","event":"Termination notice; bridge deposits stopped and testnet shut down","link":"https://docs.silicon.network/important-service-termination"},{"project":"Silicon Network","date":"2026-12-31","event":"Withdrawal support ends 12:00 UTC+9 (03:00 UTC); explorer shutdown and network termination begin","link":"https://docs.silicon.network/important-service-termination"},{"project":"Pudgy Party","date":"2026-06-12","event":"Pudgy Party announces the wind-down and stops development (22:05 UTC).","link":"https://x.com/PlayPudgyParty/status/2065555998031384917"},{"project":"ICON Network","date":"2026-02-06","event":"Phased halt announced: validator set shrinks, emissions end, and ICX moves to SODA.","link":"https://x.com/sodaholders/status/2019787072957981150"},{"project":"ICON Network","date":"2026-03-26","event":"Planned economic shutdown: ICX emissions and staking rewards stop.","link":"https://x.com/sodaholders/status/2019787072957981150"},{"project":"ICON Network","date":"2026-05-25","event":"Final shutdown date of Dec 31, 2026 announced.","link":"https://www.icon.foundation/blog/2026/final-date-set-for-sodax-migration-icon-network-to-shut-down-end-of-2026"},{"project":"ICON Network","date":"2026-09-25","event":"Migration becomes one-way, ICX to SODA only (help center date; the May blog said Sep 30).","link":"https://support.sodax.com/en/articles/13512386-when-is-the-deadline-to-migrate-icx-to-soda"},{"project":"ICON Network","date":"2026-11-24","event":"Holders told to open a support ticket by Dec 31 to finish pending migrations.","link":"https://x.com/sodaholders/status/2125248124319133723"},{"project":"ICON Network","date":"2026-12-31","event":"ICON Network halts for good. This is the last day to migrate and open a ticket.","link":"https://support.sodax.com/en/articles/13512386-when-is-the-deadline-to-migrate-icx-to-soda"},{"project":"Across Protocol","date":"2026-03-11","event":"Risk Labs posts \"The Bridge Across\" temp check on the forum.","link":"https://forum.across.to/t/the-bridge-across/2097"},{"project":"Across Protocol","date":"2026-09-17","event":"ACX exchange portal goes live and ACX sunset is announced.","link":"https://x.com/AcrossProtocol/status/2100662824460849498"},{"project":"Across Protocol","date":"2027-01-08","event":"Equity applications and USDC request emails close. ACX is deprecated after this date.","link":"https://exchange.across.to/faq"},{"project":"StandX","date":"2026-10-15","event":"Wind-down and DUSD airdrop announced. All yield ends and vault deposits close.","link":"https://x.com/StandX_Official/status/2110613283967230232"},{"project":"StandX","date":"2026-10-20","event":"Perps go reduce-only. New sign-ups and DUSD minting close.","link":"https://x.com/StandX_Official/status/2110613283967230232"},{"project":"StandX","date":"2026-12-31","event":"DUSD airdrop claim closes at 08:00 UTC. Unclaimed amounts are forfeited.","link":"https://x.com/StandX_Official/status/2110613283967230232"},{"project":"StandX","date":"2027-01-15","event":"Remaining positions closed at mark price and vaults settled.","link":"https://x.com/StandX_Official/status/2110613283967230232"},{"project":"StandX","date":"2027-01-31","event":"Last day for withdrawals and DUSD redemption requests. DEX liquidity removed.","link":"https://x.com/StandX_Official/status/2110613283967230232"},{"project":"Angle Protocol","date":"2026-02-26","event":"AIP-112 wind-down vote opens on Snapshot","link":"https://snapshot.org/#/s:anglegovernance.eth/proposal/0x3f5106a7716162204104979d0705b1c7ba0e7a376fd49035fd9acb81634696f7"},{"project":"Angle Protocol","date":"2026-03-02","event":"AIP-112 vote closes and passes","link":"https://snapshot.org/#/s:anglegovernance.eth/proposal/0x3f5106a7716162204104979d0705b1c7ba0e7a376fd49035fd9acb81634696f7"},{"project":"Angle Protocol","date":"2026-03-04","event":"Angle announces the wind-down on X","link":"https://x.com/angleprotocol/status/2029161525580112263"},{"project":"Angle Protocol","date":"2027-03-01","event":"Redemption period ends; leftover reserves later airdropped via Merkl to Ethereum holders","link":"https://x.com/angleprotocol/status/2029161525580112263"},{"project":"Foundation","date":"2026-04-28","event":"Foundation announces it will stay offline for good","link":"https://x.com/foundation/status/2048915859444555950"},{"project":"Foundation","date":"2027-04-27","event":"Foundation's IPFS gateway is maintained until this date","link":"https://x.com/foundation/status/2048915859444555950"},{"project":"Aura Finance","date":"2026-04-09","event":"AIP-78 wind-down vote opens on Snapshot","link":"https://snapshot.org/#/s:aurafinance.eth/proposal/0x7f6c0d5a1577ca02c7cea36c82071bc1f453211279aa4b06887e9743898d241c"},{"project":"Aura Finance","date":"2026-04-12","event":"AIP-78 vote closes and passes","link":"https://snapshot.org/#/s:aurafinance.eth/proposal/0x7f6c0d5a1577ca02c7cea36c82071bc1f453211279aa4b06887e9743898d241c"},{"project":"Aura Finance","date":"2026-05-13","event":"Pools become withdrawal-only; stage 1 AURA redemption opens","link":"https://app.aura.finance"},{"project":"Aura Finance","date":"2026-05-14","event":"Aura announces the wind-down on X","link":"https://x.com/AuraFinance/status/2054904140954849648"},{"project":"Aura Finance","date":"2027-05-10","event":"Stage 1 closes; rAURA and auraBAL redemptions open","link":"https://x.com/AuraFinance/status/2054904140954849648"},{"project":"Polygon zkEVM","date":"2025-06-11","event":"Polygon announces zkEVM Mainnet Beta will be shut down in 2026","link":"https://forum.polygon.technology/t/sunsetting-polygon-zkevm-mainnet-beta-in-2026/21020"},{"project":"Polygon zkEVM","date":"2026-04-22","event":"Final reminder to bridge funds out before July 1","link":"https://forum.polygon.technology/t/polygon-zkevm-mainnet-beta-sunset-claim-your-funds/21856"},{"project":"Polygon zkEVM","date":"2026-07-03","event":"Sequencer stops producing blocks","link":"https://polygon.technology/polygon-zkevm"},{"project":"Polygon zkEVM","date":"2026-07-13","event":"Claims site opens (no earlier than this date)","link":"https://polygon.technology/polygon-zkevm"},{"project":"Polygon zkEVM","date":"2027-12-31","event":"Claims site and Polygon support for recovery end","link":"https://polygon.technology/polygon-zkevm"}]
+[
+ {
+  "project": "Bluefin Perps",
+  "date": "2022-12-25",
+  "event": "Tracking starts on Arbitrum",
+  "link": "https://defillama.com/protocol/bluefin-legacy"
+ },
+ {
+  "project": "Bluefin Perps",
+  "date": "2023-10-10",
+  "event": "Goes live on Sui",
+  "link": "https://defillama.com/protocol/bluefin-legacy"
+ },
+ {
+  "project": "Bluefin Perps",
+  "date": "2025-07-18",
+  "event": "Bluefin Pro launches on Sui",
+  "link": "https://defillama.com/protocol/bluefin-pro"
+ },
+ {
+  "project": "Bluefin Perps",
+  "date": "2026-11-26",
+  "event": "Shutdown announced",
+  "link": "https://x.com/bluefinapp/status/2125928029692002355"
+ },
+ {
+  "project": "Bluefin Perps",
+  "date": "2026-12-04",
+  "event": "Trading ends at 21:00 UTC; withdrawals stay open for a while",
+  "link": "https://x.com/bluefinapp/status/2125928029692002355"
+ },
+ {
+  "project": "Drake Exchange",
+  "date": "2026-10-08",
+  "event": "Drake reports $120M in cumulative volume",
+  "link": "https://x.com/DrakeExchange/status/2108269761700237494"
+ },
+ {
+  "project": "Drake Exchange",
+  "date": "2026-11-27",
+  "event": "Reduce-only mode starts; no new positions",
+  "link": "https://x.com/DrakeExchange/status/2126528750980379031"
+ },
+ {
+  "project": "Drake Exchange",
+  "date": "2026-11-28",
+  "event": "Wind-down announced",
+  "link": "https://x.com/DrakeExchange/status/2126528750980379031"
+ },
+ {
+  "project": "Drake Exchange",
+  "date": "2026-12-04",
+  "event": "Remaining open positions force-closed",
+  "link": "https://x.com/DrakeExchange/status/2126528750980379031"
+ },
+ {
+  "project": "Drake Exchange",
+  "date": "2026-12-31",
+  "event": "Last day the platform stays online for withdrawals",
+  "link": "https://x.com/DrakeExchange/status/2126528750980379031"
+ },
+ {
+  "project": "Ferra Perp",
+  "date": "2026-11-30",
+  "event": "Ferra announces Perp sunset",
+  "link": "https://x.com/ferra_protocol/status/2127424176583749945"
+ },
+ {
+  "project": "Ferra Perp",
+  "date": "2026-12-07",
+  "event": "Deadline to withdraw from the Perp Vault",
+  "link": "https://x.com/ferra_protocol/status/2127424176583749945"
+ },
+ {
+  "project": "ZetaChain L1",
+  "date": "2026-09-21",
+  "event": "Proposal 68 to move ZETA to Solana passes",
+  "link": "https://x.com/ZetaChain/status/2102051386858828263"
+ },
+ {
+  "project": "ZetaChain L1",
+  "date": "2026-11-04",
+  "event": "Proposal 2 with snapshot and dates goes onchain",
+  "link": "https://www.zetachain.com/blog/zeta-moves-to-solana-dec-9"
+ },
+ {
+  "project": "ZetaChain L1",
+  "date": "2026-11-07",
+  "event": "Proposal 2 passes; Dec 9 confirmed",
+  "link": "https://x.com/ZetaChain/status/2119101912180281422"
+ },
+ {
+  "project": "ZetaChain L1",
+  "date": "2026-12-09",
+  "event": "L1 halts at block 20,755,000; ZETA minted on Solana; claims open",
+  "link": "https://hub.zetachain.com/migrate"
+ },
+ {
+  "project": "Abstract",
+  "date": "2026-10-06",
+  "event": "Abstract announces it is winding down",
+  "link": "https://x.com/AbstractChain/status/2107554632675340420"
+ },
+ {
+  "project": "Abstract",
+  "date": "2026-12-15",
+  "event": "Chain shuts down; unbridged funds become inaccessible",
+  "link": "https://x.com/AbstractChain/status/2107554632675340420"
+ },
+ {
+  "project": "Abracadabra",
+  "date": "2026-06-02",
+  "event": "Snapshot vote on transferring stewardship of Abracadabra and SPELL to a new team",
+  "link": "https://snapshot.box/#/s:abracadabrabymerlinthemagician.eth/proposal/0x27be62399e3d209505653f27432d9c65dd6cbe4680f79e574e98c141ffafbfc8"
+ },
+ {
+  "project": "Abracadabra",
+  "date": "2026-09-29",
+  "event": "First wind-down proposal posted on Snapshot (vote closed Sep 30)",
+  "link": "https://snapshot.box/#/s:abracadabrabymerlinthemagician.eth/proposal/0x75596fc0bf2d86573de1754f4c8cf1228a4795ffa48ce47013cedb1daf2ae23e"
+ },
+ {
+  "project": "Abracadabra",
+  "date": "2026-10-15",
+  "event": "Refined wind-down vote closes with ~396m votes For, above its stated 309m threshold",
+  "link": "https://snapshot.box/#/s:abracadabrabymerlinthemagician.eth/proposal/0x917c7a04fc4665028cb2701ab140462096362d22ea91137518f0ab23385776fd"
+ },
+ {
+  "project": "Abracadabra",
+  "date": "2026-10-20",
+  "event": "Earliest date for the snapshot of MIM balances and cauldron positions",
+  "link": "https://snapshot.box/#/s:abracadabrabymerlinthemagician.eth/proposal/0x917c7a04fc4665028cb2701ab140462096362d22ea91137518f0ab23385776fd"
+ },
+ {
+  "project": "Abracadabra",
+  "date": "2026-12-15",
+  "event": "LayerZero V1 relayer deadline cited for Stargate cauldron collateral",
+  "link": "https://snapshot.box/#/s:abracadabrabymerlinthemagician.eth/proposal/0x917c7a04fc4665028cb2701ab140462096362d22ea91137518f0ab23385776fd"
+ },
+ {
+  "project": "DefiTuna",
+  "date": "2024-12-01",
+  "event": "DefiTuna launches (month only: December 2024)",
+  "link": "https://x.com/DeFiTuna/status/2128573541272424675"
+ },
+ {
+  "project": "DefiTuna",
+  "date": "2026-12-03",
+  "event": "Wind-down announced on X (19:34 UTC)",
+  "link": "https://x.com/DeFiTuna/status/2128573541272424675"
+ },
+ {
+  "project": "DefiTuna",
+  "date": "2026-12-31",
+  "event": "Deadline to withdraw all funds, 15:00 UTC",
+  "link": "https://x.com/DeFiTuna/status/2128573541272424675"
+ },
+ {
+  "project": "Neon EVM",
+  "date": "2026-09-24",
+  "event": "Official docs updated: NeonPass deposits deprecated, withdrawal guide changed",
+  "link": "https://github.com/neonlabsorg/neon-evm.docs/commits/main"
+ },
+ {
+  "project": "Neon EVM",
+  "date": "2026-10-01",
+  "event": "Development, maintenance and team support end",
+  "link": "https://www.neonevm.org/"
+ },
+ {
+  "project": "Neon EVM",
+  "date": "2026-12-31",
+  "event": "Deadline to finish migration and withdrawals",
+  "link": "https://www.neonevm.org/"
+ },
+ {
+  "project": "Silicon Network",
+  "date": "2026-09-02",
+  "event": "Termination notice; bridge deposits stopped and testnet shut down",
+  "link": "https://docs.silicon.network/important-service-termination"
+ },
+ {
+  "project": "Silicon Network",
+  "date": "2026-12-31",
+  "event": "Withdrawal support ends 12:00 UTC+9 (03:00 UTC); explorer shutdown and network termination begin",
+  "link": "https://docs.silicon.network/important-service-termination"
+ },
+ {
+  "project": "Pudgy Party",
+  "date": "2026-06-12",
+  "event": "Pudgy Party announces the wind-down and stops development (22:05 UTC).",
+  "link": "https://x.com/PlayPudgyParty/status/2065555998031384917"
+ },
+ {
+  "project": "ICON Network",
+  "date": "2026-02-06",
+  "event": "Phased halt announced: validator set shrinks, emissions end, and ICX moves to SODA.",
+  "link": "https://x.com/sodaholders/status/2019787072957981150"
+ },
+ {
+  "project": "ICON Network",
+  "date": "2026-03-26",
+  "event": "Planned economic shutdown: ICX emissions and staking rewards stop.",
+  "link": "https://x.com/sodaholders/status/2019787072957981150"
+ },
+ {
+  "project": "ICON Network",
+  "date": "2026-05-25",
+  "event": "Final shutdown date of Dec 31, 2026 announced.",
+  "link": "https://www.icon.foundation/blog/2026/final-date-set-for-sodax-migration-icon-network-to-shut-down-end-of-2026"
+ },
+ {
+  "project": "ICON Network",
+  "date": "2026-09-25",
+  "event": "Migration becomes one-way, ICX to SODA only (help center date; the May blog said Sep 30).",
+  "link": "https://support.sodax.com/en/articles/13512386-when-is-the-deadline-to-migrate-icx-to-soda"
+ },
+ {
+  "project": "ICON Network",
+  "date": "2026-11-24",
+  "event": "Holders told to open a support ticket by Dec 31 to finish pending migrations.",
+  "link": "https://x.com/sodaholders/status/2125248124319133723"
+ },
+ {
+  "project": "ICON Network",
+  "date": "2026-12-31",
+  "event": "ICON Network halts for good. This is the last day to migrate and open a ticket.",
+  "link": "https://support.sodax.com/en/articles/13512386-when-is-the-deadline-to-migrate-icx-to-soda"
+ },
+ {
+  "project": "Across Protocol",
+  "date": "2026-03-11",
+  "event": "Risk Labs posts \"The Bridge Across\" temp check on the forum.",
+  "link": "https://forum.across.to/t/the-bridge-across/2097"
+ },
+ {
+  "project": "Across Protocol",
+  "date": "2026-09-17",
+  "event": "ACX exchange portal goes live and ACX sunset is announced.",
+  "link": "https://x.com/AcrossProtocol/status/2100662824460849498"
+ },
+ {
+  "project": "Across Protocol",
+  "date": "2027-01-08",
+  "event": "Equity applications and USDC request emails close. ACX is deprecated after this date.",
+  "link": "https://exchange.across.to/faq"
+ },
+ {
+  "project": "StandX",
+  "date": "2026-10-15",
+  "event": "Wind-down and DUSD airdrop announced. All yield ends and vault deposits close.",
+  "link": "https://x.com/StandX_Official/status/2110613283967230232"
+ },
+ {
+  "project": "StandX",
+  "date": "2026-10-20",
+  "event": "Perps go reduce-only. New sign-ups and DUSD minting close.",
+  "link": "https://x.com/StandX_Official/status/2110613283967230232"
+ },
+ {
+  "project": "StandX",
+  "date": "2026-12-31",
+  "event": "DUSD airdrop claim closes at 08:00 UTC. Unclaimed amounts are forfeited.",
+  "link": "https://x.com/StandX_Official/status/2110613283967230232"
+ },
+ {
+  "project": "StandX",
+  "date": "2027-01-15",
+  "event": "Remaining positions closed at mark price and vaults settled.",
+  "link": "https://x.com/StandX_Official/status/2110613283967230232"
+ },
+ {
+  "project": "StandX",
+  "date": "2027-01-31",
+  "event": "Last day for withdrawals and DUSD redemption requests. DEX liquidity removed.",
+  "link": "https://x.com/StandX_Official/status/2110613283967230232"
+ },
+ {
+  "project": "Angle Protocol",
+  "date": "2026-02-26",
+  "event": "AIP-112 wind-down vote opens on Snapshot",
+  "link": "https://snapshot.org/#/s:anglegovernance.eth/proposal/0x3f5106a7716162204104979d0705b1c7ba0e7a376fd49035fd9acb81634696f7"
+ },
+ {
+  "project": "Angle Protocol",
+  "date": "2026-03-02",
+  "event": "AIP-112 vote closes and passes",
+  "link": "https://snapshot.org/#/s:anglegovernance.eth/proposal/0x3f5106a7716162204104979d0705b1c7ba0e7a376fd49035fd9acb81634696f7"
+ },
+ {
+  "project": "Angle Protocol",
+  "date": "2026-03-04",
+  "event": "Angle announces the wind-down on X",
+  "link": "https://x.com/angleprotocol/status/2029161525580112263"
+ },
+ {
+  "project": "Angle Protocol",
+  "date": "2027-03-01",
+  "event": "Redemption period ends; leftover reserves later airdropped via Merkl to Ethereum holders",
+  "link": "https://x.com/angleprotocol/status/2029161525580112263"
+ },
+ {
+  "project": "Foundation",
+  "date": "2026-04-28",
+  "event": "Foundation announces it will stay offline for good",
+  "link": "https://x.com/foundation/status/2048915859444555950"
+ },
+ {
+  "project": "Foundation",
+  "date": "2027-04-27",
+  "event": "Foundation's IPFS gateway is maintained until this date",
+  "link": "https://x.com/foundation/status/2048915859444555950"
+ },
+ {
+  "project": "Aura Finance",
+  "date": "2026-04-09",
+  "event": "AIP-78 wind-down vote opens on Snapshot",
+  "link": "https://snapshot.org/#/s:aurafinance.eth/proposal/0x7f6c0d5a1577ca02c7cea36c82071bc1f453211279aa4b06887e9743898d241c"
+ },
+ {
+  "project": "Aura Finance",
+  "date": "2026-04-12",
+  "event": "AIP-78 vote closes and passes",
+  "link": "https://snapshot.org/#/s:aurafinance.eth/proposal/0x7f6c0d5a1577ca02c7cea36c82071bc1f453211279aa4b06887e9743898d241c"
+ },
+ {
+  "project": "Aura Finance",
+  "date": "2026-05-13",
+  "event": "Pools become withdrawal-only; stage 1 AURA redemption opens",
+  "link": "https://app.aura.finance"
+ },
+ {
+  "project": "Aura Finance",
+  "date": "2026-05-14",
+  "event": "Aura announces the wind-down on X",
+  "link": "https://x.com/AuraFinance/status/2054904140954849648"
+ },
+ {
+  "project": "Aura Finance",
+  "date": "2027-05-10",
+  "event": "Stage 1 closes; rAURA and auraBAL redemptions open",
+  "link": "https://x.com/AuraFinance/status/2054904140954849648"
+ },
+ {
+  "project": "Polygon zkEVM",
+  "date": "2025-06-11",
+  "event": "Polygon announces zkEVM Mainnet Beta will be shut down in 2026",
+  "link": "https://forum.polygon.technology/t/sunsetting-polygon-zkevm-mainnet-beta-in-2026/21020"
+ },
+ {
+  "project": "Polygon zkEVM",
+  "date": "2026-04-22",
+  "event": "Final reminder to bridge funds out before July 1",
+  "link": "https://forum.polygon.technology/t/polygon-zkevm-mainnet-beta-sunset-claim-your-funds/21856"
+ },
+ {
+  "project": "Polygon zkEVM",
+  "date": "2026-07-03",
+  "event": "Sequencer stops producing blocks",
+  "link": "https://polygon.technology/polygon-zkevm"
+ },
+ {
+  "project": "Polygon zkEVM",
+  "date": "2026-07-13",
+  "event": "Claims site opens (no earlier than this date)",
+  "link": "https://polygon.technology/polygon-zkevm"
+ },
+ {
+  "project": "Polygon zkEVM",
+  "date": "2027-12-31",
+  "event": "Claims site and Polygon support for recovery end",
+  "link": "https://polygon.technology/polygon-zkevm"
+ }
+]
