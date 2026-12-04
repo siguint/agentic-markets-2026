@@ -17,8 +17,8 @@ Merged list, deduplicated. **140 projects** total. Last updated 2026-12-04.
 |---|---|---|---|---|---|---|
 | 1 | DefiTuna | DeFi (Solana) | Solana | 2026-12-03 | 2026-12-31 (withdraw) | https://x.com/DeFiTuna/status/2128573541272424675 |
 | 2 | The Standard Reserve | Onchain Reserve Protocol | Robinhood Chain | 2026-12-03 | development ended; protocol runs autonomously; Charters repaid in ETH | https://x.com/standard_rsv/status/2128514488026775738 |
-| 3 | Bluefin Perps | Perpetuals | Sui | 2026-12-02 | 2026-12-04 21:00 UTC (perps closed); spot continues | https://x.com/bluefinapp/status/2125928029692002355 |
-| 4 | Ferra Perp | Perpetuals | Sui | 2026-11-30 | 2026-12-07 (withdraw Perp Vault); spot continues | https://x.com/ferra_protocol/status/2127424176583749945 |
+| 3 | Ferra Perp | Perpetuals | Sui | 2026-11-30 | 2026-12-07 (withdraw Perp Vault); spot continues | https://x.com/ferra_protocol/status/2127424176583749945 |
+| 4 | Bluefin Perps | Perpetuals | Sui | 2026-11-26 | 2026-12-04 21:00 UTC (perps closed); spot continues | https://x.com/bluefinapp/status/2125928029692002355 |
 | 5 | Babylon (BTC staking) | BTC Staking | Bitcoin | 2026-11-17 *(proposal)* | proposed: end staking by year-end (not final) | https://forum.babylon.foundation/t/on-sunsetting-bitcoin-staking/790 *(co-founder, forum)* |
 | 6 | Echo Protocol | Bitcoin DeFi (Aptos) | Aptos | 2026-10-19 | 2026-11-19 (withdraw) | https://x.com/EchoProtocol_/status/2112182551792242811 |
 | 7 | StandX | Perpetuals | BNB Chain, Solana | 2026-10-15 | 2027-01-15 (close final positions); token cancelled | https://x.com/StandX_Official/status/2110613283967230232 |

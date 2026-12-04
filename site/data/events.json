@@ -1,0 +1,32 @@
+[
+ {
+  "project": "Bluefin Perps",
+  "date": "2022-12-25",
+  "event": "Tracking starts on Arbitrum",
+  "link": "https://defillama.com/protocol/bluefin-legacy"
+ },
+ {
+  "project": "Bluefin Perps",
+  "date": "2023-10-10",
+  "event": "Goes live on Sui",
+  "link": "https://defillama.com/protocol/bluefin-legacy"
+ },
+ {
+  "project": "Bluefin Perps",
+  "date": "2025-07-18",
+  "event": "Bluefin Pro launches on Sui",
+  "link": "https://defillama.com/protocol/bluefin-pro"
+ },
+ {
+  "project": "Bluefin Perps",
+  "date": "2026-11-26",
+  "event": "Shutdown announced",
+  "link": "https://x.com/bluefinapp/status/2125928029692002355"
+ },
+ {
+  "project": "Bluefin Perps",
+  "date": "2026-12-04",
+  "event": "Trading ends at 21:00 UTC; withdrawals stay open for a while",
+  "link": "https://x.com/bluefinapp/status/2125928029692002355"
+ }
+]
