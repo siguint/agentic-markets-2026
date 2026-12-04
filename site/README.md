@@ -1,6 +1,6 @@
 # Crypto Shutdowns 2026 — site
 
-A static site for the shutdown list in [`../crypto-shutdowns-2026.md`](../crypto-shutdowns-2026.md): headline numbers, shutdowns per month, upcoming deadlines, a filterable table of all 140 projects, and a page per project. The 17 projects with deadlines still ahead have full pages: analytics, withdrawal steps and, where an official SDK or contract path exists, an AI agent playbook.
+A static site for the shutdown list in [`../crypto-shutdowns-2026.md`](../crypto-shutdowns-2026.md): headline numbers, shutdowns per month, upcoming deadlines, a filterable table of all 140 projects, and a page per project. Projects with a deadline ahead or no fixed date have full pages: a write-up, withdrawal steps, a timeline, DefiLlama analytics where available and, where an official SDK or contract path exists, an AI agent playbook.
 
 ## Run it
 

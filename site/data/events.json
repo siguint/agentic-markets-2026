@@ -370,5 +370,389 @@
   "date": "2027-12-31",
   "event": "Claims site and Polygon support for recovery end",
   "link": "https://polygon.technology/polygon-zkevm"
+ },
+ {
+  "project": "The Standard Reserve",
+  "date": "2026-11-10",
+  "event": "Charter auctions paused and Branch auctions cut because activity slowed.",
+  "link": "https://x.com/standard_rsv"
+ },
+ {
+  "project": "The Standard Reserve",
+  "date": "2026-12-03",
+  "event": "Team announces end of active development and a refund plan; snapshot set for 24 hours later.",
+  "link": "https://x.com/standard_rsv/status/2128514488026775738"
+ },
+ {
+  "project": "The Standard Reserve",
+  "date": "2026-12-04",
+  "event": "Refund tab goes live; holders asked to confirm an ETH mainnet payout address.",
+  "link": "https://x.com/standard_rsv/status/2128796497856930287"
+ },
+ {
+  "project": "The Standard Reserve",
+  "date": "2026-12-09",
+  "event": "Approximate refund date (team said refunds go out in 5 days).",
+  "link": "https://x.com/standard_rsv/status/2128796497856930287"
+ },
+ {
+  "project": "Babylon (BTC staking)",
+  "date": "2026-11-09",
+  "event": "Aave DAO approves the ARFC to use native BTC as collateral on Aave V4 through Babylon TBV.",
+  "link": "https://babylonlabs.io/blog/arfc-passed-to-enable-native-bitcoin-btc-collateral-on-aave-v4-through-babylon"
+ },
+ {
+  "project": "Babylon (BTC staking)",
+  "date": "2026-11-17",
+  "event": "Forum text proposal 'On sunsetting Bitcoin staking' posted.",
+  "link": "https://forum.babylon.foundation/t/on-sunsetting-bitcoin-staking/790"
+ },
+ {
+  "project": "Babylon (BTC staking)",
+  "date": "2026-11-26",
+  "event": "Latest on-chain proposal (#29, v4.8 software upgrade) ends; no staking-sunset vote seen.",
+  "link": "https://babylon.valopers.com/proposals"
+ },
+ {
+  "project": "Babylon (BTC staking)",
+  "date": "2026-12-31",
+  "event": "Proposed (not final) target to end BTC staking.",
+  "link": "https://forum.babylon.foundation/t/on-sunsetting-bitcoin-staking/790"
+ },
+ {
+  "project": "Artizen",
+  "date": "2026-09-14",
+  "event": "Version date of the payout terms users accept in the new payouts portal (from the site's code).",
+  "link": "https://artizen.fund/"
+ },
+ {
+  "project": "Porsche 911 NFT",
+  "date": "2023-01-20",
+  "event": "PORSCHΞ 911 ERC-721 contract deployed on Ethereum.",
+  "link": "https://etherscan.io/address/0xccdf1373040d9ca4b5be1392d1945c1dae4a862c"
+ },
+ {
+  "project": "Porsche 911 NFT",
+  "date": "2026-10-01",
+  "event": "Porsche announces the end of its Web3 project and PIONEERS CIRCLE.",
+  "link": "https://x.com/eth_porsche/status/2105692323694686342"
+ },
+ {
+  "project": "AlphaFi",
+  "date": "2025-12-04",
+  "event": "AlphaFi strategies launch inside the Slush wallet.",
+  "link": "https://x.com/AlphaFiSUI"
+ },
+ {
+  "project": "AlphaFi",
+  "date": "2026-09-25",
+  "event": "AlphaFi announces an orderly wind-down; protocol moves to maintenance mode with withdrawals open (posted 23:09 UTC, shows as Sep 26 in some time zones).",
+  "link": "https://x.com/AlphaFiSUI/status/2103622950935281787"
+ },
+ {
+  "project": "Paystream",
+  "date": "2026-03-30",
+  "event": "Funding Rate Farmer arbitrage tool goes live on app.paystream.finance.",
+  "link": "https://x.com/Paystreamlabs/status/2088486027304550883"
+ },
+ {
+  "project": "Paystream",
+  "date": "2026-05-27",
+  "event": "PAYS-002 restructuring passes, cutting the team's allowance and treasury.",
+  "link": "https://metadao.fi/companies/paystream"
+ },
+ {
+  "project": "Paystream",
+  "date": "2026-08-15",
+  "event": "Paystream announces it is shutting down and liquidating.",
+  "link": "https://x.com/Paystreamlabs/status/2088486027304550883"
+ },
+ {
+  "project": "Paystream",
+  "date": "2026-09-02",
+  "event": "PAYS-003 'Liquidate Paystream' proposal created on MetaDAO; it later passed.",
+  "link": "https://metadao.fi/decisions/pays-003"
+ },
+ {
+  "project": "Proof of Play",
+  "date": "2025-08-18",
+  "event": "Pirate Nation announces sunset of the onchain game and the Apex and Boss chains, at earliest 30 days later",
+  "link": "https://x.com/PirateNation/status/1957529124102357014"
+ },
+ {
+  "project": "Proof of Play",
+  "date": "2026-02-02",
+  "event": "Arcade competitions paused to focus on Shiba Story Go",
+  "link": "https://x.com/PirateNation/status/2018395433555685605"
+ },
+ {
+  "project": "Proof of Play",
+  "date": "2026-08-04",
+  "event": "Proof of Play announces it is ceasing operations and open-sourcing code and art",
+  "link": "https://x.com/ProofOfPlay/status/2084699843868733615"
+ },
+ {
+  "project": "Synthetix sUSD",
+  "date": "2026-06-12",
+  "event": "SIP-423 proposed to retire legacy sUSD",
+  "link": "https://x.com/synthetix/status/2065431514335379680"
+ },
+ {
+  "project": "Synthetix sUSD",
+  "date": "2026-06-19",
+  "event": "420 staking and Debt Jubilee closed; staked sUSD returned",
+  "link": "https://docs.synthetix.io/legacy-migration/420-legacy-staking"
+ },
+ {
+  "project": "Synthetix sUSD",
+  "date": "2026-06-26",
+  "event": "sUSD snapshot for 1:4 SNX conversion; staked SNX returned",
+  "link": "https://docs.synthetix.io/legacy-migration/420-legacy-staking"
+ },
+ {
+  "project": "Synthetix sUSD",
+  "date": "2027-06-26",
+  "event": "Lock ends; SNX claim window and vesting begin",
+  "link": "https://docs.synthetix.io/legacy-migration/420-legacy-staking"
+ },
+ {
+  "project": "Soundness",
+  "date": "2026-06-18",
+  "event": "Soundness Labs announces it is closing",
+  "link": "https://x.com/SoundnessLabs/status/2067492901886796006"
+ },
+ {
+  "project": "OpenRank (Karma3 Labs)",
+  "date": "2026-06-15",
+  "event": "Founder announces wind-down of Karma3 Labs and end of OpenRank development",
+  "link": "https://x.com/SahilDewan/status/2066587393529098534"
+ },
+ {
+  "project": "Hyli",
+  "date": "2026-06-10",
+  "event": "Hyli announces it is shutting down the project",
+  "link": "https://x.com/hyli_org/status/2064678967035224555"
+ },
+ {
+  "project": "TapTools",
+  "date": "2026-06-02",
+  "event": "TapTools announces it will wind down over the next two weeks",
+  "link": "https://x.com/TapTools/status/2061878260410241209"
+ },
+ {
+  "project": "TapTools",
+  "date": "2026-09-02",
+  "event": "TapTools cancels a relaunch NFT sale and says all participants were refunded",
+  "link": "https://x.com/TapTools/status/2094978010009268737"
+ },
+ {
+  "project": "Radiant Capital",
+  "date": "2026-06-01",
+  "event": "Sunset announced; borrowing disabled and RDNT emissions stopped",
+  "link": "https://x.com/RDNTCapital/status/2061457987441447041"
+ },
+ {
+  "project": "Radiant Capital",
+  "date": "2026-06-01",
+  "event": "Sunset article and technical exit guide published",
+  "link": "https://medium.com/@RadiantCapital/sunsetting-radiant-capital-dao-entering-recovery-phase-and-lessons-for-the-future-of-defi-c47837ffa499"
+ },
+ {
+  "project": "Radiant Capital",
+  "date": "2026-12-31",
+  "event": "Website promised live only through end of year (no exact day given)",
+  "link": "https://medium.com/@RadiantCapital/sunsetting-radiant-capital-dao-entering-recovery-phase-and-lessons-for-the-future-of-defi-c47837ffa499"
+ },
+ {
+  "project": "Rova",
+  "date": "2026-02-03",
+  "event": "Base App Creator Challenge campaign launched",
+  "link": "https://x.com/rovadotxyz/status/2018657561088856496"
+ },
+ {
+  "project": "Rova",
+  "date": "2026-03-16",
+  "event": "Last campaign winners announced on Rova's X account",
+  "link": "https://x.com/rovadotxyz/status/2033408379977105415"
+ },
+ {
+  "project": "Rova",
+  "date": "2026-06-01",
+  "event": "Co-founder announces Rova is winding down and the site will close",
+  "link": "https://x.com/spenserhuang/status/2061588924875813321"
+ },
+ {
+  "project": "Syndicate Labs",
+  "date": "2026-05-10",
+  "event": "Commons Chain shut down; hacked bridge users repaid on Base plus 15%",
+  "link": "https://x.com/syndicateio/status/2053577751920304171"
+ },
+ {
+  "project": "Syndicate Labs",
+  "date": "2026-05-21",
+  "event": "Syndicate Labs announces wind-down",
+  "link": "https://x.com/syndicateio/status/2057291537860706672"
+ },
+ {
+  "project": "Syndicate Labs",
+  "date": "2026-09-20",
+  "event": "Temp check to dissolve the DUNA passes",
+  "link": "https://www.syndicatecollective.org/proposals/0x1d164409680d2a983e02b6e8b6445ac8db55b431b3bfa98a83f2f7fe19e3775f"
+ },
+ {
+  "project": "Syndicate Labs",
+  "date": "2026-09-28",
+  "event": "Final governance vote to dissolve the DUNA passes; 6-month wind-up starts after a 3-day review",
+  "link": "https://www.syndicatecollective.org/proposals/0x010464eb5f792d83744912b9b65680104d0b87772291a7bacdcb54376df77df2"
+ },
+ {
+  "project": "Ranger Finance",
+  "date": "2026-03-03",
+  "event": "Build-A-Bear vault hackathon launched",
+  "link": "https://x.com/ranger_finance/status/2028855942633374140"
+ },
+ {
+  "project": "Ranger Finance",
+  "date": "2026-04-27",
+  "event": "Hackathon concluded",
+  "link": "https://x.com/ranger_finance/status/2048790055335145633"
+ },
+ {
+  "project": "Ranger Finance",
+  "date": "2026-05-14",
+  "event": "Co-founder announces Ranger Finance is winding down",
+  "link": "https://x.com/Baerrett/status/2055015245538832540"
+ },
+ {
+  "project": "Luckio",
+  "date": "2026-04-24",
+  "event": "Luckio announces it is closing soon and asks players to withdraw",
+  "link": "https://x.com/luckio/status/2047642254681231545"
+ },
+ {
+  "project": "Luckio",
+  "date": "2026-04-24",
+  "event": "Luckio links the Proov Vault Withdrawal Tool and help guide",
+  "link": "https://x.com/luckio/status/2047642257533345951"
+ },
+ {
+  "project": "Pixel Heroes Adventure",
+  "date": "2024-10-30",
+  "event": "Z5's official site lists this as the game's release date.",
+  "link": "https://z5.xyz/"
+ },
+ {
+  "project": "Pixel Heroes Adventure",
+  "date": "2026-04-10",
+  "event": "Last post on the official X account, an in-game event quiz. It gives no shutdown notice.",
+  "link": "https://x.com/PixelHeroesMMO"
+ },
+ {
+  "project": "XOCIETY",
+  "date": "2026-02-12",
+  "event": "Last regular update before the pause (Game Nights and Frontier Avatar Draws posts).",
+  "link": "https://medium.com/xocietyofficial"
+ },
+ {
+  "project": "XOCIETY",
+  "date": "2026-04-16",
+  "event": "Live service, game access and Web3 parts paused. NDUS is exploring an acquisition.",
+  "link": "https://x.com/xocietyofficial/status/2044699481690849653"
+ },
+ {
+  "project": "Megaphone",
+  "date": "2026-04-12",
+  "event": "Megaphone (Contribution Labs, Inc.) says it is no longer operating and campaign data has been handed off to partners.",
+  "link": "https://x.com/megaphone_hq/status/2043224242054217793"
+ },
+ {
+  "project": "Balancer Labs (company)",
+  "date": "2026-03-23",
+  "event": "Fernando Martinelli announces the Balancer Labs company is shutting down. The protocol continues under the DAO for now.",
+  "link": "https://forum.balancer.fi/t/on-the-future-of-balancer-shutting-down-balancer-labs-supporting-the-path-forward/7002"
+ },
+ {
+  "project": "Balancer Labs (company)",
+  "date": "2026-09-14",
+  "event": "BIP-928 proposes winding down the whole protocol and giving the treasury to BAL holders.",
+  "link": "https://x.com/Balancer/status/2099581376744001556"
+ },
+ {
+  "project": "Balancer Labs (company)",
+  "date": "2026-09-29",
+  "event": "BAL holders approve BIP-928, with tetuBAL set at 50%. The fork proposal BIP-929 fails.",
+  "link": "https://x.com/Balancer/status/2105006446752731615"
+ },
+ {
+  "project": "Balancer Labs (company)",
+  "date": "2026-10-30",
+  "event": "Pools move to withdrawals only where the contracts allow it, and bug bounty coverage ends.",
+  "link": "https://balancer.fi/"
+ },
+ {
+  "project": "Balancer Labs (company)",
+  "date": "2026-11-30",
+  "event": "The v3 Vault is paused and the balancer.fi app is discontinued. legacy.balancer.fi stays up for withdrawals.",
+  "link": "https://balancer.fi/"
+ },
+ {
+  "project": "Tally",
+  "date": "2026-03-17",
+  "event": "Tally announces it is shutting down and cancels its ICO. The app is set to start winding down at the end of March.",
+  "link": "https://x.com/tallyxyz/status/2033917127304814802"
+ },
+ {
+  "project": "Tally",
+  "date": "2026-03-31",
+  "event": "ScopeLift announces it is taking over operation of Tally's governance platform, with service to continue.",
+  "link": "https://scopelift.co/blog/scopelift-tally-operation"
+ },
+ {
+  "project": "Tally",
+  "date": "2026-05-13",
+  "event": "ScopeLift posts an update on its first six weeks running the platform.",
+  "link": "https://scopelift.co/blog/scopelift-tally-six-weeks"
+ },
+ {
+  "project": "Tally",
+  "date": "2026-06-17",
+  "event": "Tally is renamed Cactus, with a new X account @CactusHQxyz.",
+  "link": "https://scopelift.co/blog/tally-is-now-cactus"
+ },
+ {
+  "project": "Genome Protocol",
+  "date": "2026-01-16",
+  "event": "Genome says InfoFi and social API changes are a real setback and pivots toward ActionFi.",
+  "link": "https://x.com/genome_protocol/status/2012233547936149634"
+ },
+ {
+  "project": "Genome Protocol",
+  "date": "2026-01-19",
+  "event": "Last post still visible on Genome's X account.",
+  "link": "https://x.com/genome_protocol/status/2013254524304290048"
+ },
+ {
+  "project": "Genome Protocol",
+  "date": "2026-03-10",
+  "event": "Shutdown post published (since deleted).",
+  "link": "https://x.com/genome_protocol/status/2031466677020598412"
+ },
+ {
+  "project": "ZeroLend",
+  "date": "2026-02-16",
+  "event": "ZeroLend announces wind-down; most markets already at 0% LTV.",
+  "link": "https://x.com/zerolendxyz/status/2023402141545791866"
+ },
+ {
+  "project": "Entropy",
+  "date": "2026-01-24",
+  "event": "Founder Tux Pacific announces Entropy is winding up and returning capital to investors.",
+  "link": "https://x.com/__tux/status/2015111615801131117"
+ },
+ {
+  "project": "Nyan Heroes",
+  "date": "2025-05-16",
+  "event": "Studio announces Nyan Heroes is closing about a month after its 4th playtest.",
+  "link": "https://x.com/nyanheroes/status/1923349230636421330"
  }
 ]

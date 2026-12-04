@@ -18,7 +18,7 @@
   "chain": "Robinhood Chain",
   "announced": "2026-12-03",
   "announcedNote": "",
-  "closing": "development ended; protocol runs autonomously; Charters repaid in ETH",
+  "closing": "~2026-12-09 (Charter refunds paid in ETH; confirm payout address first); protocol keeps running autonomously",
   "link": "https://x.com/standard_rsv/status/2128514488026775738",
   "linkKind": "X post",
   "linkNote": ""
@@ -148,7 +148,7 @@
   "category": "NFT (Brand)",
   "group": "NFT",
   "chain": "",
-  "announced": "2026-10-02",
+  "announced": "2026-10-01",
   "announcedNote": "",
   "closing": "NFTs stay on-chain; Discord read-only",
   "link": "https://x.com/eth_porsche/status/2105692323694686342",
@@ -187,7 +187,7 @@
   "announced": "2026-09-25",
   "announcedNote": "",
   "closing": "withdrawals open until the last user leaves",
-  "link": "https://x.com/AlphaFiSUI/status/2103622963870482591",
+  "link": "https://x.com/AlphaFiSUI/status/2103622950935281787",
   "linkKind": "X post",
   "linkNote": ""
  },
@@ -366,9 +366,9 @@
   "chain": "Solana",
   "announced": "2026-08-15",
   "announcedNote": "",
-  "closing": "",
-  "link": "",
-  "linkKind": "none",
+  "closing": "app offline; PAYS redeemable for USDC on MetaDAO for 3 years",
+  "link": "https://x.com/Paystreamlabs/status/2088486027304550883",
+  "linkKind": "X post",
   "linkNote": ""
  },
  {
@@ -426,7 +426,7 @@
   "chain": "Arbitrum",
   "announced": "2026-08-04",
   "announcedNote": "",
-  "closing": "",
+  "closing": "company ceased operations; Apex & Boss chains already shut down in 2025",
   "link": "https://x.com/ProofOfPlay/status/2084699843868733615",
   "linkKind": "X post",
   "linkNote": ""
@@ -624,18 +624,6 @@
   "linkNote": "pinned post"
  },
  {
-  "project": "Synthetix sUSD",
-  "category": "Stablecoin",
-  "group": "DeFi",
-  "chain": "",
-  "announced": "2026-06-19",
-  "announcedNote": "",
-  "closing": "holders repaid in vested SNX; no cutoff",
-  "link": "https://x.com/synthetix/status/2065431514335379680",
-  "linkKind": "X post",
-  "linkNote": ""
- },
- {
   "project": "Ionic",
   "category": "Lending",
   "group": "DeFi",
@@ -654,7 +642,7 @@
   "chain": "Sui",
   "announced": "2026-06-18",
   "announcedNote": "",
-  "closing": "",
+  "closing": "services offline; no token or user funds",
   "link": "https://x.com/soundnesslabs/status/2067492901886796006",
   "linkKind": "X post",
   "linkNote": ""
@@ -726,9 +714,21 @@
   "chain": "",
   "announced": "2026-06-15",
   "announcedNote": "",
-  "closing": "",
-  "link": "",
-  "linkKind": "none",
+  "closing": "sites offline; no user funds",
+  "link": "https://x.com/SahilDewan/status/2066587393529098534",
+  "linkKind": "X post",
+  "linkNote": "Founder post"
+ },
+ {
+  "project": "Synthetix sUSD",
+  "category": "Stablecoin",
+  "group": "DeFi",
+  "chain": "Ethereum, Optimism",
+  "announced": "2026-06-12",
+  "announcedNote": "",
+  "closing": "2027-06-26 (vested SNX claim opens; claim within 6 months)",
+  "link": "https://x.com/synthetix/status/2065431514335379680",
+  "linkKind": "X post",
   "linkNote": ""
  },
  {
@@ -774,7 +774,7 @@
   "chain": "Hyli",
   "announced": "2026-06-10",
   "announcedNote": "",
-  "closing": "",
+  "closing": "mainnet never launched; sites offline",
   "link": "https://x.com/hyli_org/status/2064678967035224555",
   "linkKind": "X post",
   "linkNote": ""
@@ -810,7 +810,7 @@
   "chain": "Cardano",
   "announced": "2026-06-02",
   "announcedNote": "",
-  "closing": "~mid-June 2026 (\"over the next two weeks\")",
+  "closing": "site offline; Sep 2026 relaunch sale cancelled and refunded",
   "link": "https://x.com/TapTools/status/2061878260410241209",
   "linkKind": "X post",
   "linkNote": ""
@@ -834,7 +834,7 @@
   "chain": "Arbitrum + multichain",
   "announced": "2026-06-01",
   "announcedNote": "",
-  "closing": "maintenance mode; withdraw & repay still open",
+  "closing": "2026-12-31 (website off; contracts stay usable)",
   "link": "https://x.com/rdntcapital/status/2061457987441447041",
   "linkKind": "X post",
   "linkNote": ""
@@ -846,10 +846,10 @@
   "chain": "",
   "announced": "2026-06-01",
   "announcedNote": "",
-  "closing": "",
+  "closing": "site offline; nothing to withdraw",
   "link": "https://x.com/spenserhuang/status/2061588924875813321",
   "linkKind": "X post",
-  "linkNote": "founder"
+  "linkNote": "Co-founder post"
  },
  {
   "project": "TON Bridge",
@@ -891,10 +891,10 @@
   "project": "Syndicate Labs",
   "category": "DAO Infrastructure",
   "group": "Infra & apps",
-  "chain": "Ethereum",
+  "chain": "Base",
   "announced": "2026-05-21",
   "announcedNote": "",
-  "closing": "",
+  "closing": "2026-05-10 (Commons Chain off; users repaid on Base); 2026-09-28 (DUNA dissolution vote)",
   "link": "https://x.com/syndicateio/status/2057291537860706672",
   "linkKind": "X post",
   "linkNote": ""
@@ -930,10 +930,10 @@
   "chain": "",
   "announced": "2026-05-14",
   "announcedNote": "",
-  "closing": "",
-  "link": "https://x.com/barrett_io/status/2055015245538832540",
+  "closing": "app offline; Earn vaults still withdrawable via Voltr",
+  "link": "https://x.com/Baerrett/status/2055015245538832540",
   "linkKind": "X post",
-  "linkNote": "co-founder"
+  "linkNote": "Co-founder post"
  },
  {
   "project": "Legend",
@@ -1038,7 +1038,7 @@
   "chain": "Solana",
   "announced": "2026-04-24",
   "announcedNote": "",
-  "closing": "balances returned on-chain; no date",
+  "closing": "site and withdrawal tool offline; no official refund",
   "link": "https://x.com/luckio/status/2047642254681231545",
   "linkKind": "X post",
   "linkNote": ""
@@ -1099,7 +1099,7 @@
   "announced": "2026-04-16",
   "announcedNote": "",
   "closing": "\"live service pause\"; no date",
-  "link": "https://x.com/xocietyofficial/status/2044699481690908653",
+  "link": "https://x.com/xocietyofficial/status/2044699481690849653",
   "linkKind": "X post",
   "linkNote": ""
  },
@@ -1146,7 +1146,7 @@
   "chain": "Multichain",
   "announced": "2026-04-12",
   "announcedNote": "",
-  "closing": "",
+  "closing": "company no longer operating; nothing to withdraw",
   "link": "https://x.com/megaphone_hq/status/2043224242054217793",
   "linkKind": "X post",
   "linkNote": ""
@@ -1276,9 +1276,9 @@
   "category": "DeFi",
   "group": "DeFi",
   "chain": "Ethereum + multichain",
-  "announced": "2026-03-24",
+  "announced": "2026-03-23",
   "announcedNote": "",
-  "closing": "",
+  "closing": "2026-11-30 (balancer.fi app off; withdraw via legacy.balancer.fi); ~2027-05-31 (BAL redemption opens, end of May); ~2027-11-30 (redemption closes)",
   "link": "https://forum.balancer.fi/t/on-the-future-of-balancer-shutting-down-balancer-labs-supporting-the-path-forward/7002",
   "linkKind": "Official site",
   "linkNote": "founder"
@@ -1290,7 +1290,7 @@
   "chain": "Ethereum",
   "announced": "2026-03-17",
   "announcedNote": "",
-  "closing": "end of March 2026 (app wind-down; later taken over by ScopeLift)",
+  "closing": "2026-03-31 (taken over by ScopeLift; now Cactus)",
   "link": "https://x.com/tallyxyz/status/2033917127304814802",
   "linkKind": "X post",
   "linkNote": ""
@@ -1300,12 +1300,12 @@
   "category": "",
   "group": "Infra & apps",
   "chain": "Solana",
-  "announced": "2026-03-11",
+  "announced": "2026-03-10",
   "announcedNote": "",
-  "closing": "",
-  "link": "https://x.com/genome_protocol/status/2031466677020598412",
-  "linkKind": "X post",
-  "linkNote": ""
+  "closing": "site offline; nothing to withdraw",
+  "link": "",
+  "linkKind": "none",
+  "linkNote": "Shutdown post was deleted"
  },
  {
   "project": "DataHaven",
@@ -1411,9 +1411,9 @@
   "announced": "2026-02-16",
   "announcedNote": "",
   "closing": "gradual; markets set to 0% LTV, no cutoff",
-  "link": "",
-  "linkKind": "none",
-  "linkNote": ""
+  "link": "https://x.com/zerolendxyz/status/2023402141545791866",
+  "linkKind": "X post",
+  "linkNote": "Founder notice posted by ZeroLend"
  },
  {
   "project": "Polynomial",
@@ -1518,10 +1518,10 @@
   "chain": "Multichain",
   "announced": "2026-01-24",
   "announcedNote": "",
-  "closing": "no user deadline given",
-  "link": "",
-  "linkKind": "none",
-  "linkNote": ""
+  "closing": "testnet only; nothing to withdraw",
+  "link": "https://x.com/__tux/status/2015111615801131117",
+  "linkKind": "X post",
+  "linkNote": "Founder post"
  },
  {
   "project": "Slingshot",
@@ -1614,7 +1614,7 @@
   "chain": "",
   "announced": "2025-05-16",
   "announcedNote": "",
-  "closing": "",
+  "closing": "2025-05-16 (studio closed)",
   "link": "https://x.com/nyanheroes/status/1923349230636421330",
   "linkKind": "X post",
   "linkNote": ""

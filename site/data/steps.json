@@ -621,5 +621,439 @@
   "step": 5,
   "text": "For funds locked in a DeFi app, multisig or other contract, contact that app's operator. Contract owners can also use Polygon's proof-of-ownership kit.",
   "link": "https://github.com/agglayer/zkevm-proof-of-ownership-kit"
+ },
+ {
+  "project": "The Standard Reserve",
+  "group": "Standard Reserve refund",
+  "step": 1,
+  "text": "Do not burn your Charter. The team asked holders to read the announcement first.",
+  "link": "https://x.com/standard_rsv/status/2128514488026775738"
+ },
+ {
+  "project": "The Standard Reserve",
+  "group": "Standard Reserve refund",
+  "step": 2,
+  "text": "Open the Refund tab on the official site and connect the wallet that holds your Charter.",
+  "link": "https://thestandardreserve.xyz/refund/"
+ },
+ {
+  "project": "The Standard Reserve",
+  "group": "Standard Reserve refund",
+  "step": 3,
+  "text": "Paste the Ethereum mainnet address where you want to receive your ETH refund, and confirm it.",
+  "link": "https://x.com/standard_rsv/status/2128796497856930287"
+ },
+ {
+  "project": "The Standard Reserve",
+  "group": "Standard Reserve refund",
+  "step": 4,
+  "text": "Confirm your payout address before refunds are sent, about 5 days after Dec 4, 2026.",
+  "link": "https://x.com/standard_rsv/status/2128796497856930287"
+ },
+ {
+  "project": "The Standard Reserve",
+  "group": "Standard Reserve refund",
+  "step": 5,
+  "text": "After that, check your Ethereum address for ETH and your Charter wallet on Robinhood Chain for the STANDARD fee share.",
+  "link": "https://thestandardreserve.xyz/refund/"
+ },
+ {
+  "project": "Babylon (BTC staking)",
+  "group": "Babylon staking dashboard",
+  "step": 1,
+  "text": "Open the official staking dashboard and connect the Bitcoin wallet you staked with.",
+  "link": "https://staking.babylonlabs.io/"
+ },
+ {
+  "project": "Babylon (BTC staking)",
+  "group": "Babylon staking dashboard",
+  "step": 2,
+  "text": "Find your stake in the staking history list and click Unbond, then sign in your wallet.",
+  "link": "https://staking.babylonlabs.io/"
+ },
+ {
+  "project": "Babylon (BTC staking)",
+  "group": "Babylon staking dashboard",
+  "step": 3,
+  "text": "Wait for the unbonding period to finish (at least 301 Bitcoin blocks per the docs).",
+  "link": "https://docs.babylonlabs.io/stakers/btc_stakers/native_staking/unbonding_via_cli/"
+ },
+ {
+  "project": "Babylon (BTC staking)",
+  "group": "Babylon staking dashboard",
+  "step": 4,
+  "text": "Click Withdraw on the stake and sign to send the BTC back to your normal wallet balance.",
+  "link": "https://staking.babylonlabs.io/"
+ },
+ {
+  "project": "Babylon (BTC staking)",
+  "group": "Command line (advanced)",
+  "step": 5,
+  "text": "If you staked with btc-staker, run 'stakercli daemon unbond' and later 'stakercli daemon unstake' as shown in the docs.",
+  "link": "https://docs.babylonlabs.io/stakers/btc_stakers/native_staking/unbonding_via_cli/"
+ },
+ {
+  "project": "Artizen",
+  "group": "Artizen payouts portal",
+  "step": 1,
+  "text": "Go to artizen.fund and click Sign in.",
+  "link": "https://artizen.fund/"
+ },
+ {
+  "project": "Artizen",
+  "group": "Artizen payouts portal",
+  "step": 2,
+  "text": "Enter the email you used with Artizen and open the one-time sign-in link sent to it.",
+  "link": "https://artizen.fund/"
+ },
+ {
+  "project": "Artizen",
+  "group": "Artizen payouts portal",
+  "step": 3,
+  "text": "Creators: follow the prompts to complete and confirm your payout.",
+  "link": "https://artizen.fund/"
+ },
+ {
+  "project": "Artizen",
+  "group": "Artizen payouts portal",
+  "step": 4,
+  "text": "Wallet holders: withdraw your ART and USDC balance from your Artizen wallet.",
+  "link": "https://artizen.fund/"
+ },
+ {
+  "project": "Artizen",
+  "group": "Artizen payouts portal",
+  "step": 5,
+  "text": "If you cannot sign in or something is wrong, contact Artizen at hello@artizen.fund (address listed in the site's own code).",
+  "link": "https://artizen.fund/"
+ },
+ {
+  "project": "AlphaFi",
+  "group": "AlphaFi Lend (AlphaLend)",
+  "step": 1,
+  "text": "Open alphafi.xyz, connect your Sui wallet, and repay any open borrows first.",
+  "link": "https://docs.alphafi.xyz/lend/borrow-and-repay"
+ },
+ {
+  "project": "AlphaFi",
+  "group": "AlphaFi Lend (AlphaLend)",
+  "step": 2,
+  "text": "Withdraw all supplied assets from the Lend page, and claim any rewards.",
+  "link": "https://docs.alphafi.xyz/lend/supply-and-withdraw"
+ },
+ {
+  "project": "AlphaFi",
+  "group": "AlphaFi Strategies",
+  "step": 3,
+  "text": "On the Strategies page, open each vault you are in and click Withdraw.",
+  "link": "https://docs.alphafi.xyz/strategies/deposit-and-withdraw"
+ },
+ {
+  "project": "AlphaFi",
+  "group": "ALPHA vault",
+  "step": 4,
+  "text": "Withdraw your staked ALPHA from the ALPHA page; the lock period has been removed.",
+  "link": "https://x.com/AlphaFiSUI/status/2103622963870482591"
+ },
+ {
+  "project": "AlphaFi",
+  "group": "stSUI",
+  "step": 5,
+  "text": "To turn stSUI back into SUI, use the Unstake tab at alphafi.xyz/stsui.",
+  "link": "https://docs.alphafi.xyz/stsui-lst/stake-and-unstake"
+ },
+ {
+  "project": "AlphaFi",
+  "group": "Slush wallet",
+  "step": 6,
+  "text": "If you used Slush Strategies, withdraw inside the Slush wallet; cancel any pending withdrawal request and withdraw again to get funds instantly.",
+  "link": "https://x.com/AlphaFiSUI/status/2103622950935281787"
+ },
+ {
+  "project": "Paystream",
+  "group": "PAYS redemption (MetaDAO)",
+  "step": 1,
+  "text": "Open the Paystream page on MetaDAO.",
+  "link": "https://metadao.fi/companies/paystream"
+ },
+ {
+  "project": "Paystream",
+  "group": "PAYS redemption (MetaDAO)",
+  "step": 2,
+  "text": "Connect the Solana wallet that holds your PAYS to see your redeemable balance.",
+  "link": "https://metadao.fi/companies/paystream"
+ },
+ {
+  "project": "Paystream",
+  "group": "PAYS redemption (MetaDAO)",
+  "step": 3,
+  "text": "Check the token is the official PAYS mint PAYZP1W3UmdEsNLJwmH61TNqACYJTvhXy8SCN4Tmeta.",
+  "link": "https://metadao.fi/decisions/pays-003"
+ },
+ {
+  "project": "Paystream",
+  "group": "PAYS redemption (MetaDAO)",
+  "step": 4,
+  "text": "Click Redeem PAYS, review the USDC amount and approve in your wallet.",
+  "link": "https://metadao.fi/companies/paystream"
+ },
+ {
+  "project": "Paystream",
+  "group": "PAYS redemption (MetaDAO)",
+  "step": 5,
+  "text": "Confirm the USDC has arrived in your wallet.",
+  "link": "https://metadao.fi/companies/paystream"
+ },
+ {
+  "project": "Synthetix sUSD",
+  "group": "sUSD conversion",
+  "step": 1,
+  "text": "Open the sUSD Retirement Dashboard and connect your wallet to see your SNX entitlement and vesting.",
+  "link": "https://susd.synthetix.io/"
+ },
+ {
+  "project": "Synthetix sUSD",
+  "group": "sUSD conversion",
+  "step": 2,
+  "text": "If sUSD you held at the snapshot is missing (LP, vault, Safe, pre-deposit contract), open a support ticket with your address, network, pool name and tx hashes.",
+  "link": "https://docs.synthetix.io/legacy-migration/missing-susd-from-susd-to-snx-conversion"
+ },
+ {
+  "project": "Synthetix sUSD",
+  "group": "sUSD conversion",
+  "step": 3,
+  "text": "Only if Support approves it, send your LP tokens to the Treasury address given in the docs and reply with the tx hash.",
+  "link": "https://docs.synthetix.io/legacy-migration/missing-susd-from-susd-to-snx-conversion"
+ },
+ {
+  "project": "Synthetix sUSD",
+  "group": "sUSD conversion",
+  "step": 4,
+  "text": "From 2027-06-26, claim your vested SNX on the dashboard, and keep claiming at least every six months.",
+  "link": "https://docs.synthetix.io/legacy-migration/420-legacy-staking"
+ },
+ {
+  "project": "Synthetix sUSD",
+  "group": "420 Pool stakers",
+  "step": 1,
+  "text": "If you had no debt, check your wallet: sUSD and SNX were returned automatically. If you still have debt, contact Support to repay it in USDT for an early exit, or accept the 4-year lock.",
+  "link": "https://docs.synthetix.io/legacy-migration/repaying-post-debt-jubilee-debt"
+ },
+ {
+  "project": "Radiant Capital",
+  "group": "Radiant app",
+  "step": 1,
+  "text": "Open the Radiant app and connect the wallet you used. Check each chain (Arbitrum, Base, Ethereum, BNB Chain).",
+  "link": "https://app.radiant.capital/#/markets"
+ },
+ {
+  "project": "Radiant Capital",
+  "group": "Radiant app",
+  "step": 2,
+  "text": "Repay any open loans first, so your collateral is freed.",
+  "link": "https://app.radiant.capital/#/markets"
+ },
+ {
+  "project": "Radiant Capital",
+  "group": "Radiant app",
+  "step": 3,
+  "text": "Withdraw all your deposits from Core, RIZ v1 and RIZ v2 markets.",
+  "link": "https://app.radiant.capital/#/markets"
+ },
+ {
+  "project": "Radiant Capital",
+  "group": "Radiant app",
+  "step": 4,
+  "text": "Unlock expired dLP and withdraw vested RDNT. Early exit of unvested RDNT costs a 50% penalty.",
+  "link": "https://docs.radiant.capital/radiant/protocol-sunset/technical-reference"
+ },
+ {
+  "project": "Radiant Capital",
+  "group": "Without the website",
+  "step": 5,
+  "text": "If the app is offline, use the contract addresses and step-by-step explorer calls in the Technical Reference.",
+  "link": "https://docs.radiant.capital/radiant/protocol-sunset/technical-reference"
+ },
+ {
+  "project": "Radiant Capital",
+  "group": "Exploit victims",
+  "step": 6,
+  "text": "If you lost funds in the October 2024 exploit, watch the remediation portal for any claims.",
+  "link": "https://remediation.radiant.capital/"
+ },
+ {
+  "project": "Syndicate Labs",
+  "group": "Commons Chain users",
+  "step": 1,
+  "text": "Check the wallet you used on Commons Chain, but on Base. Your SYND plus 15% should already be there.",
+  "link": "https://commons.syndicate.io/"
+ },
+ {
+  "project": "Syndicate Labs",
+  "group": "Commons Chain users",
+  "step": 2,
+  "text": "Optionally look up the reimbursement transfers from the reimbursement contract on BaseScan.",
+  "link": "https://basescan.org/address/0x5AcaADC3c22F7718ac4D7f2BB3D81F593C02D6a5"
+ },
+ {
+  "project": "Syndicate Labs",
+  "group": "Commons Chain users",
+  "step": 3,
+  "text": "If nothing arrived, contact Syndicate via its official X account. Do not use any 'claim' site.",
+  "link": "https://x.com/syndicateio"
+ },
+ {
+  "project": "Ranger Finance",
+  "group": "Ranger Earn vaults",
+  "step": 1,
+  "text": "Go to voltr.xyz, which Ranger's docs name as the Ranger UI for vaults, and connect the Solana wallet you used.",
+  "link": "https://docs.ranger.finance/vault-owners/frontend-integration"
+ },
+ {
+  "project": "Ranger Finance",
+  "group": "Ranger Earn vaults",
+  "step": 2,
+  "text": "Find your vault (for example Ranger USD) and check your balance.",
+  "link": "https://voltr.xyz"
+ },
+ {
+  "project": "Ranger Finance",
+  "group": "Ranger Earn vaults",
+  "step": 3,
+  "text": "Request a withdrawal of your full balance, then claim it once ready. Ranger USD has no waiting period.",
+  "link": "https://docs.ranger.finance/developers/endpoints/vault"
+ },
+ {
+  "project": "Ranger Finance",
+  "group": "Ranger Earn vaults",
+  "step": 4,
+  "text": "Check that USDC arrived in your wallet.",
+  "link": "https://docs.ranger.finance/users/rgusd/index"
+ },
+ {
+  "project": "Ranger Finance",
+  "group": "Drift-affected vaults",
+  "step": 5,
+  "text": "If your vault had Drift exposure, wait for Drift recovery tokens; no action from Ranger was announced.",
+  "link": "https://x.com/Baerrett/status/2055015245538832540"
+ },
+ {
+  "project": "Luckio",
+  "group": "Luckio Smart Vault",
+  "step": 1,
+  "text": "Check your Solana wallet for any balance left in a Luckio Smart Vault.",
+  "link": "https://x.com/luckio/status/2047642254681231545"
+ },
+ {
+  "project": "Luckio",
+  "group": "Luckio Smart Vault",
+  "step": 2,
+  "text": "Luckio named the Proov Vault Withdrawal Tool as the backup path. It is offline as of Dec 4, 2026.",
+  "link": "https://x.com/luckio/status/2047642257533345951"
+ },
+ {
+  "project": "Luckio",
+  "group": "Luckio Smart Vault",
+  "step": 3,
+  "text": "If funds are still stuck, contact Luckio on X. Do not use unofficial withdraw sites.",
+  "link": "https://x.com/luckio"
+ },
+ {
+  "project": "XOCIETY",
+  "group": "Staked XOCIETY NFTs",
+  "step": 1,
+  "text": "Read the official pause notice. It confirms that NFTs in the staking contract can be unstaked and claimed.",
+  "link": "https://medium.com/xocietyofficial/xociety-live-service-web-3-components-pausing-260b2d46c7dd"
+ },
+ {
+  "project": "XOCIETY",
+  "group": "Staked XOCIETY NFTs",
+  "step": 2,
+  "text": "Open the official XOCIETY app and connect the Sui wallet that staked the NFTs. Look for the staking page to unstake and claim them.",
+  "link": "https://app.xociety.io/"
+ },
+ {
+  "project": "XOCIETY",
+  "group": "Staked XOCIETY NFTs",
+  "step": 3,
+  "text": "Check that the NFTs now show in your own Sui wallet. If something is stuck, ask in the official Discord linked from the website.",
+  "link": "https://www.xociety.io/"
+ },
+ {
+  "project": "Balancer Labs (company)",
+  "group": "Balancer LP positions",
+  "step": 1,
+  "text": "Open the official withdraw app and connect the wallet that holds your liquidity. It scans for v1, v2 and v3 positions on every chain, including old chains.",
+  "link": "https://legacy.balancer.fi/"
+ },
+ {
+  "project": "Balancer Labs (company)",
+  "group": "Balancer LP positions",
+  "step": 2,
+  "text": "If your pool tokens are staked in a gauge, unstake them first, then remove liquidity from each pool to get the underlying tokens back.",
+  "link": "https://legacy.balancer.fi/"
+ },
+ {
+  "project": "Balancer Labs (company)",
+  "group": "Balancer LP positions",
+  "step": 3,
+  "text": "If the app does not work for a pool, follow Balancer's manual exit guide to exit directly onchain.",
+  "link": "https://github.com/balancer/exit-ui/blob/main/MANUAL_EXIT.md"
+ },
+ {
+  "project": "Balancer Labs (company)",
+  "group": "veBAL",
+  "step": 1,
+  "text": "When your lock has expired, withdraw it at the veBAL app. You get 80BAL-20WETH pool tokens, which you then exit to BAL and WETH.",
+  "link": "https://vebal.balancer.fi/"
+ },
+ {
+  "project": "Balancer Labs (company)",
+  "group": "BAL redemption",
+  "step": 1,
+  "text": "From the end of May 2027, burn BAL on Ethereum at the redeem site for your share of the treasury. The window lasts six months.",
+  "link": "https://redeem.balancer.fi/"
+ },
+ {
+  "project": "Balancer Labs (company)",
+  "group": "BAL redemption",
+  "step": 2,
+  "text": "auraBAL and sdBAL holders must unwind to BAL on those protocols before round one ends, or they cannot redeem. tetuBAL holders on record at 2026-09-14 get BAL equal to 50% of the BAL behind their tetuBAL.",
+  "link": "https://balancer.fi/"
+ },
+ {
+  "project": "ZeroLend",
+  "group": "ZeroLend app",
+  "step": 1,
+  "text": "Open the ZeroLend app and connect the wallet you used.",
+  "link": "https://app.zerolend.xyz"
+ },
+ {
+  "project": "ZeroLend",
+  "group": "ZeroLend app",
+  "step": 2,
+  "text": "Pick each chain where you had a position and check your dashboard for supplies and borrows.",
+  "link": "https://app.zerolend.xyz"
+ },
+ {
+  "project": "ZeroLend",
+  "group": "ZeroLend app",
+  "step": 3,
+  "text": "If you have a loan, repay it first so your collateral is freed.",
+  "link": "https://app.zerolend.xyz"
+ },
+ {
+  "project": "ZeroLend",
+  "group": "ZeroLend app",
+  "step": 4,
+  "text": "Withdraw every supplied asset to your wallet. If a withdraw fails, the pool may lack cash; try a smaller amount later.",
+  "link": "https://app.zerolend.xyz"
+ },
+ {
+  "project": "ZeroLend",
+  "group": "Stuck funds",
+  "step": 5,
+  "text": "If your funds are on Manta, Zircuit or X Layer, or you were hit by the Base LBTC incident, open a support ticket in ZeroLend's Discord.",
+  "link": "https://discord.gg/zerolend"
  }
 ]
