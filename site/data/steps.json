@@ -1,0 +1,44 @@
+[
+ {
+  "project": "Bluefin Perps",
+  "group": "Bluefin Pro (the current app)",
+  "step": 1,
+  "text": "Until Dec 4, 2026 at 21:00 UTC you can close positions yourself with Close or Close All on the Perps page. You do not have to: anything still open is frozen at the 21:00 UTC oracle price and closed automatically within 3 to 24 hours.",
+  "link": "https://learn.bluefin.io/bluefin/bluefin-perps-exchange/final-delisting-on-bluefin-pro"
+ },
+ {
+  "project": "Bluefin Perps",
+  "group": "Bluefin Pro (the current app)",
+  "step": 2,
+  "text": "Withdrawals are paused while those positions settle. Your balance stays in the Bluefin Pro Margin Bank and is not sent back to your wallet automatically.",
+  "link": "https://learn.bluefin.io/bluefin/bluefin-perps-exchange/final-delisting-on-bluefin-pro"
+ },
+ {
+  "project": "Bluefin Perps",
+  "group": "Bluefin Pro (the current app)",
+  "step": 3,
+  "text": "Once settlement is done, go to bluefin.io, connect the wallet you traded with and open the Portfolio page.",
+  "link": "https://learn.bluefin.io/bluefin/bluefin-perps-exchange/final-delisting-on-bluefin-pro"
+ },
+ {
+  "project": "Bluefin Perps",
+  "group": "Bluefin Pro (the current app)",
+  "step": 4,
+  "text": "Pick Perps in the left-hand menu and click Withdraw.",
+  "link": "https://learn.bluefin.io/bluefin/bluefin-perps-exchange/final-delisting-on-bluefin-pro"
+ },
+ {
+  "project": "Bluefin Perps",
+  "group": "Bluefin Pro (the current app)",
+  "step": 5,
+  "text": "Enter the amount, then confirm the transaction in your wallet. The funds go back to that wallet.",
+  "link": "https://learn.bluefin.io/bluefin/bluefin-perps-exchange/final-delisting-on-bluefin-pro"
+ },
+ {
+  "project": "Bluefin Perps",
+  "group": "Bluefin Pro (the current app)",
+  "step": 6,
+  "text": "Optional: to keep your trade history, open Portfolio, then Perps, then the Trades tab, and click Export all.",
+  "link": "https://learn.bluefin.io/bluefin/bluefin-perps-exchange/final-delisting-on-bluefin-pro"
+ }
+]
