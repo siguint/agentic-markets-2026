@@ -213,7 +213,7 @@
       <p class="sd-kpi-note" data-draw="p-peakNote">—</p>
     </div>
     <div class="sd-card">
-      <p class="sd-kpi-label">Fees paid by traders, all time</p>
+      <p class="sd-kpi-label">Fees paid by users, all time</p>
       <div class="sd-kpi-value dash-skeleton" data-draw="p-fees" data-source="pStats" data-field="feesAllTime" data-row="0">—</div>
       <p class="sd-kpi-note" data-draw="p-feesNote">—</p>
     </div>
@@ -227,7 +227,7 @@
     </div>
     <div class="sd-card" id="p-feesChart">
       <h2>Fees per month</h2>
-      <p class="sd-sub">Trading fees paid by users, summed by calendar month.</p>
+      <p class="sd-sub">Fees paid by users (trading fees for apps, transaction fees for chains), by calendar month.</p>
       <div class="sd-chart" data-draw="p-feeChart" data-source="pMonthlyFees"></div>
     </div>
   </section>
@@ -623,6 +623,7 @@ function sdShow(project) {
 window.sdOpen = function (project) {
   dash.setParams({ project });
   sdShow(project);
+  if (window.sdAgentToggle) window.sdAgentToggle(project);
   dash.setLink('p-' + window.sdSlug(project));
   document.querySelectorAll('.sd-view-project').forEach((el) => el.scrollIntoView({ block: 'start' }));
 };
@@ -718,7 +719,7 @@ sdStat('p-tvlChangeNote', (r) => r.tvlAtAnnouncement !== null ? 'From ' + window
 sdStat('p-peak', (r) => window.sdMoney(r.peakTvl));
 sdStat('p-peakNote', (r) => r.peakDate ? 'On ' + window.sdFmt(r.peakDate) + '; now ' + sdPct(r.peakDrawdownPct) + ' from the peak.' : '—');
 sdStat('p-fees', (r) => window.sdMoney(r.feesAllTime));
-sdStat('p-feesNote', (r) => r.feesFirstDate ? 'Since ' + window.sdFmt(r.feesFirstDate) + '.' : '—');
+sdStat('p-feesNote', (r) => r.feesFirstDate ? 'Since ' + window.sdFmt(String(r.feesFirstDate).slice(0, 7)) + '.' : 'No fee data for this project.');
 
 function sdEmpty(el, text) { const p = document.createElement('p'); p.className = 'sd-empty'; p.textContent = text; el.append(p); }
 
@@ -872,7 +873,7 @@ dash.draw('p-steps', (el) => {
     g.rows.forEach((r) => { const li = document.createElement('li'); li.textContent = r.text; ol.append(li); });
     box.append(ol);
     const u = window.sdSafeUrl(g.rows[0].link);
-    if (u) { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'sd-note'; a.style.display = 'inline-block'; a.textContent = 'Bluefin’s guide for this'; box.append(a); }
+    if (u) { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'sd-note'; a.style.display = 'inline-block'; a.textContent = 'Official guide for this'; box.append(a); }
     el.append(box);
   });
 });
@@ -905,6 +906,14 @@ window.addEventListener('beforeprint', () => { document.querySelectorAll('.sd-ag
 
 dash.draw('p-sourceNote', (el) => {
   const p = sdProfile();
-  el.textContent = p ? 'Metrics: ' + p.metricsSource + '. ' + (p.volumeNote || '') : 'Onchain metrics have not been added for this project yet.';
+  el.textContent = p && p.metricsSource ? 'Metrics: ' + p.metricsSource + '. ' + (p.volumeNote || '') : p ? 'DefiLlama has no TVL or fee data for this project.' : 'Onchain metrics have not been added for this project yet.';
 });
+window.sdAgentToggle = function (name) {
+  const box = document.getElementById('p-agent');
+  if (!box) return;
+  const pr = dash.data('profiles');
+  const p = pr.status === 'ok' ? pr.data.find((r) => r.project === name) : null;
+  box.hidden = !(p && p.agentPlaybook);
+};
+dash.onData(() => window.sdAgentToggle(dash.params().project));
 </script>
