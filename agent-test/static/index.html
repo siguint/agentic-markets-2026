@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shutdown risk agent — test</title>
+<style>
+/* Design tokens copied from site/index.html (claude/shutdowns-site) so this page matches the main site. */
+:root {
+  --font-anthropic-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-anthropic-serif: ui-serif, Georgia, "Times New Roman", serif;
+  --cds-font-size-caption: 13px; --cds-font-size-body: 15px; --cds-font-size-heading: 18px; --cds-font-size-title: 30px;
+  --cds-font-weight-medium: 600;
+  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 12px; --cds-gap-lg: 20px; --cds-gap-xl: 32px;
+  --cds-pad-xs: 4px; --cds-pad-sm: 8px; --cds-pad-md: 12px; --cds-pad-lg: 18px; --cds-pad-xl: 28px;
+  --cds-radius: 10px;
+  --color-fg: #1f1e1b; --color-fg-muted: #6b6860; --color-bg: #ffffff; --color-panel: #faf9f6; --color-border-line: #e4e1d9;
+  --color-ok: #2f7d4f; --color-warn: #b26b00; --color-bad: #c2362b;
+  --cds-surface-popover: #ffffff; --cds-shadow-popover: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --dash-series-1: #3f6fd8;
+  --cds-text-secondary: #6b6860; --cds-border: #e4e1d9;
+  --cds-chart-axis: #d6d2c8; --cds-chart-grid: #eeebe4; --cds-chart-reference: #8f8a7e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-fg: #ecebe6; --color-fg-muted: #a5a197; --color-bg: #1c1b19; --color-panel: #252421; --color-border-line: #3a3833;
+    --color-ok: #5cbf86; --color-warn: #e3a447; --color-bad: #ef6b5f;
+    --cds-surface-popover: #2c2b27; --cds-shadow-popover: 0 4px 16px rgba(0, 0, 0, 0.5);
+    --dash-series-1: #7aa2f7;
+    --cds-text-secondary: #a5a197; --cds-border: #3a3833;
+    --cds-chart-axis: #4a4740; --cds-chart-grid: #302e2a; --cds-chart-reference: #8a857a;
+  }
+}
+html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); }
+#root { max-width: 1100px; margin: 0 auto; padding: 24px 20px 48px; }
+.sd { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
+.sd-eyebrow { margin: 0 0 var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.sd-head h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-xs); }
+.sd-lede { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); }
+.sd-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.sd-card h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.sd-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); }
+.sd-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--cds-gap-md); }
+.sd-kpi-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-xs); }
+.sd-kpi-value { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.sd-kpi-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; }
+.sd-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); }
+.sd-btn { font: inherit; font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg); border-radius: 999px; padding: var(--cds-pad-xs) var(--cds-pad-md); cursor: pointer; text-decoration: none; display: inline-block; }
+.sd-btn.primary { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
+.sd-btn:disabled { opacity: .5; cursor: default; }
+.sd-input { font: inherit; font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg); border-radius: var(--cds-radius); padding: var(--cds-pad-sm); width: 100%; box-sizing: border-box; }
+.sd-field { display: flex; flex-direction: column; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); }
+.sd-field span { color: var(--color-fg-muted); }
+.sd-keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: var(--cds-gap-md); margin-top: var(--cds-gap-md); }
+.sd-row { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; }
+.sd-chip { display: inline-block; border: 1px solid var(--color-border-line); border-radius: 999px; padding: 0 6px; margin-right: 4px; white-space: nowrap; font-size: var(--cds-font-size-caption); }
+.sd-pill { display: inline-block; border-radius: 999px; padding: 1px 8px; font-weight: var(--cds-font-weight-medium); white-space: nowrap; border: 1px solid currentColor; font-size: var(--cds-font-size-caption); }
+.sd-pill.ok { color: var(--color-ok); } .sd-pill.warn { color: var(--color-warn); } .sd-pill.bad { color: var(--color-bad); } .sd-pill.muted { color: var(--color-fg-muted); border-style: dashed; }
+.sd-banner { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); align-items: center; border: 1px solid var(--color-border-line); border-left: 4px solid var(--color-warn); border-radius: var(--cds-radius); padding: var(--cds-pad-md) var(--cds-pad-lg); background: var(--color-panel); font-size: var(--cds-font-size-body); }
+.sd-banner.bad { border-left-color: var(--color-bad); } .sd-banner.muted { border-left-color: var(--color-fg-muted); }
+.sd-search-wrap { position: relative; flex: 1 1 320px; }
+.sd-drop { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); background: var(--cds-surface-popover); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); max-height: 360px; overflow-y: auto; }
+.sd-drop[hidden] { display: none; }
+.sd-opt { display: flex; gap: var(--cds-gap-sm); align-items: center; padding: var(--cds-pad-sm) var(--cds-pad-md); cursor: pointer; font-size: var(--cds-font-size-caption); border-bottom: 1px solid var(--color-border-line); }
+.sd-opt:last-child { border-bottom: 0; }
+.sd-opt:hover, .sd-opt[aria-selected="true"] { background: var(--color-panel); }
+.sd-opt .meta { color: var(--color-fg-muted); margin-left: auto; text-align: right; white-space: nowrap; }
+.sd-logo { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; flex: none; background: var(--color-border-line); }
+.sd-logo.lg { width: 40px; height: 40px; }
+.sd-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--cds-gap-sm); margin-top: var(--cds-gap-md); }
+.sd-option { display: flex; gap: var(--cds-gap-sm); align-items: center; text-align: left; font: inherit; font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); cursor: pointer; }
+.sd-option:hover { border-color: var(--color-fg-muted); }
+.sd-steps-log { margin: 0; padding-left: 1.2em; display: grid; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); }
+.sd-steps-log li.done { color: var(--color-fg-muted); }
+.sd-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); }
+.sd-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.sd-table td { padding: var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.sd-table a, .sd-card a { color: inherit; }
+.sd-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sd-muted { color: var(--color-fg-muted); }
+.sd-quote { margin: var(--cds-gap-xs) 0 0; padding-left: var(--cds-pad-md); border-left: 2px solid var(--color-border-line); font-size: var(--cds-font-size-body); }
+.sd-ev { padding: var(--cds-pad-md) 0; border-top: 1px solid var(--color-border-line); font-size: var(--cds-font-size-caption); }
+.sd-ev:first-of-type { border-top: 0; }
+.sd-checklist { margin: 0; padding-left: 1.4em; display: grid; gap: var(--cds-gap-sm); font-size: var(--cds-font-size-body); }
+.sd-summary { font-size: var(--cds-font-size-body); line-height: 1.5; margin: 0; }
+.sd-bar { height: 8px; border-radius: 999px; background: var(--color-border-line); overflow: hidden; margin-top: var(--cds-gap-sm); }
+.sd-bar > i { display: block; height: 100%; background: currentColor; }
+.sd-foot { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+/* Charts — same rules as site/page.html */
+.sd-chart { position: relative; min-height: 220px; }
+.sd-chart svg { display: block; width: 100%; }
+.sd-chart .tick text, .sd-chart .sd-axis-label { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.sd-chart .domain, .sd-chart .tick line { stroke: var(--cds-chart-axis); }
+.sd-chart .sd-grid line { stroke: var(--cds-chart-grid); }
+.sd-chart .sd-grid .domain { display: none; }
+.sd-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; }
+.sd-empty { color: var(--color-fg-muted); padding: var(--cds-pad-md) 0; }
+.sd-marker { stroke: var(--cds-chart-reference); stroke-dasharray: 3 3; }
+.sd-marker-label { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.sd-line { fill: none; stroke-width: 1.5; }
+.sd-area { opacity: 0.12; }
+/* Embedded swap */
+.sd-swap { display: flex; flex-direction: column; gap: var(--cds-gap-md); border: 1px solid var(--color-border-line); background: var(--color-bg); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); max-width: 520px; }
+.sd-swap-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--cds-gap-sm); }
+.sd-swap [data-r="status"] { font-size: var(--cds-font-size-caption); flex: 1 1 200px; }
+.sd-swap select.sd-input { padding: 6px var(--cds-pad-sm); }
+.sd-swap input[data-r="amt"] { font-family: var(--font-anthropic-serif); font-size: 22px; padding: 6px var(--cds-pad-sm); }
+.sd-act { display: grid; grid-template-columns: minmax(300px, 520px) 1fr; gap: var(--cds-gap-lg); align-items: start; }
+@media (max-width: 760px) { .sd-act { grid-template-columns: 1fr; } }
+/* Empty events state */
+.sd-ev-card { display: flex; flex-direction: column; }
+.sd-clear { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: var(--cds-gap-sm); padding: var(--cds-pad-xl) var(--cds-pad-lg); border: 1px dashed var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); }
+.sd-clear-icon { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--color-ok); background: color-mix(in srgb, var(--color-ok) 12%, transparent); }
+.sd-clear h3 { margin: 0; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 22px; }
+.sd-clear p { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); max-width: 46ch; }
+.sd-clear .sd-checks { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: var(--cds-gap-xs); }
+.sd-clear .sd-checks span { font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line); border-radius: 999px; padding: 2px 10px; background: var(--color-panel); }
+.sd-clear .sd-checks span::before { content: "✓ "; color: var(--color-ok); }
+.sd-clear .sd-checks span.off { color: var(--color-fg-muted); border-style: dashed; }
+.sd-clear .sd-checks span.off::before { content: "– "; color: var(--color-fg-muted); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div id="root" class="sd">
+  <header class="sd-head">
+    <p class="sd-eyebrow">Internal test · Claude Sonnet 5.5</p>
+    <h1>Shutdown risk agent</h1>
+    <p class="sd-lede">Pick a project or paste its website. The agent pulls free on-chain and market data, searches X, has Sonnet classify the few relevant posts (quotes are checked word-for-word), and computes the score in code. When a block has no data (no TVL or token, no dated raise) its points are left out of the maximum.</p>
+  </header>
+
+
+  <section class="sd-card">
+    <h2>Score a project</h2>
+    <p class="sd-sub">Start typing to pick from the list, or paste a website and press Enter.</p>
+    <div class="sd-row">
+      <div class="sd-search-wrap">
+        <input class="sd-input" id="q" placeholder="Project name, ticker or website (e.g. Balancer, BAL, balancer.fi)" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="drop">
+        <div class="sd-drop" id="drop" role="listbox" hidden></div>
+      </div>
+      <input class="sd-input" id="handle" placeholder="X handle override (optional)" style="flex:0 1 220px">
+      <button class="sd-btn primary" id="go">Find</button>
+    </div>
+    <p class="sd-foot" style="margin:8px 0 0">See an example: <button class="sd-btn" id="ex-barter">Example: BarterSwap Superposition</button></p>
+    <div id="identify" style="margin-top:12px"></div>
+  </section>
+
+  <section class="sd-card" id="progress" hidden>
+    <h2 id="progress-title">Working…</h2>
+    <ol class="sd-steps-log" id="steps"></ol>
+  </section>
+
+  <div id="report" class="sd" hidden></div>
+  <p class="sd-foot">Risk information, not financial advice. Data: DefiLlama, CoinGecko, RootData, X via twitterapi.io. Scoring weights from the backtest in <a href="https://github.com/siguint/agentic-markets-2026/blob/main/docs/shutdown-probability-scoring.md">docs/shutdown-probability-scoring.md</a>.</p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="charts.js"></script>
+<script src="swap.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
