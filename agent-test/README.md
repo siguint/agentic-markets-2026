@@ -76,7 +76,7 @@ Blocks without data are left out of the maximum: no TVL or token data drops the 
 
 ## Pre-made reports
 
-Projects in the repo's shutdown list (140, from `site/data/*.json`) show their pre-made report instead of a live run: announcement, deadline, write-up, withdrawal steps, timeline and stated figures. A **Run a live check anyway** button runs the agent. The data is read from `$SITE_DATA`, else `../site/data`, else straight from the `origin/claude/shutdowns-site` branch with `git show` (set `SITE_BRANCH` to change it), so nothing is copied.
+Projects in the repo's shutdown list (139, from `site/data/*.json`) show their pre-made report instead of a live run: announcement, deadline, write-up, withdrawal steps, timeline and stated figures. A **Run a live check anyway** button runs the agent. The data is read from `$SITE_DATA`, else `../site/data`, else straight from the `origin/claude/shutdowns-site` branch with `git show` (set `SITE_BRANCH` to change it), so nothing is copied.
 
 ## If a Claude call fails
 

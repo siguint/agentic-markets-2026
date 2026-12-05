@@ -936,9 +936,31 @@ function sdLineChart(el, metric, label) {
     })
     .on('pointerleave', () => { tip.hidden = true; dot.attr('opacity', 0); });
 }
-dash.draw('p-tvlChart', (el) => sdLineChart(el, 'TVL', 'TVL'));
+// Projects without TVL or fees can carry another series (e.g. "sUSD supply", "DUSD supply"); the cards take its name.
+function sdExtraMetric() {
+  const res = dash.data('pSeries');
+  if (res.status !== 'ok' || !res.data) return null;
+  const r = res.data.find((x) => x.metric !== 'TVL' && x.metric !== 'Fees');
+  return r ? r.metric : null;
+}
+function sdHas(metric) { const res = dash.data('pSeries'); return res.status === 'ok' && !!res.data && res.data.some((x) => x.metric === metric); }
+function sdCardText(el, title, sub) {
+  const card = el.closest('.sd-card');
+  if (!card) return;
+  card.querySelector('h2').textContent = title;
+  card.querySelector('.sd-sub').textContent = sub;
+}
+dash.draw('p-tvlChart', (el) => {
+  const extra = sdExtraMetric();
+  if (!sdHas('TVL') && extra) {
+    sdCardText(el, extra, 'Daily, USD, from DefiLlama stablecoins. Dashed lines mark the announcement and closing date');
+    return sdLineChart(el, extra, extra);
+  }
+  sdCardText(el, 'Total value locked', 'Daily, USD. Dashed lines mark the announcement and closing date');
+  sdLineChart(el, 'TVL', 'TVL');
+});
 
-dash.draw('p-feeChart', (el) => {
+function sdFeeBars(el) {
   const res = dash.data('pMonthlyFees');
   el.replaceChildren();
   if (res.status === 'loading') { el.classList.add('dash-skeleton'); return; }
@@ -967,6 +989,15 @@ dash.draw('p-feeChart', (el) => {
       tip.style.top = Math.max(0, py - 34) + 'px';
     })
     .on('pointerleave', () => { tip.hidden = true; });
+}
+dash.draw('p-feeChart', (el) => {
+  const extra = sdExtraMetric();
+  if (!sdHas('Fees') && sdHas('TVL') && extra) {
+    sdCardText(el, extra, 'Daily, USD, from DefiLlama stablecoins');
+    return sdLineChart(el, extra, extra);
+  }
+  sdCardText(el, 'Fees per month', 'Trading fees for apps, transaction fees for chains, monthly');
+  sdFeeBars(el);
 });
 
 dash.draw('p-events', (tb) => {

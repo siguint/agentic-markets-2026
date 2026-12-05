@@ -360,42 +360,35 @@
   "project": "ICON Network",
   "group": "If ICX is on an exchange",
   "step": 1,
-  "text": "Withdraw your ICX to your own ICON-compatible wallet (e.g. Hana Wallet) on the ICON network. Do this early, because exchange withdrawals can be slow or paused.",
+  "text": "Withdraw your ICX to your own ICON-compatible wallet (e.g. Hana Wallet) on the ICON network. Do this early, because exchange withdrawals can be slow or paused. Automatic exchange migration has ended, and ICX on exchanges whose withdrawal window closed is not supported.",
   "link": "https://support.sodax.com/en/articles/16198958-how-do-i-migrate-icx-to-soda-on-a-centralized-exchange"
  },
  {
   "project": "ICON Network",
   "group": "SODAX Migrate",
   "step": 2,
-  "text": "Get a small amount of S on Sonic for gas.",
-  "link": "https://www.sodax.com/exchange/swap"
- },
- {
-  "project": "ICON Network",
-  "group": "SODAX Migrate",
-  "step": 3,
   "text": "Open SODAX Migrate, connect your ICON and Sonic wallets, and choose ICX & SODA.",
   "link": "https://www.sodax.com/exchange/migrate"
  },
  {
   "project": "ICON Network",
   "group": "SODAX Migrate",
-  "step": 4,
+  "step": 3,
   "text": "Enter the ICX amount (or Max), click Migrate, approve in your wallet, and save the transaction hash.",
   "link": "https://support.sodax.com/en/articles/13512380-how-do-i-migrate-icx-to-soda-on-sodax-migrate"
  },
  {
   "project": "ICON Network",
   "group": "SODAX support",
-  "step": 5,
+  "step": 4,
   "text": "By Dec 31, 2026, open a ticket using the chat bubble at support.sodax.com. Give your source wallet address, migration tx hash and ICX amount.",
   "link": "https://support.sodax.com"
  },
  {
   "project": "ICON Network",
   "group": "SODAX support",
-  "step": 6,
-  "text": "Answer any follow-up questions quickly. Verified migrations are paid in SODA in weekly batches.",
+  "step": 5,
+  "text": "Complete the identity check (run by Sumsub) and answer any follow-up questions quickly. Verified migrations are paid in SODA in weekly batches.",
   "link": "https://www.icon.foundation/blog/2026/icx-to-soda-migration-update-open-a-support-ticket-by-december-31"
  },
  {
@@ -444,7 +437,7 @@
   "project": "StandX",
   "group": "Airdrop",
   "step": 1,
-  "text": "Check and claim your DUSD airdrop on the official StandX site, using the wallet you traded with (BNB Chain or Solana). Do this before 2026-12-31 08:00 UTC.",
+  "text": "Check and claim your DUSD airdrop on the official StandX airdrop page with the wallet you use on StandX (BNB Chain or Solana). Claims are open from Nov 1, 00:00 to Dec 31, 2026, 08:00 UTC. No lockup.",
   "link": "https://standx.com"
  },
  {
@@ -472,14 +465,14 @@
   "project": "StandX",
   "group": "DUSD",
   "step": 5,
-  "text": "Redeem DUSD to USDT or USDC on the Portfolio page (Redeem button) by 2027-01-31, or swap it on PancakeSwap or Raydium before liquidity is removed.",
+  "text": "Redeem DUSD to USDT through the official portal (Redeem on the Portfolio page) by 2027-01-31, or swap it on PancakeSwap or Raydium before StandX removes its liquidity that day.",
   "link": "https://docs.standx.com/docs/dusd-solutions/redeeming-dusd"
  },
  {
   "project": "StandX",
   "group": "DUSD",
   "step": 6,
-  "text": "After 7 days, check that the base asset (minus fees) has arrived in your wallet. If you missed the deadline, email support@standx.com.",
+  "text": "Redemptions take 7 days: requests sent by Jan 31 complete by Feb 7, 2027. If you missed the deadline, your balance still belongs to you; email support@standx.com.",
   "link": "https://docs.standx.com/docs/dusd-solutions/redeeming-dusd"
  },
  {
@@ -570,21 +563,21 @@
   "project": "Aura Finance",
   "group": "Stage 1: AURA",
   "step": 3,
-  "text": "Finish stage 1 before 2027-05-10, when stage 1 claims close.",
+  "text": "Finish stage 1 before about May 10, 2027, when stage 1 claims close.",
   "link": "https://app.aura.finance/#/redeem"
  },
  {
   "project": "Aura Finance",
   "group": "Stage 2: rAURA",
   "step": 4,
-  "text": "From 2027-05-10, redeem rAURA for unclaimed treasury assets plus 10% of the 80/20 BAL/WETH BPT.",
+  "text": "From about May 10, 2027, redeem rAURA for unclaimed treasury assets plus 10% of the 80/20 BAL/WETH BPT.",
   "link": "https://x.com/AuraFinance/status/2054904140954849648"
  },
  {
   "project": "Aura Finance",
   "group": "Stage 3: auraBAL",
   "step": 5,
-  "text": "From 2027-05-10, redeem auraBAL for its share of the remaining 90% of the 80/20 BAL/WETH BPT.",
+  "text": "From about May 10, 2027, redeem auraBAL for its share of the remaining 90% of the 80/20 BAL/WETH BPT.",
   "link": "https://app.aura.finance"
  },
  {
@@ -1055,5 +1048,12 @@
   "step": 5,
   "text": "If your funds are on Manta, Zircuit or X Layer, or you were hit by the Base LBTC incident, open a support ticket in ZeroLend's Discord.",
   "link": "https://discord.gg/zerolend"
+ },
+ {
+  "project": "StandX",
+  "group": "DUSD",
+  "step": 7,
+  "text": "If you provide DUSD liquidity on PancakeSwap or Raydium, exit before Jan 31, 2027, when StandX removes its own liquidity.",
+  "link": "https://x.com/StandX_Official/status/2110613283967230232"
  }
 ]

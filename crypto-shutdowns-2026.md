@@ -1,6 +1,6 @@
 # Crypto Project Shutdowns — 2026
 
-Merged list, deduplicated. **140 projects** total. Last updated 2026-12-04.
+Merged list, deduplicated. **139 projects** total. Last updated 2026-12-06.
 
 - Sources:
   - A: the 72-project category list.
@@ -58,25 +58,25 @@ Merged list, deduplicated. **140 projects** total. Last updated 2026-12-04.
 | 41 | Odos Protocol | DEX Aggregator | Multichain | 2026-07-23 | 2026-07-30 | https://x.com/odosprotocol/status/2080337624922018014 |
 | 42 | Shimmer | L1 Test Network | IOTA | 2026-07-23 | 2026-09-30 (L1 + ShimmerEVM stop) | https://blog.shimmer.network/shimmer-is-sunsetting/ |
 | 43 | Movement Labs | L1/L2 (Move) ? | Ethereum | 2026-07-22 | MVMT Labs Chapter 11 2026-07-15; chain still running | https://x.com/wublockchain/status/2079641014067925232 |
-| 44 | Summer.fi | DeFi Frontend | Ethereum | 2026-07-15 | 2026-08-31 (app off) | https://blog.summer.fi/sunsetting-summer-fi-and-the-labs-company/ |
+| 44 | Summer.fi | DeFi Frontend | Ethereum | 2026-07-15 | 2026-08-31 (app off) | http://web.archive.org/web/20260919234946/https://blog.summer.fi/sunsetting-summer-fi-and-the-labs-company/ |
 | 45 | Secret Network L1 | L1 (moving to Arbitrum) | — | 2026-07-07 | 2026-09-01 | https://x.com/SecretNetwork/status/2074562429523304728 |
 | 46 | YGG Play | Web3 Gaming | Abstract | 2026-07-06 | 2026-07-09 (quests end); 2026-07-31 (unstake & claim; site off) | https://x.com/YieldGuild/status/2074151143966478430 *(via Yield Guild Games)* |
-| 47 | Loopring DEX | zkRollup DEX | Ethereum | 2026-07-03 | 2026-06-28 (DEX & AMM off); 2026-08-15 (smart-wallet claims) | https://x.com/loopringorg/status/2072987477405835340 |
-| 48 | Exchange Art | NFT Marketplace | Solana | 2026-07-03 | 2026-08-01 | https://x.com/exchgART *(pinned post)* |
-| 49 | Moonbeam | L1 (relaunching on Base) | Polkadot | 2026-07-03 | 2026-07-31 (GLMR migration deadline) | https://x.com/MoonbeamNetwork/status/2073046469741781197 |
-| 50 | Polygon zkEVM | zkEVM Chain | Ethereum | 2026-07-01 | 2026-07-03 (sequencer off); 2027-12-31 (L1 claims close) | https://forum.polygon.technology/t/polygon-zkevm-mainnet-beta-sunset-claim-your-funds/21856 |
+| 47 | Exchange Art | NFT Marketplace | Solana | 2026-07-03 | 2026-08-01 | https://x.com/exchgART *(pinned post)* |
+| 48 | Moonbeam | L1 (relaunching on Base) | Polkadot | 2026-07-03 | 2026-07-31 (GLMR migration deadline) | https://x.com/MoonbeamNetwork/status/2073046469741781197 |
+| 49 | Polygon zkEVM | zkEVM Chain | Ethereum | 2026-07-01 | 2026-07-03 (sequencer off); 2027-12-31 (L1 claims close) | https://forum.polygon.technology/t/polygon-zkevm-mainnet-beta-sunset-claim-your-funds/21856 |
+| 50 | Loopring DEX | zkRollup DEX | Ethereum | 2026-06-28 *(first post no longer visible)* | 2026-06-28 (DEX & AMM off); 2026-08-15 (smart-wallet claims) | https://x.com/loopringorg/status/2072987477405835340 |
 | 51 | Sophon Chain | L2 | Ethereum | 2026-06-26 | 2026-11-25 (withdraw); 2026-11-30 (mainnet off) | https://x.com/sophon/status/2070192257295335800 |
 | 52 | Oxium | Exchange (Sei) | — | 2026-06-25 | 2026-08-01 | https://x.com/oxiumxyz *(pinned post)* |
 | 53 | Ionic | Lending | Mode, Base | 2026-06-18 | 2026-06-18 | https://x.com/ionicmoney/status/2067518110635016213 |
 | 54 | Soundness | ZK Infrastructure | Sui | 2026-06-18 | services offline; no token or user funds | https://x.com/soundnesslabs/status/2067492901886796006 |
-| 55 | Swellchain | L2 | Ethereum | 2026-06-17 | 2026-06-15 (withdraw); 2026-06-30 (chain off) | https://x.com/swellnetworkio/status/2067031459731570952 |
+| 55 | Swellchain | L2 | Ethereum | 2026-06-16 | 2026-06-23 (bridge out; anything left is unrecoverable) | https://x.com/swellnetworkio/status/2067031459731570952 |
 | 56 | Powerloom | Data Infrastructure | Ethereum | 2026-06-16 | 2026-07-21 (chain off) | https://x.com/powerloom/status/2066566700842221818 |
 | 57 | Satori | Perpetuals | Multichain | 2026-06-16 | 2026-07-16 | https://x.com/satorifinance/status/2066909927973740797 |
 | 58 | Ventuals | Perpetuals | Hyperliquid | 2026-06-15 | 2026-06-18 | https://x.com/ventuals/status/2066517389169025294 |
 | 59 | Fishing Frenzy | Web3 Gaming | Ronin | 2026-06-15 | 2026-06-25 | https://x.com/fishingfrenzyco/status/2066376668357566509 |
 | 60 | OpenRank (Karma3 Labs) | Reputation Infrastructure | — | 2026-06-15 | sites offline; no user funds | https://x.com/SahilDewan/status/2066587393529098534 |
 | 61 | Synthetix sUSD | Stablecoin | Ethereum, Optimism | 2026-06-12 | 2027-06-26 (vested SNX claim opens; claim within 6 months) | https://x.com/synthetix/status/2065431514335379680 |
-| 62 | Pudgy Party | Web3 Gaming | — | 2026-06-12 | immediate (game removed); 2026-12-31 (claim skins in Pudgy World; unofficial source) | https://x.com/playpudgyparty/status/2065555998031384917 |
+| 62 | Pudgy Party | Web3 Gaming | — | 2026-06-12 | immediate (game removed) | https://x.com/playpudgyparty/status/2065555998031384917 |
 | 63 | Goldfinch (Prime) | Lending | Ethereum | 2026-06-12 | GIP-87 passed 2026-06-23: maintenance mode; Prime wound down | https://gov.goldfinch.finance/t/gip-87-maintenance-mode-of-goldfinch-operations-and-wind-down-goldfinch-prime/2202 |
 | 64 | Botanix | Bitcoin L2 | Bitcoin | 2026-06-10 | 2026-08-01 | https://x.com/botanix/status/2064420116578590941 |
 | 65 | Hyli | L1 (ZK) | Hyli | 2026-06-10 | mainnet never launched; sites offline | https://x.com/hyli_org/status/2064678967035224555 |
@@ -111,47 +111,46 @@ Merged list, deduplicated. **140 projects** total. Last updated 2026-12-04.
 | 94 | Lattice | Gaming Infrastructure | Ethereum | 2026-04-14 | 2026-05-15 (Redstone chain off) | https://x.com/latticexyz/status/2044103611072835744 |
 | 95 | Redstone Network | Gaming L2 | Ethereum | 2026-04-14 | 2026-05-15 23:59 UTC (chain off / withdraw) | https://x.com/latticexyz/status/2044103611072835744 *(via Lattice)* |
 | 96 | Megaphone | Social | Multichain | 2026-04-12 | company no longer operating; nothing to withdraw | https://x.com/megaphone_hq/status/2043224242054217793 |
-| 97 | Aura Finance | DeFi | Ethereum | 2026-04-09 *(proposal)* | 2026-05-13 (pools withdraw-only); 2027-05-10 (rAURA claim) | https://x.com/AuraFinance/status/2054904140954849648 |
+| 97 | Aura Finance | DeFi | Ethereum | 2026-04-09 *(proposal)* | 2026-05-13 (pools withdraw-only); ~2027-05-10 (rAURA claim, expected) | https://x.com/AuraFinance/status/2054904140954849648 |
 | 98 | Seamless Protocol | Lending | Base | 2026-04-08 | 2026-07-01 (UI offline) | https://x.com/seamlessfi/status/2041572728239747558 |
-| 99 | Rootstock Token Bridge | Bridge | — | 2026-04-07 | 2026-03-31 (bridging stops); full shutdown mid/late Apr 2026 | https://x.com/rootstock_io/status/2041450828565778814 |
-| 100 | Intergaze | Gaming Chain | Initia | 2026-04-03 | ~2026-04-17 (bridge closed); 2026-05-01 (register wallet for NFT migration) | https://x.com/intergaze_xyz/status/2039881751170818227 |
-| 101 | Dmail | Web3 Mail | Multichain | 2026-04-02 | 2026-05-15 (export emails; nodes off) | https://x.com/dmailofficial/status/2039749505902694636 |
-| 102 | Hashport | Bridge (Hedera) | — | 2026-04-02 | 2026-05-31 | https://x.com/HashportNetwork/status/2039717605553139868 |
-| 103 | Pixiland | Web3 Gaming | — | 2026-04 | 2026-03-01 (withdraw balance & NFTs); Web2 game continues | https://x.com/pixilandsocial/status/2011772403924517133 |
-| 104 | Mercado Coin | Corporate Token | Ethereum | 2026-03-31 | 2026-04-17 (last day to sell/spend; rest converted to BRL) | — |
-| 105 | UX Chain (formerly Umee) | Cosmos L1 | — | 2026-03-31 | 2026-04-30 (liquidations start); 2026-05-15 (fully wound down) | https://x.com/ux_xyz *(pinned post)* |
-| 106 | MilkyWay | Restaking | Celestia / Cosmos | 2026-03-26 | 2026-03-26 (L1 chain off) | https://x.com/milky_way_zone/status/2037020332775923746 |
-| 107 | Balancer Labs (company) | DeFi | Ethereum + multichain | 2026-03-23 | 2026-11-30 (balancer.fi app off; withdraw via legacy.balancer.fi); ~2027-05-31 (BAL redemption opens, end of May); ~2027-11-30 (redemption closes) | https://forum.balancer.fi/t/on-the-future-of-balancer-shutting-down-balancer-labs-supporting-the-path-forward/7002 *(founder)* |
-| 108 | Tally | DAO Tooling | Ethereum | 2026-03-17 | 2026-03-31 (taken over by ScopeLift; now Cactus) | https://x.com/tallyxyz/status/2033917127304814802 |
-| 109 | Genome Protocol | — | Solana | 2026-03-10 | site offline; nothing to withdraw | — |
-| 110 | DataHaven | Analytics / Storage | Ethereum (EigenLayer AVS) | 2026-03-04 | immediate (2026-03-04) | https://x.com/DataHaven_xyz *(profile)* |
-| 111 | Angle Protocol | Stablecoins | Ethereum | 2026-03-04 | 2027-03-01 (redemptions end) | https://x.com/angleprotocol/status/2029161525580112263 |
-| 112 | Genso Online | Web3 Gaming | Polygon | 2026-02-26 | 2026-04-30 (servers off); later changed to a temporary suspension and handover to a new operator | https://genso.game/en/news/detail/?seq=526c50646445324f2b73776279303643576e372f48513d3d |
-| 113 | Colony | Ecosystem Fund | Avalanche | 2026-02-26 | 2026-03-31 (end of Q1, front-end off) | — |
-| 114 | Magic Eden EVM | NFT Infrastructure | Ethereum, Bitcoin | 2026-02-26 | 2026-03-09 (EVM & BTC marketplaces off); 2026-03-27 (BTC API off) | https://x.com/MagicEden/status/2027440753006301398 |
-| 115 | Step Finance | Solana Analytics | Solana | 2026-02-24 | immediate (2026-02-24) | https://x.com/stepfinance_/status/2025986934112145849 |
-| 116 | Remora Markets | Tokenized Stocks | Solana | 2026-02-24 | immediate (2026-02-24); rToken redemptions from ~2026-03-02 | https://x.com/remoramarkets/status/2025986960938995937 |
-| 117 | Catalog | Music NFT Marketplace | — | 2026-02-17 | 2026-03-09 | — |
-| 118 | ZeroLend *(listed as "Zerolandxyz")* | Lending | Multichain L2s | 2026-02-16 | gradual; markets set to 0% LTV, no cutoff | https://x.com/zerolendxyz/status/2023402141545791866 |
-| 119 | Polynomial | Derivatives | Ethereum | 2026-02-13 | 2026-03-03 (chain off) | https://x.com/polynomialfi/status/2022344918111494169 |
-| 120 | aelf ETransfer | Bridge | — | 2026-02-10 | 2026-02-12 (service off) | https://aelf.com/posts/etransfer-service-sunset-announcement |
-| 121 | ICON Network | L1 | ICON | 2026-02-06 | 2026-12-31 (ICX→SODA migration closes; chain halts) | https://x.com/sodaholders/status/2019787072957981150 |
-| 122 | GOAT Gaming | Web3 Gaming | — | 2026-02-02 | 2026-02-13 | https://mightybear.notion.site/FAQ-GOAT-Gaming-Gifts-Fun-Sunset-2f6aa9982d20802e850afb0cc56b05c4 *(studio FAQ)* |
-| 123 | Nifty Gateway *(listed as "NGS")* | NFT Marketplace | Ethereum | 2026-01-28 | 2026-02-23 (platform closed); 2026-04-23 (withdraw NFTs) | https://x.com/niftygateway/status/2016254238347891112 |
-| 124 | Rodeo | NFT / Social | — | 2026-01-27 | 2026-03-10 | https://x.com/saturnial/status/2016212705036939476 *(founder)* |
-| 125 | Forgotten Runiverse | GameFi | Ronin | 2026-01-26 | immediate (2026-01-27) | https://x.com/RuniverseGame/status/2015967471161745673 |
-| 126 | RCADE L3 | Gaming L3 | — | 2026-01-26 | 2026-02-20 | — |
-| 127 | Entropy | Self Custody | Multichain | 2026-01-24 | testnet only; nothing to withdraw | https://x.com/__tux/status/2015111615801131117 |
-| 128 | Slingshot | Trading | Multichain | 2026-01-21 | 2026-02-28 (export keys; infra off) | https://x.com/slingshotcrypto/status/2015912783112499513 |
-| 129 | Bloktopia | Metaverse | Polygon | 2026-01-05 | week of 2026-01-05 (all activity ends) | https://x.com/bloktopia/status/2008213795563270311 |
+| 99 | Intergaze | Gaming Chain | Initia | 2026-04-03 | ~2026-04-17 (bridge closed); 2026-05-01 (register wallet for NFT migration) | https://x.com/intergaze_xyz/status/2039881751170818227 |
+| 100 | Dmail | Web3 Mail | Multichain | 2026-04-02 | 2026-05-15 (export emails; nodes off) | https://x.com/dmailofficial/status/2039749505902694636 |
+| 101 | Hashport | Bridge (Hedera) | — | 2026-04-02 | 2026-05-31 | https://hashport-network.medium.com/the-final-chapter-hashport-to-wind-down-operations-on-may-31-2026-12-00-utc-c2e0aa335c46 |
+| 102 | Mercado Coin | Corporate Token | Ethereum | 2026-03-31 | 2026-04-17 (last day to sell/spend; rest converted to BRL) | — |
+| 103 | UX Chain (formerly Umee) | Cosmos L1 | — | 2026-03-31 | 2026-04-30 (liquidations start); 2026-05-15 (fully wound down) | https://x.com/ux_xyz *(pinned post)* |
+| 104 | MilkyWay | Restaking | Celestia / Cosmos | 2026-03-26 | 2026-03-26 (L1 chain off) | https://x.com/milky_way_zone/status/2037020332775923746 |
+| 105 | Balancer Labs (company) | DeFi | Ethereum + multichain | 2026-03-23 | 2026-10-30 (pools withdrawal-only); 2026-11-30 (partner v3 pools paused; withdraw via legacy.balancer.fi); ~2027-05-31 (BAL redemption opens, end of May); ~2027-11-30 (redemption closes) | https://forum.balancer.fi/t/on-the-future-of-balancer-shutting-down-balancer-labs-supporting-the-path-forward/7002 *(founder)* |
+| 106 | Tally | DAO Tooling | Ethereum | 2026-03-17 | 2026-03-31 (taken over by ScopeLift; now Cactus) | https://x.com/tallyxyz/status/2033917127304814802 |
+| 107 | Rootstock Token Bridge | Bridge | — | 2026-03-11 | 2026-03-31 (bridging stops); full shutdown mid/late Apr 2026 | https://rootstock.io/blog/token-bridge-sunset-how-to-move-your-assets-and-bridge-to-rootstock-via-stargate/ |
+| 108 | Genome Protocol | InfoFi | Solana | 2026-03-10 | site offline; nothing to withdraw | — |
+| 109 | DataHaven | Analytics / Storage | Ethereum (EigenLayer AVS) | 2026-03-04 | immediate (2026-03-04) | https://x.com/DataHaven_xyz *(profile)* |
+| 110 | Angle Protocol | Stablecoins | Ethereum | 2026-03-04 | 2027-03-01 (redemptions end) | https://x.com/angleprotocol/status/2029161525580112263 |
+| 111 | Genso Online | Web3 Gaming | Polygon | 2026-02-26 | 2026-04-30 (servers off); later changed to a temporary suspension and handover to a new operator | https://genso.game/en/news/detail/?seq=526c50646445324f2b73776279303643576e372f48513d3d |
+| 112 | Colony | Ecosystem Fund | Avalanche | 2026-02-26 | 2026-03-31 (end of Q1, front-end off) | — |
+| 113 | Magic Eden EVM | NFT Infrastructure | Ethereum, Bitcoin | 2026-02-26 | 2026-03-09 (EVM & BTC marketplaces off); 2026-03-27 (BTC API off) | https://x.com/MagicEden/status/2027440753006301398 |
+| 114 | Step Finance | Solana Analytics | Solana | 2026-02-24 | immediate (2026-02-24) | https://x.com/stepfinance_/status/2025986934112145849 |
+| 115 | Remora Markets | Tokenized Stocks | Solana | 2026-02-24 | immediate (2026-02-24); rToken redemptions from ~2026-03-02 | https://x.com/remoramarkets/status/2025986960938995937 |
+| 116 | Catalog | Music NFT Marketplace | — | 2026-02-17 | 2026-03-09 | — |
+| 117 | ZeroLend *(listed as "Zerolandxyz")* | Lending | Multichain L2s | 2026-02-16 | gradual; markets set to 0% LTV, no cutoff | https://x.com/zerolendxyz/status/2023402141545791866 |
+| 118 | Polynomial | Derivatives | Ethereum | 2026-02-13 | 2026-03-03 (chain off) | https://x.com/polynomialfi/status/2022344918111494169 |
+| 119 | aelf ETransfer | Bridge | — | 2026-02-10 | 2026-02-12 (service off) | https://aelf.com/posts/etransfer-service-sunset-announcement |
+| 120 | ICON Network | L1 | ICON | 2026-02-06 | 2026-12-31 (ICX→SODA migration closes; chain halts) | https://x.com/sodaholders/status/2019787072957981150 |
+| 121 | GOAT Gaming | Web3 Gaming | — | 2026-02-02 | 2026-02-13 | https://mightybear.notion.site/FAQ-GOAT-Gaming-Gifts-Fun-Sunset-2f6aa9982d20802e850afb0cc56b05c4 *(studio FAQ)* |
+| 122 | Nifty Gateway *(listed as "NGS")* | NFT Marketplace | Ethereum | 2026-01-28 | 2026-02-23 (platform closed); 2026-04-23 (withdraw NFTs) | https://x.com/niftygateway/status/2016254238347891112 |
+| 123 | Rodeo | NFT / Social | — | 2026-01-27 | 2026-03-10 | https://x.com/saturnial/status/2016212705036939476 *(founder)* |
+| 124 | Forgotten Runiverse | GameFi | Ronin | 2026-01-26 | immediate (2026-01-27) | https://x.com/RuniverseGame/status/2015967471161745673 |
+| 125 | RCADE L3 | Gaming L3 | — | 2026-01-26 | 2026-02-20 | — |
+| 126 | Entropy | Self Custody | Multichain | 2026-01-24 | testnet only; nothing to withdraw | https://x.com/__tux/status/2015111615801131117 |
+| 127 | Slingshot | Trading | Multichain | 2026-01-06 *(sunset date)* | 2026-01-06 (app sunset; withdrawals closed Jan 5) | https://help.magiceden.io/en/articles/12315884-slingshot-is-sunsetting-what-this-means-for-you |
+| 128 | Bloktopia | Metaverse | Polygon | 2026-01-05 | week of 2026-01-05 (all activity ends) | https://x.com/bloktopia/status/2008213795563270311 |
+| 129 | Sound xyz | Music NFTs | Base, Optimism | 2025-12 | 2026-01-16 (offline); NFTs stay in wallets | https://paragraph.com/@soundxyz/sunsetting-sound |
 | 130 | Pryzm | Cosmos L1 | Cosmos | 2025-12-15 | 2026-02-09 (chain off) | https://x.com/Pryzm_Zone/status/2000705996969091570 |
-| 131 | Sound xyz | Music NFTs | Base, Optimism | 2025-12 | 2026-01-16 (offline); NFTs stay in wallets | https://paragraph.com/@soundxyz/sunsetting-sound |
-| 132 | Rage Trade | Perpetuals | — | 2025-10-06 | distributions completed 2025-10-14 | https://x.com/rage_trade/status/1975111275668443509 |
-| 133 | Kinto | L2 ? | — | 2025-09 | 2025-09-30 | — |
-| 134 | Pirate Nation | Web3 Gaming | — | 2025-08-18 | 2025-09-18 (game + Apex/Boss chains off) | https://x.com/PirateNation/status/1957529124102357014 |
-| 135 | Nyan Heroes | Web3 Gaming | — | 2025-05-16 | 2025-05-16 (studio closed) | https://x.com/nyanheroes/status/1923349230636421330 |
-| 136 | Amplifi | Trading | — | — | 2026-11-25 | — |
-| 137 | Corn Network | Bitcoin L2 | — | — | 2026-06-30 | — |
-| 138 | Gifts.Fun | Web3 Gaming | — | — | 2026-03-02 | https://mightybear.notion.site/FAQ-GOAT-Gaming-Gifts-Fun-Sunset-2f6aa9982d20802e850afb0cc56b05c4 *(studio FAQ)* |
-| 139 | Ember Sword | Web3 Gaming | — | — | 2025-05-21 | — |
-| 140 | Blank Space | Lending | — | — | — | — |
+| 131 | Rage Trade | Perpetuals | — | 2025-10-06 | distributions completed 2025-10-14 | https://x.com/rage_trade/status/1975111275668443509 |
+| 132 | Kinto | L2 ? | — | 2025-09 | 2025-09-30 | — |
+| 133 | Pirate Nation | Web3 Gaming | — | 2025-08-18 | 2025-09-18 (game + Apex/Boss chains off) | https://x.com/PirateNation/status/1957529124102357014 |
+| 134 | Nyan Heroes | Web3 Gaming | — | 2025-05-16 | 2025-05-16 (studio closed) | https://x.com/nyanheroes/status/1923349230636421330 |
+| 135 | Amplifi | Trading | — | — | 2026-11-25 | — |
+| 136 | Corn Network | Bitcoin L2 | — | — | 2026-06-30 | — |
+| 137 | Gifts.Fun | Web3 Gaming | — | — | 2026-03-02 | https://mightybear.notion.site/FAQ-GOAT-Gaming-Gifts-Fun-Sunset-2f6aa9982d20802e850afb0cc56b05c4 *(studio FAQ)* |
+| 138 | Ember Sword | Web3 Gaming | — | — | 2025-05-21 | — |
+| 139 | Blank Space | Lending | — | — | — | — |

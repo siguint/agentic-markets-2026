@@ -523,9 +523,9 @@
   "announced": "2026-07-15",
   "announcedNote": "",
   "closing": "2026-08-31 (app off)",
-  "link": "https://blog.summer.fi/sunsetting-summer-fi-and-the-labs-company/",
+  "link": "http://web.archive.org/web/20260919234946/https://blog.summer.fi/sunsetting-summer-fi-and-the-labs-company/",
   "linkKind": "Official site",
-  "linkNote": ""
+  "linkNote": "archived copy; blog.summer.fi no longer loads"
  },
  {
   "project": "Secret Network L1",
@@ -556,8 +556,8 @@
   "category": "zkRollup DEX",
   "group": "Chains",
   "chain": "Ethereum",
-  "announced": "2026-07-03",
-  "announcedNote": "",
+  "announced": "2026-06-28",
+  "announcedNote": "first announced on X Jun 28 (post no longer on the profile); link is the Jul 3 asset-return plan",
   "closing": "2026-06-28 (DEX & AMM off); 2026-08-15 (smart-wallet claims)",
   "link": "https://x.com/loopringorg/status/2072987477405835340",
   "linkKind": "X post",
@@ -652,9 +652,9 @@
   "category": "L2",
   "group": "Chains",
   "chain": "Ethereum",
-  "announced": "2026-06-17",
+  "announced": "2026-06-16",
   "announcedNote": "",
-  "closing": "2026-06-15 (withdraw); 2026-06-30 (chain off)",
+  "closing": "2026-06-23 (bridge out; anything left is unrecoverable)",
   "link": "https://x.com/swellnetworkio/status/2067031459731570952",
   "linkKind": "X post",
   "linkNote": ""
@@ -738,7 +738,7 @@
   "chain": "",
   "announced": "2026-06-12",
   "announcedNote": "",
-  "closing": "immediate (game removed); 2026-12-31 (claim skins in Pudgy World; unofficial source)",
+  "closing": "immediate (game removed)",
   "link": "https://x.com/playpudgyparty/status/2065555998031384917",
   "linkKind": "X post",
   "linkNote": ""
@@ -1158,7 +1158,7 @@
   "chain": "Ethereum",
   "announced": "2026-04-09",
   "announcedNote": "proposal",
-  "closing": "2026-05-13 (pools withdraw-only); 2027-05-10 (rAURA claim)",
+  "closing": "2026-05-13 (pools withdraw-only); ~2027-05-10 (rAURA claim, expected)",
   "link": "https://x.com/AuraFinance/status/2054904140954849648",
   "linkKind": "X post",
   "linkNote": ""
@@ -1180,11 +1180,11 @@
   "category": "Bridge",
   "group": "Bridges",
   "chain": "",
-  "announced": "2026-04-07",
+  "announced": "2026-03-11",
   "announcedNote": "",
   "closing": "2026-03-31 (bridging stops); full shutdown mid/late Apr 2026",
-  "link": "https://x.com/rootstock_io/status/2041450828565778814",
-  "linkKind": "X post",
+  "link": "https://rootstock.io/blog/token-bridge-sunset-how-to-move-your-assets-and-bridge-to-rootstock-via-stargate/",
+  "linkKind": "Official site",
   "linkNote": ""
  },
  {
@@ -1219,20 +1219,8 @@
   "announced": "2026-04-02",
   "announcedNote": "",
   "closing": "2026-05-31",
-  "link": "https://x.com/HashportNetwork/status/2039717605553139868",
-  "linkKind": "X post",
-  "linkNote": ""
- },
- {
-  "project": "Pixiland",
-  "category": "Web3 Gaming",
-  "group": "Gaming",
-  "chain": "",
-  "announced": "2026-04",
-  "announcedNote": "",
-  "closing": "2026-03-01 (withdraw balance & NFTs); Web2 game continues",
-  "link": "https://x.com/pixilandsocial/status/2011772403924517133",
-  "linkKind": "X post",
+  "link": "https://hashport-network.medium.com/the-final-chapter-hashport-to-wind-down-operations-on-may-31-2026-12-00-utc-c2e0aa335c46",
+  "linkKind": "Official site",
   "linkNote": ""
  },
  {
@@ -1278,7 +1266,7 @@
   "chain": "Ethereum + multichain",
   "announced": "2026-03-23",
   "announcedNote": "",
-  "closing": "2026-11-30 (balancer.fi app off; withdraw via legacy.balancer.fi); ~2027-05-31 (BAL redemption opens, end of May); ~2027-11-30 (redemption closes)",
+  "closing": "2026-10-30 (pools withdrawal-only); 2026-11-30 (partner v3 pools paused; withdraw via legacy.balancer.fi); ~2027-05-31 (BAL redemption opens, end of May); ~2027-11-30 (redemption closes)",
   "link": "https://forum.balancer.fi/t/on-the-future-of-balancer-shutting-down-balancer-labs-supporting-the-path-forward/7002",
   "linkKind": "Official site",
   "linkNote": "founder"
@@ -1297,7 +1285,7 @@
  },
  {
   "project": "Genome Protocol",
-  "category": "",
+  "category": "InfoFi",
   "group": "Infra & apps",
   "chain": "Solana",
   "announced": "2026-03-10",
@@ -1528,12 +1516,12 @@
   "category": "Trading",
   "group": "Trading",
   "chain": "Multichain",
-  "announced": "2026-01-21",
-  "announcedNote": "",
-  "closing": "2026-02-28 (export keys; infra off)",
-  "link": "https://x.com/slingshotcrypto/status/2015912783112499513",
-  "linkKind": "X post",
-  "linkNote": ""
+  "announced": "2026-01-06",
+  "announcedNote": "app sunset date; Magic Eden announced it earlier (trading off Oct 22, 2025)",
+  "closing": "2026-01-06 (app sunset; withdrawals closed Jan 5)",
+  "link": "https://help.magiceden.io/en/articles/12315884-slingshot-is-sunsetting-what-this-means-for-you",
+  "linkKind": "Official site",
+  "linkNote": "Magic Eden (owner)"
  },
  {
   "project": "Bloktopia",
