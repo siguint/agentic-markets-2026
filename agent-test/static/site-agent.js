@@ -128,15 +128,15 @@
     out.querySelector("#ag-site-go").onclick = () => { const v = out.querySelector("#ag-site").value.trim(); if (v) { view.querySelector("#ag-q").value = v; identify(v); } };
   }
 
-  async function run(entity, live = false) {
+  async function run(entity, live = false, fresh = false) {
     setHash(entity.name);
     box.hidden = true; progress.hidden = false;
     const steps = view.querySelector("#ag-steps"), title = view.querySelector("#ag-ptitle");
     title.textContent = `Checking ${entity.name}…`; steps.innerHTML = "";
     const done = () => steps.querySelectorAll("li").forEach((li) => li.classList.add("done"));
-    await SR.stream(entity, { live }, {
+    await SR.stream(entity, { live, fresh }, {
       step: (t) => { done(); steps.insertAdjacentHTML("beforeend", `<li>${esc(t)}</li>`); },
-      result: (ev) => { title.textContent = `Done in ${ev.seconds}s`; done(); SR.render(ev, box); },
+      result: (ev) => { if (ev.cached_at) progress.hidden = true; else { title.textContent = `Done in ${ev.seconds}s`; done(); } SR.render(ev, box, { onFresh: (en) => run(en, false, true) }); },
       premade: (ev) => { progress.hidden = true; openListed(ev.report.project); },
       error: (t) => steps.insertAdjacentHTML("beforeend", `<li style="color:var(--color-bad)">${esc(t)}</li>`),
     });

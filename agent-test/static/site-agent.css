@@ -91,3 +91,11 @@
 .sd-missing .sd-chip { margin: 0; color: var(--color-fg-muted); }
 .sd-drivers tr.zero td { color: var(--color-fg-muted); }
 .sd-ev-by { margin: 6px 0 0; display: flex; gap: 10px; }
+/* Get an alert */
+.sd-notify-head { display: flex; align-items: center; gap: 12px; }
+.sd-notify-icon { width: 36px; height: 36px; flex: none; border-radius: 10px; display: grid; place-items: center; color: var(--dash-series-1); background: color-mix(in srgb, var(--dash-series-1) 12%, transparent); }
+.sd-notify-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.sd-notify-mail { display: flex; gap: 8px; flex: 1 1 280px; max-width: 420px; }
+.sd-notify-mail .sd-input { flex: 1; }
+.sd-notify .sd-btn { padding: 7px 14px; }
+.sd-checked { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; font-size: 12px; color: var(--color-fg-muted); }

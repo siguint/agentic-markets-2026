@@ -115,7 +115,6 @@
 
 /* Status palette and badges: soft tint in the status colour; banners show the countdown as large coloured text */
 :root { --chip-bg: #f0f1f4; --chip-fg: #3a3f47; --zebra: rgba(16, 24, 40, .035); }
-@media (prefers-color-scheme: dark) { :root { --chip-bg: #24262b; --chip-fg: #c9cdd3; --zebra: rgba(255, 255, 255, .035); } }
 .sd-pill { background: color-mix(in srgb, var(--tone, var(--color-fg-muted)) 13%, transparent); color: var(--tone, var(--color-fg-muted)); }
 .sd-pill::before { content: none; }
 .sd-pill.urgent, .sd-pill.bad { --tone: var(--color-bad); }
@@ -159,6 +158,20 @@
 .sd-lede { font-size: 15px; }
 /* Pill links keep their pill look, no underline */
 .sd-links a, a.sd-btn { text-decoration: none !important; }
+
+/* Custom dropdown */
+.sd-dd-native { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; opacity: 0; pointer-events: none; }
+.sd-dd { position: relative; }
+.sd-dd-btn { font: inherit; font-size: var(--cds-font-size-caption); display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.sd-dd-btn svg { color: var(--color-fg-muted); transition: transform .15s; }
+.sd-dd-btn:hover { border-color: #c9cdd4; }
+.sd-dd-btn[aria-expanded="true"] { border-color: var(--color-fg); }
+.sd-dd-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.sd-dd-list { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; min-width: 200px; margin: 0; padding: 6px; list-style: none; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 12px; box-shadow: 0 12px 32px rgba(16, 24, 40, .12), 0 2px 6px rgba(16, 24, 40, .06); max-height: 320px; overflow: auto; }
+.sd-dd-list li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 7px 10px; border-radius: 8px; font-size: var(--cds-font-size-caption); cursor: pointer; }
+.sd-dd-list li:hover, .sd-dd-list li:focus { background: var(--chip-bg); outline: none; }
+.sd-dd-list li[aria-selected="true"] { font-weight: 600; }
+.sd-dd-list li[aria-selected="true"]::after { content: ""; width: 14px; height: 14px; flex: none; background: var(--dash-series-1); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
 </style>
 
 <div class="sd">
@@ -551,12 +564,48 @@ dash.draw('upcomingRows', (tb) => {
   });
 });
 
+// Custom dropdown over a native <select>: the select keeps the value (and its onchange), the button and list are what people see.
+window.sdDropdown = function (sel) {
+  let dd = sel._dd;
+  if (!dd) {
+    dd = document.createElement('div'); dd.className = 'sd-dd';
+    dd.innerHTML = '<button type="button" class="sd-dd-btn" aria-haspopup="listbox" aria-expanded="false"><span></span>'
+      + '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
+      + '<ul class="sd-dd-list" role="listbox" hidden></ul>';
+    sel.after(dd); sel.classList.add('sd-dd-native'); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true'); sel._dd = dd;
+    const btn = dd.querySelector('button'), list = dd.querySelector('ul');
+    btn.setAttribute('aria-label', sel.getAttribute('aria-label') || 'Choose');
+    const close = () => { list.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+    const open = () => { list.hidden = false; btn.setAttribute('aria-expanded', 'true'); (list.querySelector('[aria-selected="true"]') || list.firstElementChild)?.focus(); };
+    const choose = (v) => { sel.value = v; sel.dispatchEvent(new Event('change')); close(); btn.focus(); window.sdDropdown(sel); };
+    btn.addEventListener('click', () => (list.hidden ? open() : close()));
+    btn.addEventListener('keydown', (ev) => { if (ev.key === 'ArrowDown') { ev.preventDefault(); open(); } });
+    list.addEventListener('click', (ev) => { const li = ev.target.closest('li'); if (li) choose(li.dataset.v); });
+    list.addEventListener('keydown', (ev) => {
+      const items = [...list.children], i = items.indexOf(document.activeElement);
+      if (ev.key === 'ArrowDown') { ev.preventDefault(); items[Math.min(i + 1, items.length - 1)].focus(); }
+      else if (ev.key === 'ArrowUp') { ev.preventDefault(); items[Math.max(i - 1, 0)].focus(); }
+      else if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); if (i >= 0) choose(items[i].dataset.v); }
+      else if (ev.key === 'Escape' || ev.key === 'Tab') { close(); if (ev.key === 'Escape') btn.focus(); }
+    });
+    document.addEventListener('click', (ev) => { if (!dd.contains(ev.target)) close(); });
+  }
+  dd.querySelector('.sd-dd-btn span').textContent = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '';
+  dd.querySelector('.sd-dd-list').replaceChildren(...[...sel.options].map((o) => {
+    const li = document.createElement('li');
+    li.setAttribute('role', 'option'); li.tabIndex = -1; li.dataset.v = o.value; li.textContent = o.text;
+    li.setAttribute('aria-selected', String(o.value === sel.value));
+    return li;
+  }));
+};
+
 dash.draw('groupSel', (sel) => {
   const s = dash.data('shutdowns');
   const groups = s.status === 'ok' ? Array.from(new Set(s.data.map((r) => r.group).filter(Boolean))).sort() : [];
   sel.replaceChildren(new Option('All categories', ''), ...groups.map((g) => new Option(g, g)));
   sel.value = window.sdState.group;
   sel.onchange = () => { window.sdState.group = sel.value; dash.draw('rows'); };
+  window.sdDropdown(sel);
 });
 
 dash.draw('rows', (tb) => {

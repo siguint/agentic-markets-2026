@@ -41,6 +41,27 @@ This serves the shutdowns site at `/` with the agent built in, and this test pag
 
 Checks open at `#check/<name>` in the site's own layout. Projects in the shutdown list always open their pre-rendered page (`#p-…`) instead. On a plain static host without this server the agent files are missing and the site works as before.
 
+## Saved reports and alerts
+
+Every live check is saved in SQLite (`data/agent.db`, or `$DB_PATH`). Opening the same project within 24 hours (`REPORT_CACHE_HOURS`) shows the saved report (the header shows when it was checked, with a Refresh button), so X credits and Claude tokens aren't spent twice. `/api/recent` lists recently checked projects.
+
+Live reports get a **Get an alert** card. People follow a protocol and hear about it if it announces a shutdown:
+
+| Variable | Used for |
+|---|---|
+| `TELEGRAM_BOT_TOKEN` | Telegram alerts. Create the bot with @BotFather; `TELEGRAM_BOT_USERNAME` is optional (read from the API) |
+| `RESEND_API_KEY`, `EMAIL_FROM` | Email alerts through resend.com. `EMAIL_FROM` must use a domain verified in Resend (SPF and DKIM) |
+| `PUBLIC_URL` | Base URL for confirm and unsubscribe links in emails, e.g. `https://shutdowns.example` |
+| `X_CHECK_HOURS` | How often the watcher searches X per protocol, default 24 (the free checks run every watcher pass) |
+| `WATCH_INTERVAL_MIN` | How often the watcher runs, default 360. `0` turns the built-in loop off (then use cron: `python -m pipeline.watcher --once`) |
+
+- **Telegram:** "Notify me in Telegram" opens `t.me/<bot>?start=<token>`; pressing Start links the chat. `/list` and `/stop` (or `/stop 2`) manage it. The bot long-polls, so no public webhook is needed.
+- **Email:** double opt-in. The address gets a confirmation link and nothing else is sent until it's clicked. Every email has an unsubscribe link and `List-Unsubscribe` headers; the unsubscribe page asks for a click so mail scanners can't unsubscribe people.
+- **Watcher:** for each protocol with confirmed subscribers it checks the site's shutdown list (free), DefiLlama's dead flag and shutdown notes (free), and, once a day, new posts from the project's own X account with shutdown words since the last X check (about 15 credits), confirmed by Sonnet only when such posts exist. Each event is sent once per subscriber; a failed send is retried on the next run.
+- **Data kept:** an email address or Telegram chat id per subscription, nothing else about the person.
+
+The server must run as one always-on process for the bot and the watcher (a small VPS or similar). On serverless hosting, switch Telegram to a webhook and run the watcher from a scheduled job.
+
 ## Swap to a stablecoin
 
 When the project has a token, "What you can do" shows a **Swap {TOKEN} to a stablecoin** box: pick the network (Ethereum, Base, Arbitrum, Optimism, Polygon, BNB Chain, Avalanche — wherever CoinGecko lists the token's contract), USDC / USDT / DAI, slippage and amount. It runs on the Uniswap Trading API (classic routing) through the local server's `/api/uniswap/*` proxy, because the API refuses browser calls. Your browser wallet (MetaMask, Rabby…) does the signing: connect → one-time approval if needed → quote (expires after ~30 s) → optional Permit2 signature → swap. Every transaction is confirmed by you in the wallet; the server only forwards validated `check_approval`, `quote` and `swap` requests. Solana-only tokens get a Jupiter link.
@@ -82,6 +103,9 @@ Errors show as a red "Step failed" banner with the API's own message. A 400 on t
 | `pipeline/llm.py` | Sonnet 5.5 classification (with quote check) and summary |
 | `pipeline/score.py` | Score rules, chart choice and suggested actions (swap options per chain) |
 | `pipeline/uniswap.py` | Validated proxy to the Uniswap Trading API |
+| `pipeline/db.py` | SQLite: saved reports, subscriptions, sent alerts, watcher state, views |
+| `pipeline/notify.py` | Telegram bot and Resend email |
+| `pipeline/watcher.py` | Checks followed protocols and sends alerts |
 | `static/` | Test page (`index.html`, `app.js`), shared report rendering (`report.js`, `charts.js`, `swap.js`), site integration (`site-agent.js`, `site-agent.css`) |
 
 Public API responses are cached in `.cache/` for up to a day.

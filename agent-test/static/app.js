@@ -67,14 +67,14 @@ async function identify() {
 
 
 // ---- score: stream progress, then render the report -------------------------
-async function score(entity, live = false) {
+async function score(entity, live = false, fresh = false) {
   $("report").hidden = true; $("progress").hidden = false; $("progress-title").textContent = `${live ? "Live check: " : "Scoring "}${entity.name}…`;
   $("steps").innerHTML = "";
   $("go").disabled = true;
   const done = () => $("steps").querySelectorAll("li").forEach((li) => li.classList.add("done"));
-  await SR.stream(entity, { live, ...keys() }, {
+  await SR.stream(entity, { live, fresh, ...keys() }, {
     step: (t) => { done(); $("steps").insertAdjacentHTML("beforeend", `<li>${esc(t)}</li>`); },
-    result: (ev) => { $("progress-title").textContent = `Done in ${ev.seconds}s`; done(); SR.render(ev, $("report")); },
+    result: (ev) => { if (ev.cached_at) $("progress").hidden = true; else { $("progress-title").textContent = `Done in ${ev.seconds}s`; done(); } SR.render(ev, $("report"), { onFresh: (en) => score(en, false, true) }); },
     premade: (ev) => { $("progress").hidden = true; SR.renderPremade(ev, $("report"), (e) => score(e, true)); },
     error: (t) => $("steps").insertAdjacentHTML("beforeend", `<li style="color:var(--color-bad)">${esc(t)}</li>`),
   });

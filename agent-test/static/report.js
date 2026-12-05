@@ -13,9 +13,9 @@ let config = {};  // which server-side features are on (booleans only)
 const configReady = fetch(API + "/api/config").then((r) => r.json()).then((c) => (config = c)).catch(() => {});
 
 // Stream /api/score. handlers: step(text), result(ev), premade(ev), error(text)
-async function stream(entity, { live = false, x_handle = "" } = {}, h = {}) {
+async function stream(entity, { live = false, fresh = false, x_handle = "" } = {}, h = {}) {
   try {
-    const res = await fetch(API + "/api/score", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ entity, live, x_handle }) });
+    const res = await fetch(API + "/api/score", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ entity, live, fresh, x_handle }) });
     const reader = res.body.getReader(); const dec = new TextDecoder(); let buf = "";
     for (;;) {
       const { value, done } = await reader.read();
@@ -69,7 +69,8 @@ function render(r, box, opts = {}) {
     <section class="sd-card">
       <div class="sd-row" style="gap:12px">${logo(e.logo, "sd-logo lg")}<div><p class="sd-eyebrow" style="margin:0 0 2px">${meta}</p>
       <h2 style="font-family:var(--font-anthropic-serif);font-weight:600;letter-spacing:-0.02em;font-size:26px;margin:0">${esc(e.name)}</h2></div></div>
-      <div class="sd-row" style="margin-top:12px">${links.map((u) => safeUrl(u) ? `<a class="sd-btn" href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace("www.", ""))}</a>` : "").join("")}</div>
+      <div class="sd-row" style="margin-top:12px">${links.map((u) => safeUrl(u) ? `<a class="sd-btn" href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace("www.", ""))}</a>` : "").join("")}
+        ${r.example ? "" : `<span class="sd-checked">Checked ${esc(new Date((r.cached_at || Date.now() / 1000) * 1000).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))}${r.cached_at && opts.onFresh ? `<button class="sd-btn" id="fresh">Refresh</button>` : ""}</span>`}</div>
     </section>
     ${r.example ? `<div class="sd-banner muted"><span><b>Example report</b>, ${esc(r.example.generated)}. News found by web search and classified by Claude, no API credits used. Numbers are live DefiLlama data</span></div>` : ""}
     ${r.notes.filter((n) => /failed|error|declined/i.test(n)).map((n) => `<div class="sd-banner bad"><b>Step failed</b> ${esc(n)}</div>`).join("")}
@@ -86,6 +87,7 @@ function render(r, box, opts = {}) {
       <div class="sd-card"><h2>${c2 ? esc(c2.metric) + (c2.kind === "bar" ? " per month" : "") : "Fees and volume"}</h2><p class="sd-sub">${c2 ? esc(c2.why) + (safeUrl(c2.source) ? `. ${ext(c2.source, "Source")}` : "") : "DefiLlama"}</p><div class="sd-chart" id="ch-2"></div></div>
     </section>` : ""}
     ${r.summary ? `<section class="sd-card"><h2>Summary</h2><p class="sd-summary">${esc(r.summary)}</p></section>` : ""}
+    ${r.example ? "" : `<section class="sd-card sd-notify" id="notify-box" hidden></section>`}
     <section class="sd-card"><h2>What drives the score</h2><p class="sd-sub">Each point comes from a rule in code</p>
       <table class="sd-table sd-drivers"><thead><tr><th>Points</th><th>Block</th><th>Signal</th><th></th></tr></thead><tbody>
       ${s.drivers.map((x) => `<tr class="${x.points ? "" : "zero"}"><td class="sd-num">${x.points > 0 ? "+" : ""}${x.points}</td><td>${esc(x.block)}</td><td>${esc(x.text)}${(x.tags || []).map((t) => `<span class="sd-pill muted">${esc(t)}</span>`).join("")}</td><td style="text-align:right">${ext(x.source, "Source")}</td></tr>`).join("")}
@@ -127,7 +129,45 @@ function render(r, box, opts = {}) {
     else sdVoidChart(el2, { title: "No fees or volume", text: "Nothing tracked on DefiLlama yet", kind: "bar" });
   }
   if (box.querySelector("#swap-box") && window.mountSwap) mountSwap(box.querySelector("#swap-box"), a.swap, () => config.uniswap);
+  if (box.querySelector("#fresh")) box.querySelector("#fresh").onclick = () => opts.onFresh(e);
+  if (box.querySelector("#notify-box")) mountNotify(box.querySelector("#notify-box"), e);
   if (!opts.noScroll) box.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// "Get an alert" card: Telegram deep link and/or email with confirmation. Shown only for channels the server has set up.
+async function mountNotify(el, e) {
+  await configReady;
+  if (!config.telegram && !config.email) return;
+  const bell = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
+  el.innerHTML = `
+    <div class="sd-notify-head"><span class="sd-notify-icon">${bell}</span><div><h2 style="margin:0">Get an alert</h2>
+      <p class="sd-sub" style="margin:2px 0 0">If ${esc(e.name)} announces a shutdown, we'll tell you</p></div></div>
+    <div class="sd-notify-row">
+      ${config.telegram ? `<button class="sd-btn primary" id="nt-tg">Notify me in Telegram</button>` : ""}
+      ${config.email ? `<form class="sd-notify-mail" id="nt-mail"><input class="sd-input" type="email" required placeholder="you@example.com" autocomplete="email" aria-label="Email"><button class="sd-btn">Email me</button></form>` : ""}
+    </div>
+    <p class="sd-foot" id="nt-msg" style="margin:8px 0 0"></p>`;
+  el.hidden = false;
+  const msg = (t, bad) => { const m = el.querySelector("#nt-msg"); m.textContent = t; m.style.color = bad ? "var(--color-bad)" : ""; };
+  const post = (body) => fetch(API + "/api/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ entity: e, ...body }) })
+    .then(async (r) => ({ ok: r.ok, ...(await r.json().catch(() => ({}))) }));
+  const tg = el.querySelector("#nt-tg");
+  if (tg) tg.onclick = async () => {
+    const win = window.open("", "_blank");  // open synchronously so popup blockers allow it
+    const r = await post({ channel: "telegram" });
+    if (r.ok && r.link && /^https:\/\/t\.me\//.test(r.link)) {
+      if (win) win.location = r.link; else location.href = r.link;
+      msg("Press Start in Telegram to finish");
+    } else { if (win) win.close(); msg(r.error || "Something went wrong", true); }
+  };
+  const form = el.querySelector("#nt-mail");
+  if (form) form.onsubmit = async (ev) => {
+    ev.preventDefault();
+    const email = form.querySelector("input").value.trim();
+    const r = await post({ channel: "email", email });
+    if (r.ok) { msg(r.status === "already" ? "You already get alerts for this project" : `Check ${email} and confirm to start alerts`); form.reset(); }
+    else msg(r.error || "Something went wrong", true);
+  };
 }
 
 function noEvents(r) {
