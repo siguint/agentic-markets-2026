@@ -2,13 +2,13 @@
 <meta name="dash-form" content="dashboard">
 <style>
 .sd { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
-.sd-head h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-xs); }
+.sd-head h1 { font-family: var(--font-anthropic-serif); font-weight: 600; letter-spacing: -0.02em; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-xs); }
 .sd-lede { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); max-width: 70ch; }
 .sd-lede b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
 .sd-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
 .sd-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--cds-gap-md); }
 .sd-kpi-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-xs); }
-.sd-kpi-value { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.sd-kpi-value { font-family: var(--font-anthropic-serif); font-weight: 600; letter-spacing: -0.02em; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.1; }
 .sd-kpi-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; }
 .sd-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); }
 .sd-card h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
@@ -40,12 +40,12 @@
 .sd-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sd-name { font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-body); }
 .sd-muted { color: var(--color-fg-muted); }
-.sd-chip { display: inline-block; border: 1px solid var(--color-border-line); border-radius: 999px; padding: 0 6px; margin-right: 4px; white-space: nowrap; }
-.sd-pill { display: inline-block; border-radius: 999px; padding: 1px 8px; font-weight: var(--cds-font-weight-medium); white-space: nowrap; border: 1px solid currentColor; }
-.sd-pill.ahead { color: var(--color-warn); }
-.sd-pill.urgent { color: var(--color-bad); }
-.sd-pill.closed { color: var(--color-fg-muted); }
-.sd-pill.nodate { color: var(--color-fg-muted); border-style: dashed; }
+/* Tags: soft tint, no outline; spacing when a tag follows text */
+.sd-pill { display: inline-flex; align-items: center; border: 0; border-radius: 6px; padding: 2px 8px; font-size: 12px; font-weight: 500; line-height: 1.4; white-space: nowrap; background: color-mix(in srgb, currentColor 12%, transparent); vertical-align: middle; }
+.sd-chip { display: inline-flex; align-items: center; border: 0; border-radius: 6px; padding: 2px 8px; margin-right: 8px; font-size: 12px; font-weight: 500; line-height: 1.4; white-space: nowrap; background: var(--color-border-line); color: var(--color-fg); vertical-align: middle; }
+.sd-pill:not(:first-child), .sd-chip:not(:first-child) { margin-left: 6px; }
+.sd-row > .sd-pill, .sd-row > .sd-chip { margin-left: 0; }
+:is(div, p, br) + .sd-pill:not(:first-child) { margin-left: 0; margin-top: 4px; }
 .sd-closing { min-width: 200px; max-width: 340px; }
 .sd-table a, .sd-mini a { color: inherit; }
 .sd-empty { color: var(--color-fg-muted); padding: var(--cds-pad-md) 0; }
@@ -57,8 +57,6 @@
 .sd-back { font: inherit; font-size: var(--cds-font-size-caption); align-self: flex-start; border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg); border-radius: 999px; padding: var(--cds-pad-xs) var(--cds-pad-md); cursor: pointer; }
 .sd-eyebrow { margin: 0 0 var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .sd-banner { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); align-items: center; border: 1px solid var(--color-border-line); border-left: 4px solid var(--color-warn); border-radius: var(--cds-radius); padding: var(--cds-pad-md) var(--cds-pad-lg); background: var(--color-panel); font-size: var(--cds-font-size-body); }
-.sd-banner.urgent { border-left-color: var(--color-bad); }
-.sd-banner.closed, .sd-banner.nodate { border-left-color: var(--color-fg-muted); }
 .sd-banner a { color: inherit; }
 .sd-dl { margin: 0; display: grid; gap: var(--cds-gap-md); }
 .sd-dl dt { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 2px; }
@@ -85,6 +83,82 @@
 @media print { .sd-pre { max-height: none; } .sd-copy { display: none; } }
 @media print { .sd-back { display: none; } }
 @media print { .sd-controls { display: none; } .sd-mini-wrap { max-height: none; } }
+/* Empty states */
+.sd-void { position: relative; height: 220px; }
+.sd-void-svg { display: block; width: 100%; }
+.sd-void-grid { stroke: var(--cds-chart-grid); stroke-dasharray: 2 4; }
+.sd-void-line { fill: none; stroke: var(--color-border-line); stroke-width: 2; }
+.sd-void-area { fill: var(--color-border-line); opacity: .35; }
+.sd-void-bar { fill: var(--color-border-line); opacity: .55; }
+.sd-void-card { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: 10px; padding: 10px 14px 10px 10px; box-shadow: 0 4px 14px rgba(0, 0, 0, .06); max-width: 85%; white-space: nowrap; }
+.sd-void-card b { display: block; font-size: 14px; font-weight: 600; }
+.sd-void-card small { display: block; font-size: 12px; color: var(--color-fg-muted); }
+.sd-void-icon { width: 30px; height: 30px; flex: none; border-radius: 8px; display: grid; place-items: center; color: var(--color-fg-muted); background: var(--color-panel); border: 1px solid var(--color-border-line); }
+.sd-kpi-na { font-size: 18px !important; color: var(--color-fg-muted); font-weight: 500 !important; letter-spacing: 0 !important; }
+.sd-scan-head { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: color-mix(in srgb, var(--color-ok) 9%, transparent); }
+.sd-scan-head.partial { background: var(--color-bg); border: 1px solid var(--color-border-line); }
+.sd-scan-icon { width: 30px; height: 30px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--color-ok); color: #fff; }
+.sd-scan-head.partial .sd-scan-icon { background: color-mix(in srgb, var(--color-ok) 14%, transparent); color: var(--color-ok); }
+.sd-scan-head b { display: block; font-size: 15px; font-weight: 600; }
+.sd-scan-head small { display: block; font-size: 12px; color: var(--color-fg-muted); }
+.sd-scan-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); column-gap: 20px; }
+.sd-scan-list li { display: flex; align-items: center; gap: 8px; padding: 9px 2px; border-bottom: 1px solid var(--color-border-line); font-size: 13px; }
+.sd-scan-list li svg { color: var(--color-ok); flex: none; }
+.sd-scan-list li.off { color: var(--color-fg-muted); }
+.sd-scan-list li.off svg { color: var(--color-fg-muted); }
+.sd-scan-list li .sd-pill { margin-left: auto; }
+.sd-missing { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--color-border-line); font-size: 12px; color: var(--color-fg-muted); }
+.sd-missing > span:first-child { margin-right: 4px; }
+.sd-missing .sd-chip { margin: 0; color: var(--color-fg-muted); }
+.sd-drivers tr.zero td { color: var(--color-fg-muted); }
+.sd-ev-by { margin: 6px 0 0; display: flex; gap: 10px; }
+
+/* Status palette and badges: soft tint in the status colour; banners show the countdown as large coloured text */
+:root { --chip-bg: #f0f1f4; --chip-fg: #3a3f47; --zebra: rgba(16, 24, 40, .035); }
+@media (prefers-color-scheme: dark) { :root { --chip-bg: #24262b; --chip-fg: #c9cdd3; --zebra: rgba(255, 255, 255, .035); } }
+.sd-pill { background: color-mix(in srgb, var(--tone, var(--color-fg-muted)) 13%, transparent); color: var(--tone, var(--color-fg-muted)); }
+.sd-pill::before { content: none; }
+.sd-pill.urgent, .sd-pill.bad { --tone: var(--color-bad); }
+.sd-pill.ahead, .sd-pill.warn { --tone: var(--color-warn); }
+.sd-pill.ok { --tone: var(--color-ok); }
+.sd-pill.closed, .sd-pill.nodate, .sd-pill.muted { --tone: var(--color-fg-muted); }
+.sd-chip { background: var(--chip-bg); color: var(--chip-fg); }
+.sd-banner { display: grid; grid-template-columns: auto 1fr; column-gap: 18px; row-gap: 2px; align-items: center; border: 1px solid var(--color-border-line); border-radius: 12px; padding: 16px 20px; background: var(--color-panel); }
+.sd-banner > :not(.sd-pill) { grid-column: 2; }
+.sd-banner > .sd-pill { grid-row: span 2; grid-column: 1; align-self: stretch; display: flex; align-items: center; margin: 0; padding: 0 18px 0 0; border-radius: 0; background: none; border-right: 1px solid var(--color-border-line); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+.sd-banner > b { font-size: 16px; font-weight: 600; }
+.sd-banner:not(:has(> .sd-pill)) { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+/* Tables: alternating rows instead of rules */
+.sd-table td, .sd-mini td { border-bottom: 0 !important; }
+.sd-table tbody tr:nth-child(even) td, .sd-mini tbody tr:nth-child(even) td { background: var(--zebra); }
+.sd-table tbody td:first-child, .sd-mini tbody td:first-child { border-radius: 6px 0 0 6px; }
+.sd-table tbody td:last-child, .sd-mini tbody td:last-child { border-radius: 0 6px 6px 0; }
+.sd-table thead th, .sd-mini thead th { border-bottom: 1px solid var(--color-border-line); }
+/* Charts: room under the title, centred in tall cards, softer axes, hover focus on bars */
+.sd-card:has(> .sd-chart) { display: flex; flex-direction: column; }
+.sd-card > .sd-chart { flex: 1; display: flex; flex-direction: column; justify-content: center; margin-top: 18px; }
+.sd-chart .sd-grid line { stroke-dasharray: 2 4; }
+.sd-chart .domain { display: none; }
+.sd-chart .tick text { font-size: 11px; }
+.sd-chart svg:has(rect[style*="fill"]:hover) rect[style*="fill"] { opacity: .45; transition: opacity .15s; }
+.sd-chart svg rect[style*="fill"]:hover { opacity: 1 !important; }
+.sd-chart .sd-line { stroke-width: 2; }
+.sd-chart .sd-area { opacity: 1; }
+.sd-end-dot { stroke: var(--color-bg); stroke-width: 2; }
+.sd-end-label { font-size: 11px; font-weight: 600; fill: var(--color-fg); }
+.sd a:not(.sd-btn), .sd-card a:not(.sd-btn) { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
+.sd a:not(.sd-btn):hover, .sd-card a:not(.sd-btn):hover { text-decoration-color: currentColor; }
+
+/* Surfaces: white cards on a light page, hairline border, no grey fill */
+.sd-card, .sd-banner { background: var(--color-panel); border: 1px solid var(--color-border-line); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }
+/* Type: Inter for reading, Plus Jakarta Sans for headings and big numbers */
+.sd-head h1, .sd-card h2, .sd h3, .sd-kpi-value, .sd-banner > b, .sd-banner > .sd-pill, .sd-void-card b, .sd-scan-head b { font-family: var(--font-anthropic-serif); }
+.sd-card { line-height: 1.55; }
+.sd-lede, .sd-summary, .sd-card p, .sd-card li { line-height: 1.6; }
+.sd-table, .sd-mini { line-height: 1.4; }
+.sd-lede { font-size: 15px; }
+/* Pill links keep their pill look, no underline */
+.sd-links a, a.sd-btn { text-decoration: none !important; }
 </style>
 
 <div class="sd">
@@ -98,34 +172,34 @@
     <div class="sd-card">
       <p class="sd-kpi-label">Shutdowns tracked</p>
       <div class="sd-kpi-value dash-skeleton" data-draw="k-total" data-source="totals" data-field="total" data-row="0">—</div>
-      <p class="sd-kpi-note">Onchain projects only. Wallets and offchain companies are excluded.</p>
+      <p class="sd-kpi-note">Onchain projects only, no wallets or offchain companies</p>
     </div>
     <div class="sd-card">
       <p class="sd-kpi-label">Deadlines still ahead</p>
       <div class="sd-kpi-value dash-skeleton" data-draw="k-ahead" data-source="totals" data-field="ahead" data-row="0">—</div>
-      <p class="sd-kpi-note">A withdrawal or shutdown date after today.</p>
+      <p class="sd-kpi-note">Withdrawal or shutdown date after today</p>
     </div>
     <div class="sd-card">
       <p class="sd-kpi-label">Announced in the last 30 days</p>
       <div class="sd-kpi-value dash-skeleton" data-draw="k-last30" data-source="totals" data-field="last30" data-row="0">—</div>
-      <p class="sd-kpi-note">By announcement date.</p>
+      <p class="sd-kpi-note">By announcement date</p>
     </div>
     <div class="sd-card">
       <p class="sd-kpi-label">Chains affected</p>
       <div class="sd-kpi-value dash-skeleton" data-draw="k-chains" data-source="totals" data-field="chains" data-row="0">—</div>
-      <p class="sd-kpi-note">Distinct chains among projects with a known chain.</p>
+      <p class="sd-kpi-note">Distinct chains across listed projects</p>
     </div>
   </section>
 
   <section class="sd-split">
     <div class="sd-card" id="by-month">
       <h2>Shutdowns announced per month</h2>
-      <p class="sd-sub">2026, by announcement date.</p>
+      <p class="sd-sub">2026, by announcement date</p>
       <div class="sd-chart" data-draw="monthChart" data-source="byMonth"></div>
     </div>
     <div class="sd-card" id="upcoming">
       <h2>Upcoming deadlines</h2>
-      <p class="sd-sub">Next withdrawal or shutdown date for each project, soonest first.</p>
+      <p class="sd-sub">Next date per project, soonest first</p>
       <div class="sd-mini-wrap">
         <table class="sd-mini" data-source="upcoming" data-row-key="project">
           <thead><tr><th data-field="project">Project</th><th data-field="nextDeadline">Date</th><th data-field="daysLeft">Days left</th></tr></thead>
@@ -137,7 +211,7 @@
 
   <section class="sd-card" id="all">
     <h2>All shutdowns</h2>
-    <p class="sd-sub">Links go to the project's own X post or official site. Upcoming deadlines come first, soonest at the top, then projects with no fixed date, then closed ones (most recent first). Click a column header to re-sort, or a project name to open its page.</p>
+    <p class="sd-sub">Upcoming deadlines first, then no fixed date, then closed. Click a header to sort or a name to open its page</p>
     <div class="sd-controls">
       <div class="sd-tabs" role="tablist" aria-label="Deadline status">
         <button class="sd-tab" role="tab" data-status="all" aria-selected="true">All<span class="sd-count" data-draw="c-total" data-source="totals" data-field="total" data-row="0">—</span></button>
@@ -188,10 +262,10 @@
     <div class="sd-links" data-draw="p-withdrawLink" data-source="profiles"></div>
     <details class="sd-agent" id="p-agent">
       <summary>For AI agents: step-by-step commands</summary>
-      <p class="sd-sub">A playbook you can paste to an AI agent that runs commands for you. It checks the balance and asks before it sends anything. Your seed phrase or private key never goes in the chat.</p>
+      <p class="sd-sub">Paste it to an AI agent that runs commands. It checks balances and asks before sending. Never share your seed phrase or private key</p>
       <button type="button" class="sd-btn sd-copy">Copy playbook</button>
-      <span class="sd-note sd-copied" hidden>Copied.</span>
-      <span class="sd-note sd-copyfail" hidden>Copying isn't allowed here: select the text below and copy it.</span>
+      <span class="sd-note sd-copied" hidden>Copied</span>
+      <span class="sd-note sd-copyfail" hidden>Copying is blocked here, select the text and copy it</span>
       <pre class="sd-pre" data-draw="p-agentText" data-source="profiles" data-field="agentPlaybook">—</pre>
     </details>
   </section>
@@ -222,12 +296,12 @@
   <section class="sd-split">
     <div class="sd-card" id="p-tvl">
       <h2>Total value locked</h2>
-      <p class="sd-sub">Daily, in US dollars. Dashed lines mark the announcement and the closing date.</p>
+      <p class="sd-sub">Daily, USD. Dashed lines mark the announcement and closing date</p>
       <div class="sd-chart" data-draw="p-tvlChart" data-source="pSeries"></div>
     </div>
     <div class="sd-card" id="p-feesChart">
       <h2>Fees per month</h2>
-      <p class="sd-sub">Fees paid by users (trading fees for apps, transaction fees for chains), by calendar month.</p>
+      <p class="sd-sub">Trading fees for apps, transaction fees for chains, monthly</p>
       <div class="sd-chart" data-draw="p-feeChart" data-source="pMonthlyFees"></div>
     </div>
   </section>
@@ -235,7 +309,7 @@
   <section class="sd-split">
     <div class="sd-card" id="p-timeline">
       <h2>Timeline</h2>
-      <p class="sd-sub">Key dates, oldest first.</p>
+      <p class="sd-sub">Oldest first</p>
       <table class="sd-mini" data-source="events" data-row-key="project,date">
         <thead><tr><th data-field="date">Date</th><th data-field="event">What happened</th></tr></thead>
         <tbody data-draw="p-events"></tbody>
@@ -254,7 +328,7 @@
     </div>
     <div class="sd-card" id="p-facts">
       <h2>Figures from the announcement</h2>
-      <p class="sd-sub">Numbers the project gave itself, not checked independently.</p>
+      <p class="sd-sub">As stated by the project, not verified</p>
       <table class="sd-mini" data-source="facts" data-row-key="project,label">
         <thead><tr><th data-field="label">Figure</th><th data-field="value">Value</th></tr></thead>
         <tbody data-draw="p-factRows"></tbody>
@@ -266,6 +340,37 @@
 </div>
 </div>
 
+<script>
+// Empty chart: a faint ghost of the chart it replaces, with a small centred label. Shared by the site and the agent.
+window.sdVoidChart = window.sdVoidChart || function (el, opts) {
+  opts = opts || {};
+  const W = el.clientWidth || 320, H = 220, m = { t: 12, r: 8, b: 22, l: 8 };
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H); svg.setAttribute("aria-hidden", "true");
+  svg.classList.add("sd-void-svg");
+  const add = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); svg.append(n); return n; };
+  for (let i = 0; i < 4; i++) { const y = m.t + i * (H - m.t - m.b) / 3; add("line", { x1: m.l, x2: W - m.r, y1: y, y2: y, class: "sd-void-grid" }); }
+  const n = 24, base = H - m.b, top = m.t + 30;
+  const ys = Array.from({ length: n }, (_, i) => base - (base - top) * (0.3 + 0.35 * i / n + 0.12 * Math.sin(i / 1.7) + 0.07 * Math.sin(i / 0.9 + 1)));
+  const x = (i) => m.l + i * (W - m.l - m.r) / (n - 1);
+  if (opts.kind === "bar") {
+    const bw = (W - m.l - m.r) / n * 0.7;
+    ys.forEach((y, i) => add("rect", { x: x(i) - bw / 2, y, width: bw, height: base - y, rx: 2, class: "sd-void-bar" }));
+  } else {
+    const d = ys.map((y, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y.toFixed(1)}`).join("");
+    add("path", { d: `${d}L${x(n - 1)},${base}L${x(0)},${base}Z`, class: "sd-void-area" });
+    add("path", { d, class: "sd-void-line" });
+  }
+  const box = document.createElement("div"); box.className = "sd-void";
+  const card = document.createElement("div"); card.className = "sd-void-card";
+  card.innerHTML = `<span class="sd-void-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/><path d="M3 3l18 18"/></svg></span><span><b></b><small></small></span>`;
+  card.querySelector("b").textContent = opts.title || "No data";
+  card.querySelector("small").textContent = opts.text || "";
+  box.append(svg, card);
+  el.replaceChildren(box);
+};
+</script>
 <script>
 window.sdState = { status: 'all', group: '', q: '', sort: 'closing', dir: -1 };
 window.sdToday = function () { return new Date().toISOString().slice(0, 10); };
@@ -373,7 +478,7 @@ dash.draw('t-next', (el) => {
   el.replaceChildren();
   if (u.status !== 'ok' || !u.data || !u.data.length) { el.textContent = '.'; return; }
   const r = u.data[0];
-  el.append('; the next is ');
+  el.append(', next is ');
   const b1 = document.createElement('b');
   b1.dataset.source = 'upcoming'; b1.dataset.field = 'project'; b1.dataset.row = '0';
   b1.textContent = r.project;
@@ -388,7 +493,7 @@ dash.draw('monthChart', (el) => {
   el.replaceChildren();
   if (res.status === 'loading') { el.classList.add('dash-skeleton'); return; }
   el.classList.remove('dash-skeleton');
-  if (res.status !== 'ok' || !res.data) { const p = document.createElement('p'); p.className = 'sd-empty'; p.textContent = 'The chart could not load.'; el.append(p); return; }
+  if (res.status !== 'ok' || !res.data) { const p = document.createElement('p'); p.className = 'sd-empty'; p.textContent = 'Chart failed to load'; el.append(p); return; }
   const data = res.data;
   const W = el.clientWidth || 320, H = 220, m = { t: 18, r: 4, b: 22, l: 4 };
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
@@ -401,7 +506,7 @@ dash.draw('monthChart', (el) => {
   const tip = document.createElement('div'); tip.className = 'sd-tip'; tip.hidden = true; el.append(tip);
   svg.append('g').selectAll('rect').data(data).join('rect')
     .attr('x', (d) => x(d.month)).attr('width', x.bandwidth())
-    .attr('y', (d) => y(d.count)).attr('height', (d) => y(0) - y(d.count)).attr('rx', 2)
+    .attr('y', (d) => y(d.count)).attr('height', (d) => y(0) - y(d.count)).attr('rx', 4)
     .style('fill', dash.colors[0])
     .on('pointerenter pointermove', (ev, d) => {
       tip.hidden = false;
@@ -437,7 +542,7 @@ dash.draw('upcomingRows', (tb) => {
     td.textContent = u.status === 'loading' ? 'Loading…' : 'The deadlines could not load.';
     return;
   }
-  if (!u.data.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 3; td.className = 'sd-empty'; td.textContent = 'No deadlines ahead.'; return; }
+  if (!u.data.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 3; td.className = 'sd-empty'; td.textContent = 'No deadlines ahead'; return; }
   u.data.forEach((r) => {
     const tr = tb.insertRow(); tr.dataset.key = r.project;
     const pc = tr.insertCell(); const pb = document.createElement('button'); pb.type = 'button'; pb.className = 'sd-open'; pb.dataset.open = r.project; pb.textContent = r.project; pc.append(pb);
@@ -497,7 +602,7 @@ dash.draw('rows', (tb) => {
     if (kb === null) return -1;
     return (ka < kb ? -1 : 1) * S.dir;
   });
-  if (!rows.length) { note('No projects match these filters.'); return; }
+  if (!rows.length) { note('No matches'); return; }
   rows.forEach((r) => {
     const x = byProject.get(r.project);
     const tr = tb.insertRow(); tr.dataset.key = r.project;
@@ -671,16 +776,16 @@ function sdWhere(el) { el.dataset.where = 'project=' + encodeURIComponent(window
 dash.draw('p-name', (el) => { const r = sdRow(); el.textContent = r ? r.project : '—'; });
 dash.draw('p-meta', (el) => {
   const r = sdRow();
-  el.textContent = r ? [r.group, r.category, r.chain].filter((x) => x && x !== '—').join(' · ') : '—';
+  el.textContent = r ? [r.group, r.category, r.chain].filter((x, i, a) => x && x !== '—' && a.indexOf(x) === i).join(', ') : '—';
 });
 dash.draw('p-summary', (el) => {
   const p = sdProfile();
   if (p) { sdWhere(el); el.dataset.field = 'summary'; el.textContent = p.summary; }
-  else el.textContent = 'A detailed write-up for this project has not been added yet.';
+  else el.textContent = 'No write-up yet';
 });
 ['reason', 'userAction', 'continues'].forEach((f) => {
   const name = { reason: 'p-reason', userAction: 'p-action', continues: 'p-continues' }[f];
-  dash.draw(name, (el) => { const p = sdProfile(); sdWhere(el); el.textContent = p && p[f] ? p[f] : 'Not added yet.'; });
+  dash.draw(name, (el) => { const p = sdProfile(); sdWhere(el); el.textContent = p && p[f] ? p[f] : 'Not added yet'; });
 });
 
 dash.draw('p-banner', (el) => {
@@ -698,7 +803,7 @@ dash.draw('p-banner', (el) => {
   el.append(b);
   const txt = document.createElement('span');
   txt.className = 'sd-muted';
-  txt.textContent = (r.closing ? String(r.closing).replace(/\d{4}-\d{2}(?:-\d{2})?(?![\d-])/g, (m) => window.sdFmt(m)) : '') + (r.announced && /^20/.test(r.announced) ? ' · announced ' + window.sdFmt(r.announced.slice(0, 10)) : '');
+  txt.textContent = (r.closing ? String(r.closing).replace(/\d{4}-\d{2}(?:-\d{2})?(?![\d-])/g, (m) => window.sdFmt(m)) : '') + (r.announced && /^20/.test(r.announced) ? ', announced ' + window.sdFmt(r.announced.slice(0, 10)) : '');
   el.append(txt);
 });
 
@@ -708,18 +813,20 @@ function sdStat(name, fn) {
     if (t.status === 'loading') return;
     el.classList.remove('dash-skeleton');
     const row = t.status === 'ok' && t.data && t.data[0] ? t.data[0] : null;
-    el.textContent = row ? fn(row) : '—';
+    const v = row ? fn(row) : '—';
+    if (el.classList.contains('sd-kpi-value')) { el.classList.toggle('sd-kpi-na', v === '—'); el.textContent = v === '—' ? 'No data' : v; }
+    else el.textContent = v === '—' ? '' : v;
   });
 }
 const sdPct = (v) => (v === null || v === undefined ? '—' : d3.format('+.0%')(v));
 sdStat('p-tvlNow', (r) => window.sdMoney(r.tvlNow));
-sdStat('p-tvlNowNote', (r) => r.tvlNowDate ? 'As of ' + window.sdFmt(r.tvlNowDate) + '.' : 'No onchain metrics added for this project yet.');
+sdStat('p-tvlNowNote', (r) => r.tvlNowDate ? 'As of ' + window.sdFmt(r.tvlNowDate) : 'No onchain data');
 sdStat('p-tvlChange', (r) => sdPct(r.tvlChangePct));
-sdStat('p-tvlChangeNote', (r) => r.tvlAtAnnouncement !== null ? 'From ' + window.sdMoney(r.tvlAtAnnouncement) + ' on the announcement day.' : 'Needs TVL data and an announcement date.');
+sdStat('p-tvlChangeNote', (r) => r.tvlAtAnnouncement !== null ? 'From ' + window.sdMoney(r.tvlAtAnnouncement) + ' on announcement day' : 'Needs TVL and an announcement date');
 sdStat('p-peak', (r) => window.sdMoney(r.peakTvl));
-sdStat('p-peakNote', (r) => r.peakDate ? 'On ' + window.sdFmt(r.peakDate) + '; now ' + sdPct(r.peakDrawdownPct) + ' from the peak.' : '—');
+sdStat('p-peakNote', (r) => r.peakDate ? 'On ' + window.sdFmt(r.peakDate) + ', now ' + sdPct(r.peakDrawdownPct) + ' from peak' : '');
 sdStat('p-fees', (r) => window.sdMoney(r.feesAllTime));
-sdStat('p-feesNote', (r) => r.feesFirstDate ? 'Since ' + window.sdFmt(String(r.feesFirstDate).slice(0, 7)) + '.' : 'No fee data for this project.');
+sdStat('p-feesNote', (r) => r.feesFirstDate ? 'Since ' + window.sdFmt(String(r.feesFirstDate).slice(0, 7)) : 'No fee data');
 
 function sdEmpty(el, text) { const p = document.createElement('p'); p.className = 'sd-empty'; p.textContent = text; el.append(p); }
 
@@ -728,10 +835,10 @@ function sdLineChart(el, metric, label) {
   el.replaceChildren();
   if (res.status === 'loading') { el.classList.add('dash-skeleton'); return; }
   el.classList.remove('dash-skeleton');
-  if (res.status !== 'ok' || !res.data) { sdEmpty(el, 'The chart could not load.'); return; }
+  if (res.status !== 'ok' || !res.data) { sdEmpty(el, 'Chart failed to load'); return; }
   const parse = d3.utcParse('%Y-%m-%d');
   const data = res.data.filter((r) => r.metric === metric).map((r) => ({ d: parse(r.date), date: r.date, v: r.value })).filter((r) => r.d).sort((a, b) => a.d - b.d);
-  if (!data.length) { sdEmpty(el, 'No ' + label + ' data has been added for this project.'); return; }
+  if (!data.length) { window.sdVoidChart(el, { title: 'No ' + label + ' data', text: 'Not tracked on DefiLlama', kind: 'line' }); return; }
   const W = el.clientWidth || 320, H = 220, m = { t: 22, r: 8, b: 22, l: 48 };
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
     .attr('aria-label', label + ' from ' + window.sdFmt(data[0].date) + ' to ' + window.sdFmt(data[data.length - 1].date) + ', latest ' + window.sdMoney(data[data.length - 1].v));
@@ -747,8 +854,13 @@ function sdLineChart(el, metric, label) {
       if (x(d) - w / 2 < 0 || x(d) + w / 2 > W) t.remove();
     });
   const color = dash.colors[0];
-  svg.append('path').datum(data).attr('class', 'sd-area').style('fill', color).attr('d', d3.area().x((r) => x(r.d)).y0(y(0)).y1((r) => y(r.v)));
-  svg.append('path').datum(data).attr('class', 'sd-line').style('stroke', color).attr('d', d3.line().x((r) => x(r.d)).y((r) => y(r.v)));
+  const gid = 'sdg' + Math.random().toString(36).slice(2, 8);
+  const lg = svg.append('defs').append('linearGradient').attr('id', gid).attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1);
+  lg.append('stop').attr('offset', '0%').style('stop-color', color).attr('stop-opacity', 0.28);
+  lg.append('stop').attr('offset', '100%').style('stop-color', color).attr('stop-opacity', 0);
+  svg.append('path').datum(data).attr('class', 'sd-area').style('fill', 'url(#' + gid + ')').attr('d', d3.area().curve(d3.curveMonotoneX).x((r) => x(r.d)).y0(y(0)).y1((r) => y(r.v)));
+  svg.append('path').datum(data).attr('class', 'sd-line').style('stroke', color).attr('d', d3.line().curve(d3.curveMonotoneX).x((r) => x(r.d)).y((r) => y(r.v)));
+  { const L = data[data.length - 1]; svg.append('circle').attr('class', 'sd-end-dot').attr('cx', x(L.d)).attr('cy', y(L.v)).attr('r', 4).style('fill', color); }
   const row = sdRow();
   const marks = [];
   if (row && /^\d{4}-\d{2}-\d{2}/.test(row.announced || '')) marks.push({ d: parse(row.announced.slice(0, 10)), t: 'Announced' });
@@ -782,9 +894,9 @@ dash.draw('p-feeChart', (el) => {
   el.replaceChildren();
   if (res.status === 'loading') { el.classList.add('dash-skeleton'); return; }
   el.classList.remove('dash-skeleton');
-  if (res.status !== 'ok' || !res.data) { sdEmpty(el, 'The chart could not load.'); return; }
+  if (res.status !== 'ok' || !res.data) { sdEmpty(el, 'Chart failed to load'); return; }
   const data = res.data;
-  if (!data.length) { sdEmpty(el, 'No fee data has been added for this project.'); return; }
+  if (!data.length) { window.sdVoidChart(el, { title: 'No fee data', text: 'Not tracked on DefiLlama', kind: 'bar' }); return; }
   const W = el.clientWidth || 320, H = 220, m = { t: 12, r: 8, b: 22, l: 48 };
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
     .attr('aria-label', 'Monthly fees from ' + window.sdFmt(data[0].month) + ' to ' + window.sdFmt(data[data.length - 1].month) + ', highest ' + window.sdMoney(d3.max(data, (d) => d.fees)));
@@ -796,7 +908,7 @@ dash.draw('p-feeChart', (el) => {
     .call(d3.axisBottom(x).tickValues(data.map((d) => d.month).filter((k) => k.endsWith('-01'))).tickSize(0).tickPadding(6).tickFormat((k) => k.slice(0, 4)));
   const tip = document.createElement('div'); tip.className = 'sd-tip'; tip.hidden = true; el.append(tip);
   svg.append('g').selectAll('rect').data(data).join('rect')
-    .attr('x', (d) => x(d.month)).attr('width', x.bandwidth()).attr('y', (d) => y(d.fees)).attr('height', (d) => y(0) - y(d.fees)).attr('rx', 1)
+    .attr('x', (d) => x(d.month)).attr('width', x.bandwidth()).attr('y', (d) => y(d.fees)).attr('height', (d) => y(0) - y(d.fees)).attr('rx', 3)
     .style('fill', dash.colors[0])
     .on('pointerenter pointermove', (ev, d) => {
       const [px, py] = d3.pointer(ev, el);
@@ -817,7 +929,7 @@ dash.draw('p-events', (tb) => {
   if (!rows.length && row) {
     if (row.announced && /^20/.test(row.announced)) rows.push({ date: row.announced.slice(0, 10), event: 'Shutdown announced', link: row.link, derived: true });
   }
-  if (!rows.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 2; td.className = 'sd-empty'; td.textContent = e.status === 'loading' ? 'Loading…' : 'No dates added yet.'; return; }
+  if (!rows.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 2; td.className = 'sd-empty'; td.textContent = e.status === 'loading' ? 'Loading…' : 'No dates yet'; return; }
   rows.forEach((r) => {
     const tr = tb.insertRow();
     if (!r.derived) tr.dataset.key = encodeURIComponent(p) + ',' + encodeURIComponent(r.date);
@@ -834,7 +946,7 @@ dash.draw('p-factRows', (tb) => {
   tb.replaceChildren();
   const p = window.sdProject();
   const rows = f.status === 'ok' ? f.data.filter((r) => r.project === p) : [];
-  if (!rows.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 2; td.className = 'sd-empty'; td.textContent = f.status === 'loading' ? 'Loading…' : 'None added yet.'; return; }
+  if (!rows.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 2; td.className = 'sd-empty'; td.textContent = f.status === 'loading' ? 'Loading…' : 'None yet'; return; }
   rows.forEach((r) => {
     const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(p) + ',' + encodeURIComponent(r.label);
     const l = tr.insertCell(); l.textContent = r.label;
@@ -854,7 +966,7 @@ dash.draw('p-links', (el) => {
 dash.draw('p-withdrawNote', (el) => {
   const p = sdProfile();
   sdWhere(el);
-  el.textContent = p && p.withdrawNote ? p.withdrawNote : 'Withdrawal steps for this project have not been added yet. Check the announcement link for instructions.';
+  el.textContent = p && p.withdrawNote ? p.withdrawNote : 'No withdrawal steps yet. See the announcement';
 });
 dash.draw('p-steps', (el) => {
   const s = dash.data('steps');
@@ -888,7 +1000,7 @@ dash.draw('p-withdrawLink', (el) => {
 dash.draw('p-agentText', (el) => {
   const p = sdProfile();
   sdWhere(el);
-  el.textContent = p && p.agentPlaybook ? p.agentPlaybook : 'No agent playbook has been added for this project yet.';
+  el.textContent = p && p.agentPlaybook ? p.agentPlaybook : 'No agent playbook yet';
 });
 document.querySelectorAll('.sd-copy').forEach((btn) => {
   btn.addEventListener('click', async () => {
@@ -906,7 +1018,7 @@ window.addEventListener('beforeprint', () => { document.querySelectorAll('.sd-ag
 
 dash.draw('p-sourceNote', (el) => {
   const p = sdProfile();
-  el.textContent = p && p.metricsSource ? 'Metrics: ' + p.metricsSource + '. ' + (p.volumeNote || '') : p ? 'DefiLlama has no TVL or fee data for this project.' : 'Onchain metrics have not been added for this project yet.';
+  el.textContent = p && p.metricsSource ? 'Metrics: ' + p.metricsSource + '. ' + (p.volumeNote || '') : p ? 'No TVL or fee data on DefiLlama' : 'Onchain metrics not added yet';
 });
 window.sdAgentToggle = function (name) {
   const box = document.getElementById('p-agent');
