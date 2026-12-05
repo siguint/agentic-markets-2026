@@ -172,6 +172,25 @@
 .sd-dd-list li:hover, .sd-dd-list li:focus { background: var(--chip-bg); outline: none; }
 .sd-dd-list li[aria-selected="true"] { font-weight: 600; }
 .sd-dd-list li[aria-selected="true"]::after { content: ""; width: 14px; height: 14px; flex: none; background: var(--dash-series-1); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* Project icons */
+.sd-plogo { display: inline-grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 6px; overflow: hidden; background: var(--chip-bg); color: var(--chip-fg); font-size: 11px; font-weight: 600; box-shadow: inset 0 0 0 1px rgba(16, 24, 40, .06); }
+.sd-plogo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sd-plogo.lg { width: 44px; height: 44px; border-radius: 12px; font-size: 18px; }
+.sd-pname { display: inline-flex; align-items: center; gap: 10px; }
+.sd-head h1.sd-with-logo { display: flex; align-items: center; gap: 14px; }
+
+/* Reason legend and stacked bars */
+.sd-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 10px; font-size: 12px; color: var(--color-fg-muted); }
+.sd-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.sd-legend-item i, .sd-tip-list i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
+.sd-legend-item b { color: var(--color-fg); font-weight: 600; }
+.sd-tip-list { white-space: normal; min-width: 190px; }
+.sd-tip-list b { display: block; margin-bottom: 4px; }
+.sd-tip-list div { display: flex; align-items: center; gap: 6px; }
+.sd-mcol { cursor: default; }
+.sd-chart .sd-mcol rect { opacity: 1 !important; }
+.sd-chart svg:has(.sd-mcol:hover) .sd-mcol:not(:hover) { opacity: .45; transition: opacity .15s; }
 </style>
 
 <div class="sd">
@@ -207,7 +226,7 @@
   <section class="sd-split">
     <div class="sd-card" id="by-month">
       <h2>Shutdowns announced per month</h2>
-      <p class="sd-sub">2026, by announcement date</p>
+      <p class="sd-sub">2026, by announcement date and main reason</p>
       <div class="sd-chart" data-draw="monthChart" data-source="byMonth"></div>
     </div>
     <div class="sd-card" id="upcoming">
@@ -443,21 +462,29 @@ dash.calc('totals', {
   }
 });
 
+window.SD_REASONS = [
+  ['Weak usage or revenue', '#3e3eb8'], ['Refocus or owner decision', '#5b5bd6'], ['Funding ran out', '#8184ee'],
+  ['Moving to another chain', '#a8aaf8'], ['Legal or corporate', '#cbccfb'], ['Exploit or bad debt', '#e5484d'], ['Not stated', '#e6e8ec'],
+];
 dash.calc('byMonth', {
   title: 'Shutdowns per month',
-  description: 'Projects counted by the month of their announcement, January to December 2026.',
+  description: 'Projects counted by the month of their announcement, January to December 2026, split by main reason.',
   inputs: ['shutdowns'],
   fn: (shutdowns) => {
-    const counts = {};
-    shutdowns.forEach((r) => {
-      const m = String(r.announced || '').slice(0, 7);
-      if (/^2026-\d{2}$/.test(m)) counts[m] = (counts[m] || 0) + 1;
-    });
+    const keys = window.SD_REASONS.map((r) => r[0]);
     const out = [];
     for (let i = 1; i <= 12; i++) {
-      const m = '2026-' + String(i).padStart(2, '0');
-      out.push({ month: m, count: counts[m] || 0 });
+      const row = { month: '2026-' + String(i).padStart(2, '0'), count: 0 };
+      keys.forEach((k) => (row[k] = 0));
+      out.push(row);
     }
+    shutdowns.forEach((r) => {
+      const m = String(r.announced || '').slice(0, 7);
+      const row = out.find((x) => x.month === m);
+      if (!row) return;
+      const k = keys.includes(r.reasonGroup) ? r.reasonGroup : 'Not stated';
+      row[k] += 1; row.count += 1;
+    });
     return out;
   }
 });
@@ -508,27 +535,48 @@ dash.draw('monthChart', (el) => {
   el.classList.remove('dash-skeleton');
   if (res.status !== 'ok' || !res.data) { const p = document.createElement('p'); p.className = 'sd-empty'; p.textContent = 'Chart failed to load'; el.append(p); return; }
   const data = res.data;
+  const R = window.SD_REASONS, keys = R.map((r) => r[0]), color = new Map(R);
+  // legend with the 2026 total per reason
+  const legend = document.createElement('div'); legend.className = 'sd-legend';
+  R.forEach(([k, c]) => {
+    const n = d3.sum(data, (d) => d[k]);
+    if (!n) return;
+    const it = document.createElement('span'); it.className = 'sd-legend-item';
+    const sw = document.createElement('i'); sw.style.background = c;
+    const b = document.createElement('b'); b.textContent = n;
+    it.append(sw, k + ' ', b); legend.append(it);
+  });
+  el.append(legend);
   const W = el.clientWidth || 320, H = 220, m = { t: 18, r: 4, b: 22, l: 4 };
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
-    .attr('aria-label', 'Bar chart of shutdowns announced per month in 2026: ' + data.map((d) => d3.utcFormat('%b')(window.sdParse(d.month)) + ' ' + d.count).join(', '));
+    .attr('aria-label', 'Stacked bar chart of shutdowns announced per month in 2026 by main reason: ' + data.map((d) => d3.utcFormat('%b')(window.sdParse(d.month)) + ' ' + d.count).join(', '));
   const x = d3.scaleBand().domain(data.map((d) => d.month)).range([m.l, W - m.r]).padding(0.25);
   const y = d3.scaleLinear().domain([0, d3.max(data, (d) => d.count) || 1]).nice().range([H - m.b, m.t]);
   const narrow = W < 420;
   svg.append('g').attr('transform', `translate(0,${H - m.b})`)
-    .call(d3.axisBottom(x).tickSize(0).tickPadding(6).tickFormat((d) => { const f = d3.utcFormat(narrow ? '%b' : '%b')(window.sdParse(d)); return narrow ? f.slice(0, 1) : f; }));
-  const tip = document.createElement('div'); tip.className = 'sd-tip'; tip.hidden = true; el.append(tip);
-  svg.append('g').selectAll('rect').data(data).join('rect')
-    .attr('x', (d) => x(d.month)).attr('width', x.bandwidth())
-    .attr('y', (d) => y(d.count)).attr('height', (d) => y(0) - y(d.count)).attr('rx', 4)
-    .style('fill', dash.colors[0])
-    .on('pointerenter pointermove', (ev, d) => {
-      tip.hidden = false;
-      tip.textContent = d3.utcFormat('%B %Y')(window.sdParse(d.month)) + ': ' + d.count + (d.count === 1 ? ' shutdown' : ' shutdowns');
-      const [px, py] = d3.pointer(ev, el);
-      const left = Math.min(Math.max(0, px + 10), Math.max(0, W - tip.offsetWidth));
-      tip.style.left = left + 'px'; tip.style.top = Math.max(0, py - 34) + 'px';
-    })
-    .on('pointerleave', () => { tip.hidden = true; });
+    .call(d3.axisBottom(x).tickSize(0).tickPadding(6).tickFormat((d) => { const f = d3.utcFormat('%b')(window.sdParse(d)); return narrow ? f.slice(0, 1) : f; }));
+  const tip = document.createElement('div'); tip.className = 'sd-tip sd-tip-list'; tip.hidden = true; el.append(tip);
+  const series = d3.stack().keys(keys)(data);
+  const uid = 'mc' + Math.random().toString(36).slice(2, 7);
+  const defs = svg.append('defs');
+  data.forEach((d, i) => {  // round the top of each whole bar, not every segment
+    defs.append('clipPath').attr('id', uid + i).append('rect').attr('x', x(d.month)).attr('width', x.bandwidth())
+      .attr('y', y(d.count)).attr('height', Math.max(0, y(0) - y(d.count)) + 4).attr('rx', 4);
+  });
+  const show = (ev, d) => {
+    tip.replaceChildren();
+    const h = document.createElement('b'); h.textContent = d3.utcFormat('%B %Y')(window.sdParse(d.month)) + ': ' + d.count + (d.count === 1 ? ' shutdown' : ' shutdowns'); tip.append(h);
+    R.forEach(([k, c]) => { if (!d[k]) return; const row = document.createElement('div'); const sw = document.createElement('i'); sw.style.background = c; row.append(sw, k + ': ' + d[k]); tip.append(row); });
+    tip.hidden = false;
+    const [px, py] = d3.pointer(ev, el);
+    tip.style.left = Math.min(Math.max(0, px + 12), Math.max(0, W - tip.offsetWidth)) + 'px'; tip.style.top = Math.max(0, py - tip.offsetHeight - 8) + 'px';
+  };
+  const cols = svg.append('g').selectAll('g').data(data).join('g').attr('clip-path', (d, i) => `url(#${uid + i})`).attr('class', 'sd-mcol');
+  cols.selectAll('rect').data((d, i) => series.map((s) => ({ key: s.key, y0: s[i][0], y1: s[i][1], d }))).join('rect')
+    .attr('x', (s) => x(s.d.month)).attr('width', x.bandwidth())
+    .attr('y', (s) => y(s.y1)).attr('height', (s) => Math.max(0, y(s.y0) - y(s.y1)))
+    .style('fill', (s) => color.get(s.key));
+  cols.on('pointerenter pointermove', show).on('pointerleave', () => { tip.hidden = true; });
   svg.append('g').selectAll('text').data(data.filter((d) => d.count > 0)).join('text')
     .attr('class', 'sd-bar-label').attr('text-anchor', 'middle')
     .attr('x', (d) => x(d.month) + x.bandwidth() / 2).attr('y', (d) => y(d.count) - 4)
@@ -547,6 +595,21 @@ function sdPill(s) {
   return span;
 }
 
+// Project icon (site/logos, 64px) or a letter placeholder when there is none.
+let sdLogoMap = null, sdLogoSrc = null;
+window.sdLogo = function (project, big) {
+  const s = dash.data('shutdowns');
+  if (s.status === 'ok' && s.data !== sdLogoSrc) { sdLogoSrc = s.data; sdLogoMap = new Map(s.data.map((r) => [r.project, r.logo])); }
+  const box = document.createElement('span');
+  box.className = 'sd-plogo' + (big ? ' lg' : '');
+  box.setAttribute('aria-hidden', 'true');
+  const letter = () => { box.replaceChildren(); box.classList.add('mono'); box.textContent = ((project || '').replace(/[^A-Za-z0-9]/g, '')[0] || '?').toUpperCase(); };
+  const src = sdLogoMap && sdLogoMap.get(project);
+  if (src) { const img = document.createElement('img'); img.src = src; img.alt = ''; img.loading = 'lazy'; img.onerror = letter; box.append(img); } else letter();
+  return box;
+};
+function sdNameCell(project, button) { const w = document.createElement('span'); w.className = 'sd-pname'; w.append(window.sdLogo(project), button); return w; }
+
 dash.draw('upcomingRows', (tb) => {
   const u = dash.data('upcoming');
   tb.replaceChildren();
@@ -558,7 +621,7 @@ dash.draw('upcomingRows', (tb) => {
   if (!u.data.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 3; td.className = 'sd-empty'; td.textContent = 'No deadlines ahead'; return; }
   u.data.forEach((r) => {
     const tr = tb.insertRow(); tr.dataset.key = r.project;
-    const pc = tr.insertCell(); const pb = document.createElement('button'); pb.type = 'button'; pb.className = 'sd-open'; pb.dataset.open = r.project; pb.textContent = r.project; pc.append(pb);
+    const pc = tr.insertCell(); const pb = document.createElement('button'); pb.type = 'button'; pb.className = 'sd-open'; pb.dataset.open = r.project; pb.textContent = r.project; pc.append(sdNameCell(r.project, pb));
     const d = tr.insertCell(); d.className = 'sd-num'; d.textContent = window.sdFmt(r.nextDeadline);
     const c = tr.insertCell(); c.append(sdPill({ status: 'Deadline ahead', daysLeft: r.daysLeft }));
   });
@@ -655,13 +718,13 @@ dash.draw('rows', (tb) => {
   rows.forEach((r) => {
     const x = byProject.get(r.project);
     const tr = tb.insertRow(); tr.dataset.key = r.project;
-    const n = tr.insertCell(); const nm = document.createElement('button'); nm.type = 'button'; nm.className = 'sd-name sd-open'; nm.dataset.open = r.project; nm.textContent = r.project; n.append(nm);
+    const n = tr.insertCell(); const nm = document.createElement('button'); nm.type = 'button'; nm.className = 'sd-name sd-open'; nm.dataset.open = r.project; nm.textContent = r.project; n.append(sdNameCell(r.project, nm));
     const c = tr.insertCell();
     if (r.group) { const chip = document.createElement('span'); chip.className = 'sd-chip'; chip.textContent = r.group; c.append(chip); }
     if (r.category && r.category !== r.group) { const sp = document.createElement('span'); sp.className = 'sd-muted'; sp.textContent = r.category; c.append(sp); }
     tr.insertCell().textContent = r.chain || '—';
     const a = tr.insertCell(); a.className = 'sd-num'; a.textContent = window.sdFmt(r.announced);
-    if (r.announcedNote) { const sp = document.createElement('div'); sp.className = 'sd-muted'; sp.textContent = r.announcedNote; a.append(sp); }
+    if (r.announcedNote) a.title = r.announcedNote;  // kept as a hover note, not a caption, so rows stay compact
     const nd = tr.insertCell(); nd.className = 'sd-num';
     if (x && x.nextDeadline) { const dt = document.createElement('div'); dt.textContent = window.sdFmt(x.nextDeadline); nd.append(dt); }
     nd.append(sdPill(x));
@@ -675,7 +738,7 @@ dash.draw('rows', (tb) => {
     if (url) {
       const aa = document.createElement('a'); aa.href = url; aa.target = '_blank'; aa.rel = 'noopener noreferrer';
       aa.textContent = r.linkKind || 'Link'; l.append(aa);
-      if (r.linkNote) { const sp = document.createElement('div'); sp.className = 'sd-muted'; sp.textContent = r.linkNote; l.append(sp); }
+      if (r.linkNote) l.title = r.linkNote;
     } else { l.className = 'sd-muted'; l.textContent = 'Not found yet'; }
   });
 });
@@ -822,7 +885,7 @@ function sdProfile() {
 }
 function sdWhere(el) { el.dataset.where = 'project=' + encodeURIComponent(window.sdProject()); }
 
-dash.draw('p-name', (el) => { const r = sdRow(); el.textContent = r ? r.project : '—'; });
+dash.draw('p-name', (el) => { const r = sdRow(); el.classList.add('sd-with-logo'); el.replaceChildren(); if (r) el.append(window.sdLogo(r.project, true), r.project); else el.textContent = '—'; });
 dash.draw('p-meta', (el) => {
   const r = sdRow();
   el.textContent = r ? [r.group, r.category, r.chain].filter((x, i, a) => x && x !== '—' && a.indexOf(x) === i).join(', ') : '—';

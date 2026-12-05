@@ -87,7 +87,8 @@ def entity_for(name, rep):
     site = prof.get("website") or ""
     dom = re.sub(r"^https?://(www\.)?", "", site).split("/")[0] or None
     return {"id": "report:" + name, "kind": "report", "name": name, "slug": None,
-            "logo": f"https://{dom}/favicon.ico" if dom else None, "category": rep["shutdown"].get("category"),
+            "logo": ("/" + rep["shutdown"]["logo"]) if rep["shutdown"].get("logo") else (f"https://{dom}/favicon.ico" if dom else None),
+            "category": rep["shutdown"].get("category"),
             "chains": [c.strip() for c in (rep["shutdown"].get("chain") or "").split(",") if c.strip() and c.strip() != "—"],
             "domain": dom, "gecko_id": None, "twitter": None, "symbol": None, "tvl": 0, "dead": True,
             "announced": rep["shutdown"].get("announced")}

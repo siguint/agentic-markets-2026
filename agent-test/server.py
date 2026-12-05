@@ -141,6 +141,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._page("Stop these alerts?", f"<p>You'll stop getting alerts about <b>{html.escape(name)}</b>.</p>"
                                                      f"<form method=\"post\" action=\"/api/unsubscribe?token={html.escape(token)}\"><button>Unsubscribe</button></form>")
         root, path = STATIC, u.path.lstrip("/")
+        if not SITE and path.startswith("logos/"):  # project icons live with the site data
+            root = os.path.join(os.path.dirname(premade.APP), "site")
         if SITE:
             if path == "agent" or path.startswith("agent/"):
                 path = path[len("agent"):].lstrip("/")

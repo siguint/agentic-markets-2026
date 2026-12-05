@@ -79,7 +79,7 @@ def enrich(report_entity):
         return report_entity
     out = dict(report_entity)
     for k in ("logo", "slug", "gecko_id", "twitter", "symbol", "tvl", "chains"):
-        if match.get(k):
+        if match.get(k) and not (k == "logo" and str(out.get("logo") or "").startswith("/logos/")):  # keep the site's checked icon
             out[k] = match[k]
     out["llama_kind"] = match["kind"]
     out["llama_category"] = match.get("category")
