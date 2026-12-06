@@ -1349,7 +1349,7 @@ function sdFormatUnits(v, dec, max = 6) {
 async function sdPost(path, body) {
   const r = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
   const j = await r.json().catch(() => ({}));
-  if (r.status === 503) throw new Error('The site server has no Uniswap API key, so it cannot build the swap. Restart it with UNISWAP_API_KEY=<your key> node site/server.mjs.');
+  if (r.status === 503) throw new Error('The site server has no Uniswap API key, so it cannot build the swap. Set UNISWAP_API_KEY on the server (or in the Vercel project settings) and restart or redeploy it.');
   if (!r.ok) throw new Error(j.error || 'Request failed (' + r.status + ')');
   return j;
 }
