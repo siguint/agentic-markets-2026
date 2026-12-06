@@ -30,7 +30,7 @@
       const q = input.value.trim();
       if (q.length < 2) { items = []; draw(); return; }
       timer = setTimeout(async () => {
-        try { items = ((await fetch(API + "/api/search?q=" + encodeURIComponent(q)).then((r) => r.json())).items || []).slice(0, 8); active = -1; draw(); }
+        try { items = ((await fetch(API + "/agent/api/search?q=" + encodeURIComponent(q)).then((r) => r.json())).items || []).slice(0, 8); active = -1; draw(); }
         catch { items = []; draw(); }
       }, 200);
     });
@@ -98,7 +98,7 @@
     const out = view.querySelector("#ag-identify");
     out.innerHTML = `<p class="sd-muted">Looking up “${esc(text)}”…</p>`;
     let r;
-    try { r = await fetch(API + "/api/identify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) }).then((x) => x.json()); }
+    try { r = await fetch(API + "/agent/api/identify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) }).then((x) => x.json()); }
     catch { out.innerHTML = `<div class="sd-banner bad">The risk check is unavailable right now</div>`; return; }
     if (r.status === "found") { out.innerHTML = ""; return pick(r.entity); }
     if (r.status === "blocked") { out.innerHTML = SR.limitCard(r); return; }

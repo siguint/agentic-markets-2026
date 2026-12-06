@@ -23,7 +23,7 @@ $("q").addEventListener("input", () => {
   const q = $("q").value.trim();
   if (q.length < 2) { items = []; renderDrop(); return; }
   timer = setTimeout(async () => {
-    try { const r = await fetch(API + "/api/search?q=" + encodeURIComponent(q)).then((r) => r.json()); items = r.items || []; active = -1; renderDrop(); }
+    try { const r = await fetch(API + "/agent/api/search?q=" + encodeURIComponent(q)).then((r) => r.json()); items = r.items || []; active = -1; renderDrop(); }
     catch { items = []; renderDrop(); }
   }, 200);
 });
@@ -44,7 +44,7 @@ async function identify() {
   if (!text) return;
   $("identify").innerHTML = `<p class="sd-muted">Looking up “${esc(text)}”…</p>`;
   let r;
-  try { r = await fetch(API + "/api/identify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) }).then((r) => r.json()); }
+  try { r = await fetch(API + "/agent/api/identify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) }).then((r) => r.json()); }
   catch { $("identify").innerHTML = `<div class="sd-banner bad">The local server didn't answer. Is server.py running?</div>`; return; }
   const box = $("identify");
   if (r.status === "found") { box.innerHTML = ""; score(r.entity); return; }

@@ -163,8 +163,8 @@ def _email_html(title, paragraphs, button=None, foot=None):
 
 def send_confirmation(sub):
     name = json.loads(sub["entity"]).get("name", "this project")
-    confirm = f"{public_url()}/api/confirm?token={sub['token']}"
-    unsub = f"{public_url()}/api/unsubscribe?token={sub['token']}"
+    confirm = f"{public_url()}/agent/api/confirm?token={sub['token']}"
+    unsub = f"{public_url()}/agent/api/unsubscribe?token={sub['token']}"
     send_email(sub["address"], f"Confirm shutdown alerts for {name}",
                f"Confirm that you want an email if {name} announces a shutdown:\n{confirm}\n\nIf you didn't ask for this, ignore this email.",
                _email_html(f"Confirm alerts for {name}", [f"Confirm that you want an email if <b>{html.escape(name)}</b> announces a shutdown."],
@@ -175,7 +175,7 @@ def send_confirmation(sub):
 # ---- alerts ---------------------------------------------------------------------
 def deliver(sub, title, lines, link=None):
     """Send one alert to one subscription. Raises on failure so the caller can retry later."""
-    unsub = f"{public_url()}/api/unsubscribe?token={sub['token']}"
+    unsub = f"{public_url()}/agent/api/unsubscribe?token={sub['token']}"
     if sub["channel"] == "telegram":
         body = f"<b>{html.escape(title)}</b>\n\n" + "\n".join(html.escape(x) for x in lines)
         if link:

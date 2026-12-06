@@ -1,0 +1,28 @@
+# The shutdown-risk agent (agent-test/server.py) as a Render web service.
+# The site stays on Vercel; vercel.json sends /agent/* here. Deploy: Render dashboard, New, Blueprint, pick this repo.
+services:
+  - type: web
+    name: sundown-agent
+    runtime: python
+    plan: free
+    rootDir: agent-test
+    buildCommand: pip install anthropic
+    startCommand: python server.py
+    healthCheckPath: /agent/api/config
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: "1"
+      - key: SITE_DATA
+        value: ../site/data
+      - key: PUBLIC_URL
+        value: https://agentic-markets-2026.vercel.app
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: TWITTERAPI_IO_KEY
+        sync: false
+      - key: UNISWAP_API_KEY
+        sync: false
