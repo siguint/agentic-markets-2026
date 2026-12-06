@@ -18,7 +18,7 @@ import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
-from pipeline import db, notify, premade, resolve, run, uniswap, watcher
+from pipeline import db, notify, premade, resolve, run, swapcard, uniswap, watcher
 
 HOST, PORT = os.environ.get("HOST", "127.0.0.1"), int(os.environ.get("PORT", "8742"))
 STATIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
@@ -114,6 +114,7 @@ class Handler(BaseHTTPRequestHandler):
         if u.path == "/api/config":
             cfg = {k: bool(v) for k, v in env_keys().items()}
             cfg.update(telegram=notify.telegram_enabled(), email=notify.email_enabled())
+            cfg["uniswapApi"] = cfg["uniswap"]  # the site's swap card reads this name (same as site/server.mjs)
             return self._json(cfg)
         if u.path == "/api/search":
             q = qs.get("q", [""])[0]
@@ -169,6 +170,10 @@ class Handler(BaseHTTPRequestHandler):
             body = self._body()
         except ValueError:
             return self._json({"error": "bad JSON"}, 400)
+        if u.path in swapcard.PATHS:  # project pages' swap card (site/page.html)
+            site = SITE or os.path.join(os.path.dirname(premade.APP), "site")
+            code, out = swapcard.handle(u.path, body, env_keys()["uniswap"], os.path.realpath(site))
+            return self._json(out, code)
         if u.path.startswith("/api/uniswap/"):
             code, out = uniswap.call(u.path.rsplit("/", 1)[-1], env_keys()["uniswap"], body.get("payload"))
             return self._json(out, code)

@@ -19,7 +19,7 @@ Then open http://127.0.0.1:8742. API keys are read from environment variables (s
 | `TWITTERAPI_IO_KEY` | Official posts, mentions, security-firm alerts, account activity | Yes, for news |
 | `ROOTDATA_API_KEY` | Active flag and total raised | Optional |
 | `COINGECKO_DEMO_KEY` | Higher CoinGecko rate limit | Optional |
-| `UNISWAP_API_KEY` (developers.uniswap.org) | In-page swap of the project's token to a stablecoin | Optional; without it the swap links to the Uniswap app |
+| `UNISWAP_API_KEY` (developers.uniswap.org) | In-page swap of the project's token to a stablecoin, in the report and (with `SITE_DIR`) in the project pages' swap card (`pipeline/swapcard.py`) | Optional; without it the swap links to the Uniswap app |
 
 ```bash
 ANTHROPIC_API_KEY=… TWITTERAPI_IO_KEY=… uv run --python 3.12 --with anthropic python server.py

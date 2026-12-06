@@ -8,7 +8,8 @@
     profiles: 'data/profiles.json',
     facts: 'data/facts.json',
     events: 'data/events.json',
-    steps: 'data/steps.json'
+    steps: 'data/steps.json',
+    swaps: 'data/swaps.json'
   };
   const DEFAULT_PARAMS = { project: '' };
 
