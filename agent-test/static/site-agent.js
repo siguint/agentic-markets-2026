@@ -60,7 +60,6 @@
           <div class="ag-search-wrap"><input class="sd-input" id="ag-q" placeholder="Protocol name, ticker or website" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ag-drop"><div class="sd-drop" id="ag-drop" role="listbox" hidden></div></div>
           <button class="sd-btn primary" id="ag-go">Check</button>
         </div>
-        <p class="sd-foot" style="margin:8px 0 0">Example <button class="sd-btn" id="ag-ex">BarterSwap Superposition</button></p>
         <div id="ag-identify" style="margin-top:12px"></div>
       </section>
       <section class="sd-card" id="ag-progress" hidden><h2 id="ag-ptitle">Working…</h2><ol class="sd-steps-log" id="ag-steps"></ol></section>
@@ -69,12 +68,6 @@
     box = view.querySelector("#ag-report"); progress = view.querySelector("#ag-progress");
     attachSearch(view.querySelector("#ag-q"), view.querySelector("#ag-drop"), pick, identify);
     view.querySelector("#ag-go").onclick = () => identify(view.querySelector("#ag-q").value.trim());
-    view.querySelector("#ag-ex").onclick = async () => {
-      setHash("example");
-      view.querySelector("#ag-identify").innerHTML = ""; progress.hidden = true;
-      try { SR.render(await fetch(ASSETS + "examples/barterswap-superposition.json").then((r) => r.json()), box); }
-      catch (e) { view.querySelector("#ag-identify").innerHTML = `<div class="sd-banner bad">Could not load the example (${esc(e.message)})</div>`; }
-    };
   }
 
   function setHash(q) { history.replaceState(null, "", "#check" + (q ? "/" + encodeURIComponent(q) : "")); }
@@ -108,6 +101,7 @@
     try { r = await fetch(API + "/api/identify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) }).then((x) => x.json()); }
     catch { out.innerHTML = `<div class="sd-banner bad">The risk check is unavailable right now</div>`; return; }
     if (r.status === "found") { out.innerHTML = ""; return pick(r.entity); }
+    if (r.status === "blocked") { out.innerHTML = SR.limitCard(r); return; }
     if (r.status === "limited") {
       out.innerHTML = `<div class="sd-banner muted"><span>${esc(r.message)}</span><button class="sd-btn primary" id="ag-lim">Check anyway</button></div>`;
       out.querySelector("#ag-lim").onclick = () => { out.innerHTML = ""; run(r.entity); };
@@ -137,6 +131,7 @@
       result: (ev) => { if (ev.cached_at) progress.hidden = true; else { title.textContent = `Done in ${ev.seconds}s`; done(); } SR.render(ev, box, { onFresh: (en) => run(en, false, true) }); },
       premade: (ev) => { progress.hidden = true; openListed(ev.report.project); },
       error: (t) => steps.insertAdjacentHTML("beforeend", `<li style="color:var(--color-bad)">${esc(t)}</li>`),
+      limit: (n) => { progress.hidden = true; box.hidden = false; box.innerHTML = SR.limitCard(n); },
     });
   }
 
@@ -190,8 +185,7 @@
     const h = decodeURIComponent(location.hash || "");
     if (h.startsWith("#check")) {
       const q = h.slice(7);
-      if (q === "example") { showCheck("", { keepHash: true }); view.querySelector("#ag-ex").click(); }
-      else showCheck(q, { keepHash: true, run: !!q });
+      showCheck(q, { keepHash: true, run: !!q });
     } else hideCheck();
   }
 

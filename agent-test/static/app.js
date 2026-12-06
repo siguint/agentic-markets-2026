@@ -81,8 +81,3 @@ async function score(entity, live = false, fresh = false) {
   $("go").disabled = false;
 }
 
-$("ex-barter").onclick = async () => {
-  $("identify").innerHTML = ""; $("progress").hidden = true;
-  try { SR.render(await fetch("examples/barterswap-superposition.json").then((r) => r.json()), $("report")); }
-  catch (e) { $("identify").innerHTML = `<div class="sd-banner bad">Could not load the example (${esc(e.message)})</div>`; }
-};

@@ -1,10 +1,21 @@
 """Claude Sonnet 5.5 calls: classify candidate posts into events, and write a short summary."""
 import json
+import os
 import re
 
 import anthropic
 
 MODEL = "claude-sonnet-5-5"
+# Token limits per request (one project check makes at most two calls: classify + summary).
+MAX_INPUT_TOKENS = int(os.environ.get("LLM_MAX_INPUT_TOKENS", "10000"))      # per call, system + user text
+CLASSIFY_MAX_TOKENS = int(os.environ.get("LLM_CLASSIFY_MAX_TOKENS", "2500"))  # output cap for classify
+SUMMARY_MAX_TOKENS = int(os.environ.get("LLM_SUMMARY_MAX_TOKENS", "600"))     # output cap for the summary
+POST_CHARS = 800                                                              # each post is cut to this length
+
+
+def _est_tokens(*parts):
+    """Conservative token estimate (about 3.5 characters per token; errs high so the cap holds)."""
+    return int(sum(len(p) for p in parts) / 3.5) + 1
 PRICE_IN, PRICE_OUT = 2.00, 10.00  # USD per million tokens (Sonnet 5.5)
 EVENT_TYPES = ["official_sunset", "wind_down_vote", "exchange_delisting", "exploit", "team_layoffs_or_exit",
                "token_launch_cancelled", "parent_pulls_back", "pivot", "relaunch_or_denial", "not_relevant"]
@@ -66,7 +77,9 @@ def _api_message(e):
     return (msg or getattr(e, "message", "") or "").strip()[:300]
 
 
-def _call(api_key, system, user, schema=None, max_tokens=4000):
+def _call(api_key, system, user, schema=None, max_tokens=CLASSIFY_MAX_TOKENS):
+    if _est_tokens(system, user) > MAX_INPUT_TOKENS:
+        raise LLMError("Input is too long for one check")
     output_config = {"effort": "low"}
     if schema:
         output_config["format"] = {"type": "json_schema", "schema": schema}
@@ -122,9 +135,19 @@ def classify(api_key, entity, handle, posts):
         return [], None
     lines = [f"Project: {entity['name']}", f"X handle: @{handle}" if handle else "X handle: unknown",
              f"Website: {entity.get('domain') or 'unknown'}", "", "Posts:"]
-    for i, p in enumerate(posts):
-        lines.append(json.dumps({"post_id": f"P{i}", "author": "@" + p["author"], "official_account": p.get("official", False),
-                                 "date": p.get("date"), "text": p["text"][:1200]}, ensure_ascii=False))
+    used = _est_tokens(CLASSIFY_SYSTEM, json.dumps(CLASSIFY_SCHEMA), *lines)
+    kept = 0
+    for i, p in enumerate(posts):  # posts come ranked; stop before the input cap instead of failing
+        line = json.dumps({"post_id": f"P{i}", "author": "@" + p["author"], "official_account": p.get("official", False),
+                           "date": p.get("date"), "text": p["text"][:POST_CHARS]}, ensure_ascii=False)
+        if used + _est_tokens(line) > MAX_INPUT_TOKENS - 200:
+            break
+        lines.append(line)
+        used += _est_tokens(line)
+        kept += 1
+    posts = posts[:kept]
+    if not posts:
+        return [], None
     text, usage = _call(api_key, CLASSIFY_SYSTEM, "\n".join(lines), schema=CLASSIFY_SCHEMA)
     try:
         items = json.loads(text)["items"]
@@ -151,5 +174,5 @@ def classify(api_key, entity, handle, posts):
 
 
 def summarize(api_key, facts):
-    text, usage = _call(api_key, SUMMARY_SYSTEM, json.dumps(facts, ensure_ascii=False, default=str), max_tokens=600)
+    text, usage = _call(api_key, SUMMARY_SYSTEM, json.dumps(facts, ensure_ascii=False, default=str)[:20000], max_tokens=SUMMARY_MAX_TOKENS)
     return text.strip(), usage

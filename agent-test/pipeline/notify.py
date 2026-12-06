@@ -81,6 +81,11 @@ def _handle_update(u):
     cmd = cmd.split("@")[0].lower()
     arg = arg.strip()
     if cmd == "/start" and arg:
+        pending = db.by_token(arg)
+        if pending and pending["channel"] == "telegram" and not pending["confirmed"]:
+            block = db.alert_block(json.loads(pending["entity"]), "telegram", str(chat))
+            if block:
+                return send_telegram(chat, html.escape(block) + "\n\n/list shows what you follow, /stop 2 removes the second one")
         sub = db.confirm(arg, address=str(chat))
         if not sub or sub["channel"] != "telegram":
             return send_telegram(chat, "This link has expired. Open the report again and press <b>Notify me in Telegram</b>.")

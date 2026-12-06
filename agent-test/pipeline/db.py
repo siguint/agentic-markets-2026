@@ -12,6 +12,9 @@ import time
 
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PATH = os.environ.get("DB_PATH") or os.path.join(APP, "data", "agent.db")
+# Alert limits. Every watched project costs a daily X + Claude check, so both are capped.
+ALERTS_PER_SUBSCRIBER = int(os.environ.get("ALERTS_PER_SUBSCRIBER", "20"))  # projects one chat or email can follow
+WATCH_MAX = int(os.environ.get("WATCH_MAX", "200"))                         # projects the watcher checks in total
 _lock = threading.Lock()
 _conn = None
 
@@ -156,9 +159,38 @@ def delete_chat_subscriptions(chat_id, sub_id=None):
     return n
 
 
+def address_count(channel, address):
+    """Subscriptions held by one chat or email (pending ones count too, so confirmation mail can't be spammed)."""
+    return _q("SELECT COUNT(DISTINCT entity_key) AS n FROM subscriptions WHERE channel=? AND address=?", (channel, str(address)), one=True)["n"]
+
+
+def has_subscription(entity_key_, channel, address):
+    return bool(_q("SELECT 1 FROM subscriptions WHERE entity_key=? AND channel=? AND address=? LIMIT 1",
+                   (entity_key_, channel, str(address)), one=True))
+
+
+def is_watched(entity_key_):
+    return bool(_q("SELECT 1 FROM subscriptions WHERE entity_key=? AND confirmed=1 LIMIT 1", (entity_key_,), one=True))
+
+
+def watched_count():
+    return _q("SELECT COUNT(DISTINCT entity_key) AS n FROM subscriptions WHERE confirmed=1", one=True)["n"]
+
+
+def alert_block(entity, channel, address=None):
+    """Why a new subscription can't be added, or None. address is unknown for Telegram until /start."""
+    key = entity_key(entity)
+    if address and not has_subscription(key, channel, address) and address_count(channel, address) >= ALERTS_PER_SUBSCRIBER:
+        return f"You already follow {ALERTS_PER_SUBSCRIBER} projects. Remove one before adding another."
+    if not is_watched(key) and watched_count() >= WATCH_MAX:
+        return f"Alerts are full: we watch up to {WATCH_MAX} projects to keep costs down. Projects others already follow can still be added."
+    return None
+
+
 def watched_entities():
-    """One row per project with at least one confirmed subscription."""
-    rows = _q("SELECT entity_key, MAX(entity) AS entity, MIN(created_at) AS since FROM subscriptions WHERE confirmed=1 GROUP BY entity_key")
+    """One row per project with at least one confirmed subscription; at most WATCH_MAX, most followed first."""
+    rows = _q("SELECT entity_key, MAX(entity) AS entity, MIN(created_at) AS since FROM subscriptions WHERE confirmed=1 "
+              "GROUP BY entity_key ORDER BY COUNT(*) DESC, MIN(created_at) ASC LIMIT ?", (WATCH_MAX,))
     return [{"key": r["entity_key"], "entity": json.loads(r["entity"]), "since": r["since"]} for r in rows]
 
 

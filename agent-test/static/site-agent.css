@@ -99,3 +99,11 @@
 .sd-notify-mail .sd-input { flex: 1; }
 .sd-notify .sd-btn { padding: 7px 14px; }
 .sd-checked { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; font-size: 12px; color: var(--color-fg-muted); }
+
+/* usage-limit card: a limit, not an error */
+.ag-limit { display: flex; gap: 16px; align-items: flex-start; }
+.ag-limit-icon { flex: none; width: 40px; height: 40px; padding: 9px; border-radius: 12px; background: color-mix(in srgb, var(--dash-series-1) 10%, transparent); fill: none; stroke: var(--dash-series-1); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; box-sizing: border-box; }
+.ag-limit-body h2 { margin: 0 0 6px; font-size: var(--cds-font-size-heading); }
+.ag-limit-body p { margin: 0 0 10px; color: var(--color-fg-muted); line-height: 1.6; max-width: 62ch; }
+.ag-limit-body .ag-limit-when { color: var(--color-fg); font-weight: 500; }
+.ag-limit-body .sd-btn { display: inline-block; margin-top: 4px; text-decoration: none; }
