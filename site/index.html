@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Shutdowns 2026 | sundown</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="brand/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="sundown">
+<meta property="og:description" content="Crypto shutdowns 2026, tracked and scored.">
+<meta property="og:image" content="brand/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Onchain crypto projects that announced a shutdown in 2026, with deadlines, official announcements and per-project pages.">
+<style>
+:root {
+  color-scheme: light;
+  --font-anthropic-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-anthropic-serif: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --cds-font-size-caption: 13px;
+  --cds-font-size-body: 15px;
+  --cds-font-size-heading: 18px;
+  --cds-font-size-title: 30px;
+  --cds-font-weight-medium: 600;
+  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 12px; --cds-gap-lg: 20px; --cds-gap-xl: 32px;
+  --cds-pad-xs: 4px; --cds-pad-sm: 8px; --cds-pad-md: 12px; --cds-pad-lg: 18px; --cds-pad-xl: 28px;
+  --cds-radius: 10px;
+
+  --color-fg: #16181d;
+  --color-fg-muted: #646a73;
+  --color-bg: #f4f5f7;
+  --color-panel: #ffffff;
+  --color-border-line: #e7e9ed;
+  --color-ok: #0f9f6e;
+  --color-warn: #e07a0b;
+  --color-bad: #e5484d;
+
+  --cds-text-secondary: #646a73;
+  --cds-chart-axis: #d9dce1;
+  --cds-chart-grid: #eef0f3;
+  --cds-chart-reference: #8b919a;
+  --cds-surface-popover: #ffffff;
+  --cds-border: #e6e8ec;
+  --cds-shadow-popover: 0 4px 16px rgba(0, 0, 0, 0.12);
+
+  --dash-series-1: #5b5bd6;
+  --dash-series-2: #e07a0b;
+  --dash-series-3: #0f9f6e;
+  --dash-series-4: #d6409f;
+}
+html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); }
+#dash-root { max-width: 1200px; margin: 0 auto; padding: 24px 20px 48px; }
+.dash-select { font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg); background-color: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); }
+.dash-skeleton { position: relative; color: transparent !important; }
+.dash-skeleton > * { visibility: hidden; }
+.dash-skeleton::after { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 4em; max-width: 100%; height: 0.8em; border-radius: 4px; background: var(--color-border-line); }
+.site-foot { max-width: 1200px; margin: 0 auto; padding: 0 20px 32px; font-size: 12px; color: var(--color-fg-muted); }
+.site-foot a { color: inherit; }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="runtime.js"></script>
+<!-- Shutdown-risk agent (served by agent-test/server.py with SITE_DIR=site; missing files are harmless on a plain static host) -->
+<link rel="stylesheet" href="agent/site-agent.css">
+<script src="agent/charts.js" defer></script>
+<script src="agent/swap.js" defer></script>
+<script src="agent/report.js" defer></script>
+<script src="agent/site-agent.js" defer></script>
+</head>
+<body>
+<div id="dash-root"></div>
+<p class="site-foot">Data: a hand-curated list of official shutdown announcements, and TVL and fee history from the public <a href="https://defillama.com" rel="noopener">DefiLlama</a> API. Snapshot of Dec 4, 2026.</p>
+</body>
+</html>

@@ -1,0 +1,478 @@
+[
+ {
+  "project": "Bluefin Perps",
+  "label": "Cumulative trading volume",
+  "value": "$100B+",
+  "note": "All Bluefin products, as stated by Bluefin",
+  "link": "https://x.com/bluefinapp/status/2125928029692002355"
+ },
+ {
+  "project": "Bluefin Perps",
+  "label": "Accounts",
+  "value": "2.5M+",
+  "note": "All Bluefin products, as stated by Bluefin",
+  "link": "https://x.com/bluefinapp/status/2125928029692002355"
+ },
+ {
+  "project": "Bluefin Perps",
+  "label": "Share of Sui perps volume",
+  "value": "95%",
+  "note": "All-time, as stated by Bluefin",
+  "link": "https://x.com/bluefinapp/status/2125928029692002355"
+ },
+ {
+  "project": "Drake Exchange",
+  "label": "Cumulative volume",
+  "value": "$120M",
+  "note": "Stated by Drake on Oct 8, 2026",
+  "link": "https://x.com/DrakeExchange/status/2108269761700237494"
+ },
+ {
+  "project": "ZetaChain L1",
+  "label": "Proposal 68 support",
+  "value": "99.4%",
+  "note": "Vote to move ZETA to Solana, passed Sep 2026",
+  "link": "https://www.zetachain.com/blog/zeta-moves-to-solana-dec-9"
+ },
+ {
+  "project": "ZetaChain L1",
+  "label": "Proposal 2 support",
+  "value": ">99.99%",
+  "note": "Vote setting snapshot, mechanism and dates, passed Nov 7, 2026",
+  "link": "https://www.zetachain.com/blog/zeta-moves-to-solana-dec-9"
+ },
+ {
+  "project": "ZetaChain L1",
+  "label": "Anuma users",
+  "value": "300,000",
+  "note": "Users of the app ZetaLabs is built on, per ZetaChain",
+  "link": "https://x.com/ZetaChain/status/2102051386858828263"
+ },
+ {
+  "project": "ZetaChain L1",
+  "label": "Snapshot / halt block",
+  "value": "20,755,000",
+  "note": "Expected around Dec 9, 2026",
+  "link": "https://www.zetachain.com/blog/zeta-moves-to-solana-dec-9"
+ },
+ {
+  "project": "ZetaChain L1",
+  "label": "Minimum to claim",
+  "value": "10 ZETA",
+  "note": "Balance needed at the snapshot",
+  "link": "https://www.zetachain.com/blog/zeta-moves-to-solana-dec-9"
+ },
+ {
+  "project": "Abstract",
+  "label": "Apps deployed",
+  "value": "144+",
+  "note": "Unique apps on Abstract, per the wind-down post",
+  "link": "https://x.com/AbstractChain/status/2107554632675340420"
+ },
+ {
+  "project": "Abstract",
+  "label": "Users onboarded",
+  "value": "400,000+",
+  "note": "Through brand and IP partners, per the wind-down post",
+  "link": "https://x.com/AbstractChain/status/2107554632675340420"
+ },
+ {
+  "project": "Abracadabra",
+  "label": "MIM supply outside protocol",
+  "value": "~$22m",
+  "note": "As stated in the refined wind-down proposal",
+  "link": "https://snapshot.box/#/s:abracadabrabymerlinthemagician.eth/proposal/0x917c7a04fc4665028cb2701ab140462096362d22ea91137518f0ab23385776fd"
+ },
+ {
+  "project": "Abracadabra",
+  "label": "Bad debt",
+  "value": "~$21m",
+  "note": "Per the proposal",
+  "link": "https://snapshot.box/#/s:abracadabrabymerlinthemagician.eth/proposal/0x917c7a04fc4665028cb2701ab140462096362d22ea91137518f0ab23385776fd"
+ },
+ {
+  "project": "Abracadabra",
+  "label": "Actionable MIM backing",
+  "value": "~$900k",
+  "note": "Of ~$1.2m total collateral; ~$300k sits in the immutable Arbitrum WETH cauldron",
+  "link": "https://snapshot.box/#/s:abracadabrabymerlinthemagician.eth/proposal/0x917c7a04fc4665028cb2701ab140462096362d22ea91137518f0ab23385776fd"
+ },
+ {
+  "project": "Abracadabra",
+  "label": "Estimated value per MIM",
+  "value": "$0.04",
+  "note": "Effective backing per the proposal; final payout depends on the snapshot",
+  "link": "https://snapshot.box/#/s:abracadabrabymerlinthemagician.eth/proposal/0x917c7a04fc4665028cb2701ab140462096362d22ea91137518f0ab23385776fd"
+ },
+ {
+  "project": "Abracadabra",
+  "label": "Stargate cauldron collateral at risk",
+  "value": "~$1m",
+  "note": "Stargate USDC and USDT cauldrons, tied to the Dec 15 LayerZero V1 deadline",
+  "link": "https://snapshot.box/#/s:abracadabrabymerlinthemagician.eth/proposal/0x917c7a04fc4665028cb2701ab140462096362d22ea91137518f0ab23385776fd"
+ },
+ {
+  "project": "DefiTuna",
+  "label": "Total volume",
+  "value": "More than $8.5B",
+  "note": "All-time volume through the protocol",
+  "link": "https://x.com/DeFiTuna/status/2128573541272424675"
+ },
+ {
+  "project": "DefiTuna",
+  "label": "Volume Aug-Sep 2025",
+  "value": "$3.8B",
+  "note": "In about two months; ranked top 3 Solana DEX by volume on CoinGecko",
+  "link": "https://x.com/DeFiTuna/status/2128573541272424675"
+ },
+ {
+  "project": "DefiTuna",
+  "label": "Single-day volume record",
+  "value": "$376M",
+  "note": "",
+  "link": "https://x.com/DeFiTuna/status/2128573541272424675"
+ },
+ {
+  "project": "DefiTuna",
+  "label": "Max leverage",
+  "value": "Up to 5x",
+  "note": "On Orca concentrated liquidity positions",
+  "link": "https://x.com/DeFiTuna/status/2128573541272424675"
+ },
+ {
+  "project": "Pudgy Party",
+  "label": "Downloads",
+  "value": "1M+",
+  "note": "Stated in the wind-down notice. It also says the game launched at #1 on the App Store.",
+  "link": "https://x.com/PlayPudgyParty/status/2065555998031384917"
+ },
+ {
+  "project": "ICON Network",
+  "label": "Migration ratio",
+  "value": "1 ICX = 1 SODA",
+  "note": "No penalties or lock-ups, per the SODAX help center.",
+  "link": "https://support.sodax.com/en/articles/13512372-what-is-the-icx-to-soda-migration"
+ },
+ {
+  "project": "ICON Network",
+  "label": "SODA max supply",
+  "value": "1.5 billion",
+  "note": "Fixed cap. ICX had no cap.",
+  "link": "https://x.com/sodaholders/status/2019787072957981150"
+ },
+ {
+  "project": "ICON Network",
+  "label": "Core validators in maintenance mode",
+  "value": "7",
+  "note": "Foundation-run nodes kept the chain running during the migration window.",
+  "link": "https://x.com/sodaholders/status/2019787072957981150"
+ },
+ {
+  "project": "Across Protocol",
+  "label": "Buyout price",
+  "value": "$0.04375 per ACX",
+  "note": "Fixed. The proposal called it a 25% premium to the 30-day average.",
+  "link": "https://x.com/AcrossProtocol/status/2100662824460849498"
+ },
+ {
+  "project": "Across Protocol",
+  "label": "Volume moved",
+  "value": "$40B+",
+  "note": "From Across's own summary under the announcement article.",
+  "link": "https://x.com/AcrossProtocol/status/2100662824460849498"
+ },
+ {
+  "project": "Across Protocol",
+  "label": "Wallets",
+  "value": "5M+",
+  "note": "From the same Across summary. It also lists a 2s median fill.",
+  "link": "https://x.com/AcrossProtocol/status/2100662824460849498"
+ },
+ {
+  "project": "Across Protocol",
+  "label": "Equity slots",
+  "value": "100 US / 500 non-US",
+  "note": "Participation caps for the equity option.",
+  "link": "https://exchange.across.to/faq"
+ },
+ {
+  "project": "StandX",
+  "label": "Users served",
+  "value": "237K+",
+  "note": "Since mainnet launched in November 2025.",
+  "link": "https://x.com/StandX_Official/status/2110613283967230232"
+ },
+ {
+  "project": "StandX",
+  "label": "Peak TVL",
+  "value": "$200M+",
+  "note": "Stated by StandX in the wind-down post.",
+  "link": "https://x.com/StandX_Official/status/2110613283967230232"
+ },
+ {
+  "project": "StandX",
+  "label": "Fund security incidents",
+  "value": "0",
+  "note": "Over its whole operating history, per StandX.",
+  "link": "https://x.com/StandX_Official/status/2110613283967230232"
+ },
+ {
+  "project": "Angle Protocol",
+  "label": "USDA backing",
+  "value": "~$2.41M",
+  "note": "Assets backing USDA when the vote was proposed, including ~$1.5M USDC.",
+  "link": "https://snapshot.org/#/s:anglegovernance.eth/proposal/0x3f5106a7716162204104979d0705b1c7ba0e7a376fd49035fd9acb81634696f7"
+ },
+ {
+  "project": "Angle Protocol",
+  "label": "EURA backing",
+  "value": "~€5.3M",
+  "note": "Assets backing EURA when the vote was proposed, including ~€3.1M EURC/EURCV.",
+  "link": "https://snapshot.org/#/s:anglegovernance.eth/proposal/0x3f5106a7716162204104979d0705b1c7ba0e7a376fd49035fd9acb81634696f7"
+ },
+ {
+  "project": "Angle Protocol",
+  "label": "Wind-down vote",
+  "value": "100% For",
+  "note": "AIP-112 passed with about 41.8M ANGLE voting For and none Against (4 voters).",
+  "link": "https://snapshot.org/#/s:anglegovernance.eth/proposal/0x3f5106a7716162204104979d0705b1c7ba0e7a376fd49035fd9acb81634696f7"
+ },
+ {
+  "project": "Aura Finance",
+  "label": "Value to vlAURA holders",
+  "value": ">$50M",
+  "note": "Cumulative value Aura says it generated for vlAURA holders over its life.",
+  "link": "https://snapshot.org/#/s:aurafinance.eth/proposal/0x7f6c0d5a1577ca02c7cea36c82071bc1f453211279aa4b06887e9743898d241c"
+ },
+ {
+  "project": "Aura Finance",
+  "label": "Estimated redemption value",
+  "value": "~$0.0226 per AURA",
+  "note": "Estimate in the AIP-78 proposal at the time of the vote, not a guarantee.",
+  "link": "https://snapshot.org/#/s:aurafinance.eth/proposal/0x7f6c0d5a1577ca02c7cea36c82071bc1f453211279aa4b06887e9743898d241c"
+ },
+ {
+  "project": "The Standard Reserve",
+  "label": "Trading volume",
+  "value": "600M+",
+  "note": "Total volume the protocol facilitated on Robinhood Chain, per the team.",
+  "link": "https://x.com/standard_rsv/status/2128514488026775738"
+ },
+ {
+  "project": "The Standard Reserve",
+  "label": "Buybacks",
+  "value": "More than $1M",
+  "note": "Buybacks the protocol facilitated, per the team.",
+  "link": "https://x.com/standard_rsv/status/2128514488026775738"
+ },
+ {
+  "project": "The Standard Reserve",
+  "label": "Team STANDARD burned",
+  "value": "3.5M STANDARD",
+  "note": "Team fee balance the team said it will burn; team fees and taxes set to zero.",
+  "link": "https://x.com/standard_rsv/status/2128514488026775738"
+ },
+ {
+  "project": "Babylon (BTC staking)",
+  "label": "BTC activated in staking",
+  "value": "Over $10B",
+  "note": "Stated in the sunset proposal as native BTC activated over the program's life.",
+  "link": "https://forum.babylon.foundation/t/on-sunsetting-bitcoin-staking/790"
+ },
+ {
+  "project": "Babylon (BTC staking)",
+  "label": "BABY inflation",
+  "value": "5.5% to 2%",
+  "note": "Proposed drop in inflation if BTC staking ends.",
+  "link": "https://forum.babylon.foundation/t/on-sunsetting-bitcoin-staking/790"
+ },
+ {
+  "project": "Paystream",
+  "label": "Positions opened",
+  "value": "185",
+  "note": "Positions users opened through the arb screener.",
+  "link": "https://x.com/Paystreamlabs/status/2088486027304550883"
+ },
+ {
+  "project": "Paystream",
+  "label": "Margin deployed",
+  "value": "$232K",
+  "note": "Margin deployed through the screener.",
+  "link": "https://x.com/Paystreamlabs/status/2088486027304550883"
+ },
+ {
+  "project": "Paystream",
+  "label": "Total volume",
+  "value": "$661.84K",
+  "note": "Across 10+ perp DEXs.",
+  "link": "https://x.com/Paystreamlabs/status/2088486027304550883"
+ },
+ {
+  "project": "Paystream",
+  "label": "USDC returned to holders",
+  "value": "37,815.78 USDC",
+  "note": "Treasury figure as of Sep 1, 2026 in the liquidation proposal.",
+  "link": "https://metadao.fi/decisions/pays-003"
+ },
+ {
+  "project": "Paystream",
+  "label": "Reference redemption rate",
+  "value": "0.0267 USDC per PAYS",
+  "note": "About 35.62% of the 0.075 ICO price; final rate set at execution.",
+  "link": "https://metadao.fi/decisions/pays-003"
+ },
+ {
+  "project": "Synthetix sUSD",
+  "label": "Conversion rate",
+  "value": "1 sUSD = 4 SNX",
+  "note": "Values SNX at $0.25 per SIP-423",
+  "link": "https://sips.synthetix.io/sips/sip-423/"
+ },
+ {
+  "project": "Synthetix sUSD",
+  "label": "Max SNX minted",
+  "value": "236,464,356 SNX",
+  "note": "For a 59,116,089 sUSD entitlement",
+  "link": "https://sips.synthetix.io/sips/sip-423/"
+ },
+ {
+  "project": "OpenRank (Karma3 Labs)",
+  "label": "Users scored",
+  "value": "10M+ onchain users",
+  "note": "Reputation scores generated",
+  "link": "https://x.com/SahilDewan/status/2066587393529098534"
+ },
+ {
+  "project": "OpenRank (Karma3 Labs)",
+  "label": "Incentives distributed",
+  "value": "$50M+",
+  "note": "Incentive distributions facilitated",
+  "link": "https://x.com/SahilDewan/status/2066587393529098534"
+ },
+ {
+  "project": "OpenRank (Karma3 Labs)",
+  "label": "Integrations",
+  "value": "50+",
+  "note": "Across DeFi, L1s, L2s, wallets, launchpads, social",
+  "link": "https://x.com/SahilDewan/status/2066587393529098534"
+ },
+ {
+  "project": "TapTools",
+  "label": "Users served",
+  "value": "1M+",
+  "note": "Per the wind-down letter",
+  "link": "https://x.com/TapTools/status/2061878260410241209"
+ },
+ {
+  "project": "Radiant Capital",
+  "label": "October 2024 exploit",
+  "value": "$50M+",
+  "note": "No funds recovered so far, per the DAO.",
+  "link": "https://medium.com/@RadiantCapital/sunsetting-radiant-capital-dao-entering-recovery-phase-and-lessons-for-the-future-of-defi-c47837ffa499"
+ },
+ {
+  "project": "Radiant Capital",
+  "label": "January 2024 flash loan attack",
+  "value": "~1,900 ETH",
+  "note": "Bad debt was covered from the treasury after a DAO vote.",
+  "link": "https://medium.com/@RadiantCapital/sunsetting-radiant-capital-dao-entering-recovery-phase-and-lessons-for-the-future-of-defi-c47837ffa499"
+ },
+ {
+  "project": "Rova",
+  "label": "Users",
+  "value": "Tens of thousands",
+  "note": "Co-founder's own estimate of users worked with.",
+  "link": "https://x.com/spenserhuang/status/2061588924875813321"
+ },
+ {
+  "project": "Rova",
+  "label": "Base App Creator Challenge prize pool",
+  "value": "3 ETH",
+  "note": "Paid to 36 winners.",
+  "link": "https://x.com/rovadotxyz/status/2033408379977105415"
+ },
+ {
+  "project": "Syndicate Labs",
+  "label": "Commons reimbursement",
+  "value": "100% + 15% extra",
+  "note": "All affected SYND on Commons, including staked SYND and unclaimed rewards, repaid on Base.",
+  "link": "https://x.com/syndicateio/status/2053577751920304171"
+ },
+ {
+  "project": "Syndicate Labs",
+  "label": "Dissolution vote",
+  "value": "197,056,031 SYND for, 0 against",
+  "note": "Quorum was 93,333,333.",
+  "link": "https://www.syndicatecollective.org/proposals/0x010464eb5f792d83744912b9b65680104d0b87772291a7bacdcb54376df77df2"
+ },
+ {
+  "project": "Syndicate Labs",
+  "label": "Years building",
+  "value": "5",
+  "note": "Per the wind-down announcement.",
+  "link": "https://x.com/syndicateio/status/2057291537860706672"
+ },
+ {
+  "project": "Balancer Labs (company)",
+  "label": "Annualized protocol fees",
+  "value": "Over $1M",
+  "note": "Based on the three months before March 2026, per the Balancer Labs shutdown post.",
+  "link": "https://forum.balancer.fi/t/on-the-future-of-balancer-shutting-down-balancer-labs-supporting-the-path-forward/7002"
+ },
+ {
+  "project": "Balancer Labs (company)",
+  "label": "DAO treasury",
+  "value": "At least $9M",
+  "note": "At September 2026 prices, per BIP-928. The author's unaudited count on 2026-09-18 was about $9.96M distributable, about $0.158 per BAL.",
+  "link": "https://forum.balancer.fi/t/bip-928-orderly-winddown-of-balancer-and-distribution-of-the-treasury/7107"
+ },
+ {
+  "project": "Balancer Labs (company)",
+  "label": "Wind-down budget",
+  "value": "$400k",
+  "note": "$150k plus $30k plus a $220k reserve, per BIP-928.",
+  "link": "https://forum.balancer.fi/t/bip-928-orderly-winddown-of-balancer-and-distribution-of-the-treasury/7107"
+ },
+ {
+  "project": "Tally",
+  "label": "Payments processed",
+  "value": "Over $1B",
+  "note": "Stated by Tally in its shutdown post.",
+  "link": "https://newsletter.tally.xyz/p/tally-is-shutting-down"
+ },
+ {
+  "project": "Tally",
+  "label": "Site users",
+  "value": "Over 1 million",
+  "note": "Stated by Tally in its shutdown post.",
+  "link": "https://newsletter.tally.xyz/p/tally-is-shutting-down"
+ },
+ {
+  "project": "Tally",
+  "label": "Value protected (peak)",
+  "value": "Over $80B",
+  "note": "Tally's own figure for value secured at one point.",
+  "link": "https://newsletter.tally.xyz/p/tally-is-shutting-down"
+ },
+ {
+  "project": "Tally",
+  "label": "DAOs served",
+  "value": "Over 400",
+  "note": "Stated by ScopeLift when taking over the platform.",
+  "link": "https://scopelift.co/blog/scopelift-tally-operation"
+ },
+ {
+  "project": "Nyan Heroes",
+  "label": "Wishlists",
+  "value": "250,000+",
+  "note": "Across Epic and Steam",
+  "link": "https://x.com/nyanheroes/status/1923349230636421330"
+ },
+ {
+  "project": "Nyan Heroes",
+  "label": "Playtest players",
+  "value": "1,000,000+",
+  "note": "Across four playtests",
+  "link": "https://x.com/nyanheroes/status/1923349230636421330"
+ }
+]
