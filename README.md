@@ -34,6 +34,14 @@ How a price is chosen, best first:
 
 Developer feedback on the Uniswap stack: [`FEEDBACK.md`](FEEDBACK.md).
 
+## Tachi
+
+Babylon is proposing to end BTC staking, so its project page now has a card suggesting a [Tachi](https://docs.tachibtc.com/) TAURUS vault for the BTC once it is back in the user's wallet. Code: [`site/tachi-card.js`](site/tachi-card.js).
+
+- **What it does:** tells the user that Tachi can't unbond a Babylon stake, so they finish Babylon's own withdrawal first. It also explains the vault's two ways to spend: with Tachi's signers (5 of 7) at any time, or by the user alone after 1,008 blocks. Buttons open the TAURUS Vault app, the vault docs and the Signet faucet.
+- **Where Tachi is used:** only as links to Tachi's own sites. No Tachi SDK or script is loaded, and the site makes no calls to Tachi's network.
+- **What is offchain or not done:** everything here is offchain. There's no agent action on Tachi and no contract deployed on Tachi Signet. Tachi's public network is Signet (test), and this site hasn't reviewed Tachi's code or signer set.
+
 ## Deploy
 
 See [Deploy](site/README.md#deploy) in `site/README.md`: one click on Vercel (static site plus four small functions), or any Node host with `node site/server.mjs`.
