@@ -140,6 +140,15 @@
 .sd-pill.ahead, .sd-pill.warn { --tone: var(--color-warn); }
 .sd-pill.ok { --tone: var(--color-ok); }
 .sd-pill.closed, .sd-pill.nodate, .sd-pill.muted { --tone: var(--color-fg-muted); }
+.sd-pill.reason { --tone: var(--dash-series-1); }
+/* Chains with icons */
+.sd-chainlist { display: inline-flex; flex-wrap: wrap; gap: 4px 10px; vertical-align: middle; }
+.sd-chain { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.sd-cicon { width: 16px; height: 16px; flex: none; border-radius: 50%; object-fit: cover; box-shadow: inset 0 0 0 1px rgba(16, 24, 40, .06); }
+.sd-cicon-letter, .sd-cicon-globe { display: inline-grid; place-items: center; background: var(--chip-bg); color: var(--chip-fg); font-size: 9px; font-weight: 600; }
+.sd-eyebrow .sd-chainlist { gap: 4px 8px; }
+.sd-eyebrow .sd-pill { margin-left: 8px; }
+.sd-dl dd > .sd-pill:first-child { margin: 0 4px 0 0; }
 .sd-chip { background: var(--chip-bg); color: var(--chip-fg); }
 .sd-banner { display: grid; grid-template-columns: auto 1fr; column-gap: 18px; row-gap: 2px; align-items: center; border: 1px solid var(--color-border-line); border-radius: 12px; padding: 16px 20px; background: var(--color-panel); }
 .sd-banner > :not(.sd-pill) { grid-column: 2; }
@@ -275,6 +284,7 @@
         <button class="sd-tab" role="tab" data-status="No fixed date" aria-selected="false">No fixed date<span class="sd-count" data-draw="c-nodate" data-source="totals" data-field="nodate" data-row="0">—</span></button>
       </div>
       <select class="dash-select" data-draw="groupSel" data-source="shutdowns" aria-label="Category"></select>
+      <select class="dash-select" data-draw="reasonSel" data-source="shutdowns" aria-label="Reason for closing"></select>
       <input class="sd-search" type="search" placeholder="Search projects or chains" aria-label="Search projects or chains">
     </div>
     <div class="sd-table-wrap">
@@ -284,6 +294,7 @@
             <th data-field="project">Project</th>
             <th data-field="category">Category</th>
             <th data-field="chain">Chain</th>
+            <th data-field="reasonGroup">Why</th>
             <th data-field="announced" data-sort="announced" aria-sort="none">Announced</th>
             <th data-source="status" data-field="nextDeadline" data-sort="nextDeadline" aria-sort="none">Next deadline</th>
             <th data-field="closing" data-sort="closing" aria-sort="descending">Closing / deadline</th>
@@ -432,7 +443,7 @@ window.sdVoidChart = window.sdVoidChart || function (el, opts) {
 };
 </script>
 <script>
-window.sdState = { status: 'all', group: '', q: '', sort: 'closing', dir: -1 };
+window.sdState = { status: 'all', group: '', reason: '', q: '', sort: 'closing', dir: -1 };
 window.sdToday = function () { return new Date().toISOString().slice(0, 10); };
 window.sdParse = function (s) {
   if (!s) return null;
@@ -636,6 +647,44 @@ window.sdLogo = function (project, big) {
   if (src) { const img = document.createElement('img'); img.src = src; img.alt = ''; img.loading = 'lazy'; img.onerror = letter; box.append(img); } else letter();
   return box;
 };
+// Category text without what the group tag already says: "NFT Marketplace" under the NFT tag reads
+// "Marketplace", and "Web3 Gaming" under Gaming or "Bridge" under Bridges is dropped.
+window.sdCatLabel = function (r) {
+  const cat = String((r && r.category) || '').trim(), g = String((r && r.group) || '').trim();
+  if (!cat || !g) return cat;
+  const lc = cat.toLowerCase(), lg = g.toLowerCase(), one = lg.replace(/s$/, '');
+  if (lc === lg || lc === one || lc === 'web3 ' + lg) return '';
+  for (const w of [lg + ' / ', one + ' / ', lg + ' ', one + ' ']) if (lc.startsWith(w)) return cat.slice(w.length).replace(/^\(|\)$/g, '').trim();
+  return cat;
+};
+// Chain names with their icons (site/chains, from DefiLlama's chain icons). Unknown chains get a letter,
+// "Multichain" a globe. "Ethereum + multichain" keeps its text and takes the Ethereum icon.
+window.SD_CHAIN_ICON = { 'solana': 'solana', 'sui': 'sui', 'monad': 'monad', 'bitcoin': 'bitcoin', 'aptos': 'aptos', 'bnb chain': 'binance',
+  'ethereum': 'ethereum', 'base': 'base', 'coinex smart chain': 'csc', 'harmony': 'harmony', 'polygon': 'polygon', 'avalanche': 'avalanche',
+  'arbitrum': 'arbitrum', 'gnosis': 'gnosis', 'iota': 'iota', 'abstract': 'abstract', 'polkadot': 'polkadot', 'mode': 'mode',
+  'hyperliquid': 'hyperliquid', 'ronin': 'ronin', 'optimism': 'optimism', 'cardano': 'cardano', 'blast': 'blast', 'algorand': 'algorand',
+  'initia': 'initia', 'cosmos': 'cosmos', 'icon': 'icon', 'immutable zkevm': 'immutablezkevm', 'robinhood chain': 'robinhood',
+  'sei': 'sei', 'hedera': 'hedera' };
+window.sdChains = function (text) {
+  const box = document.createElement('span'); box.className = 'sd-chainlist';
+  const t = String(text || '').trim();
+  if (!t || t === '—') { box.textContent = '—'; return box; }
+  t.split(/\s*,\s*|\s+\/\s+/).filter(Boolean).forEach((part) => {
+    const it = document.createElement('span'); it.className = 'sd-chain';
+    const lc = part.toLowerCase();
+    const key = Object.keys(window.SD_CHAIN_ICON).sort((a, b) => b.length - a.length).find((k) => lc === k || lc.startsWith(k + ' '));
+    let ic;
+    if (key) { ic = document.createElement('img'); ic.src = 'chains/' + window.SD_CHAIN_ICON[key] + '.png'; ic.alt = ''; ic.loading = 'lazy'; }
+    else if (lc.startsWith('multichain')) {
+      ic = document.createElement('span'); ic.className = 'sd-cicon-globe';
+      ic.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>';
+    } else { ic = document.createElement('span'); ic.className = 'sd-cicon-letter'; ic.textContent = part.charAt(0).toUpperCase(); }
+    ic.classList.add('sd-cicon'); ic.setAttribute('aria-hidden', 'true');
+    it.append(ic, part);
+    box.append(it);
+  });
+  return box;
+};
 function sdNameCell(project, button) { const w = document.createElement('span'); w.className = 'sd-pname'; w.append(window.sdLogo(project), button); return w; }
 
 dash.draw('upcomingRows', (tb) => {
@@ -690,6 +739,28 @@ window.sdDropdown = function (sel) {
   }));
 };
 
+// Reason for closing as a tinted tag: red for exploits, orange for funding, grey when not stated, indigo otherwise.
+// The hover text is the one-line reason (reasonNote) where known.
+window.SD_REASON_SHORT = { 'Exploit or bad debt': 'Hack / bad debt', 'Funding ran out': 'Out of funds', 'Weak usage or revenue': 'Low usage',
+  'Refocus or owner decision': 'Refocus', 'Moving to another chain': 'Chain move', 'Legal or corporate': 'Legal', 'Not stated': 'Not stated' };
+window.sdReasonPill = function (r) {
+  const g = (r && r.reasonGroup) || 'Not stated';
+  const sp = document.createElement('span');
+  sp.className = 'sd-pill ' + (g === 'Exploit or bad debt' ? 'bad' : g === 'Funding ran out' ? 'warn' : g === 'Not stated' ? 'muted' : 'reason');
+  sp.textContent = window.SD_REASON_SHORT[g] || g;
+  sp.title = g + (r && r.reasonNote ? ': ' + r.reasonNote : '');
+  return sp;
+};
+dash.draw('reasonSel', (sel) => {
+  const s = dash.data('shutdowns');
+  const counts = {};
+  if (s.status === 'ok') s.data.forEach((r) => { const g = r.reasonGroup || 'Not stated'; counts[g] = (counts[g] || 0) + 1; });
+  const order = (window.SD_REASONS || []).map((x) => x[0]).filter((g) => counts[g]);
+  sel.replaceChildren(new Option('All reasons', ''), ...order.map((g) => new Option(g + ' (' + counts[g] + ')', g)));
+  sel.value = window.sdState.reason;
+  sel.onchange = () => { window.sdState.reason = sel.value; dash.draw('rows'); };
+  window.sdDropdown(sel);
+});
 dash.draw('groupSel', (sel) => {
   const s = dash.data('shutdowns');
   const groups = s.status === 'ok' ? Array.from(new Set(s.data.map((r) => r.group).filter(Boolean))).sort() : [];
@@ -703,7 +774,7 @@ dash.draw('rows', (tb) => {
   const s = dash.data('shutdowns');
   const st = dash.data('status');
   tb.replaceChildren();
-  const note = (text) => { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 7; td.className = 'sd-empty'; td.textContent = text; };
+  const note = (text) => { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 8; td.className = 'sd-empty'; td.textContent = text; };
   if (s.status === 'loading') { note('Loading…'); return; }
   if (s.status !== 'ok') { note('The list could not load.'); return; }
   const byProject = new Map((st.status === 'ok' && st.data ? st.data : []).map((x) => [x.project, x]));
@@ -713,6 +784,7 @@ dash.draw('rows', (tb) => {
     const x = byProject.get(r.project);
     if (S.status !== 'all' && (!x || x.status !== S.status)) return false;
     if (S.group && r.group !== S.group) return false;
+    if (S.reason && (r.reasonGroup || 'Not stated') !== S.reason) return false;
     if (q && !(String(r.project) + ' ' + String(r.chain) + ' ' + String(r.category)).toLowerCase().includes(q)) return false;
     return true;
   });
@@ -749,8 +821,10 @@ dash.draw('rows', (tb) => {
     const n = tr.insertCell(); const nm = document.createElement('button'); nm.type = 'button'; nm.className = 'sd-name sd-open'; nm.dataset.open = r.project; nm.textContent = r.project; n.append(sdNameCell(r.project, nm));
     const c = tr.insertCell();
     if (r.group) { const chip = document.createElement('span'); chip.className = 'sd-chip'; chip.textContent = r.group; c.append(chip); }
-    if (r.category && r.category !== r.group) { const sp = document.createElement('span'); sp.className = 'sd-muted'; sp.textContent = r.category; c.append(sp); }
-    tr.insertCell().textContent = r.chain || '—';
+    const cat = window.sdCatLabel(r);
+    if (cat) { const sp = document.createElement('span'); sp.className = 'sd-muted'; sp.textContent = cat; c.append(sp); }
+    tr.insertCell().append(window.sdChains(r.chain));
+    tr.insertCell().append(window.sdReasonPill(r));
     const a = tr.insertCell(); a.className = 'sd-num'; a.textContent = window.sdFmt(r.announced);
     if (r.announcedNote) a.title = r.announcedNote;  // kept as a hover note, not a caption, so rows stay compact
     const nd = tr.insertCell(); nd.className = 'sd-num';
@@ -865,19 +939,38 @@ function sdShow(project) {
   document.querySelectorAll('.sd-view-list').forEach((el) => { el.hidden = !!project; });
   document.querySelectorAll('.sd-view-project').forEach((el) => { el.hidden = !project; });
 }
-window.sdOpen = function (project) {
+// Each page change adds a browser history entry, so Back / Forward (and back swipes) move between the list and
+// project pages. dash.setLink only replaces the URL. fromHistory: called by popstate, so don't push again.
+function sdPush(hash) {
+  try { if (location.hash !== hash) history.pushState(null, '', hash); } catch (e) { /* history API blocked (artifact sandbox) */ }
+}
+window.sdOpen = function (project, fromHistory) {
+  if (!fromHistory) sdPush('#p-' + window.sdSlug(project));
   dash.setParams({ project });
   sdShow(project);
   if (window.sdAgentToggle) window.sdAgentToggle(project);
   dash.setLink('p-' + window.sdSlug(project));
   document.querySelectorAll('.sd-view-project').forEach((el) => el.scrollIntoView({ block: 'start' }));
 };
-window.sdClose = function () {
+window.sdClose = function (fromHistory) {
+  if (!fromHistory) sdPush('#all');
   dash.setParams({ project: '' });
   sdShow('');
   dash.setLink('all');
   document.querySelectorAll('#all').forEach((el) => el.scrollIntoView({ block: 'start' }));
 };
+window.addEventListener('popstate', () => {
+  const h = decodeURIComponent(location.hash || '');
+  if (h.startsWith('#p-')) {
+    const s = dash.data('shutdowns');
+    const r = s.status === 'ok' ? s.data.find((x) => window.sdSlug(x.project) === h.slice(3)) : null;
+    if (r) window.sdOpen(r.project, true);
+  } else if (h === '' || h === '#' || h === '#all' || h === '#overview') {
+    if (window.sdProject()) window.sdClose(true);
+    if (h !== '#all') window.scrollTo({ top: 0 });
+  }
+  // other hashes (#check… from the risk agent) are handled by site-agent.js
+});
 document.addEventListener('click', (ev) => {
   const t = ev.target.closest ? ev.target.closest('[data-open]') : null;
   if (t) { window.sdOpen(t.dataset.open); return; }
@@ -916,15 +1009,29 @@ function sdWhere(el) { el.dataset.where = 'project=' + encodeURIComponent(window
 dash.draw('p-name', (el) => { const r = sdRow(); el.classList.add('sd-with-logo'); el.replaceChildren(); if (r) el.append(window.sdLogo(r.project, true), r.project); else el.textContent = '—'; });
 dash.draw('p-meta', (el) => {
   const r = sdRow();
-  el.textContent = r ? [r.group, r.category, r.chain].filter((x, i, a) => x && x !== '—' && a.indexOf(x) === i).join(', ') : '—';
+  el.textContent = r ? [r.group, window.sdCatLabel(r)].filter((x, i, a) => x && x !== '—' && a.indexOf(x) === i).join(', ') : '—';
+  if (r && r.chain && r.chain !== '—') { el.append(' · '); el.append(window.sdChains(r.chain)); }
+  if (r) el.append(window.sdReasonPill(r));
 });
 dash.draw('p-summary', (el) => {
   const p = sdProfile();
   if (p) { sdWhere(el); el.dataset.field = 'summary'; el.textContent = p.summary; }
   else el.textContent = 'No write-up yet';
 });
-['reason', 'userAction', 'continues'].forEach((f) => {
-  const name = { reason: 'p-reason', userAction: 'p-action', continues: 'p-continues' }[f];
+dash.draw('p-reason', (el) => {
+  const p = sdProfile(), r = sdRow();
+  el.replaceChildren();
+  if (p && p.reason) { sdWhere(el); el.dataset.field = 'reason'; }
+  const text = (p && p.reason) || (r && r.reasonNote) || (r && r.reasonGroup && r.reasonGroup !== 'Not stated' ? '' : 'No reason given in the announcement');
+  if (r) { const pill = window.sdReasonPill(r); pill.textContent = r.reasonGroup || 'Not stated'; pill.removeAttribute('title'); el.append(pill, ' '); }
+  if (text) el.append(text);
+  if (r && r.reasonSource && !(p && p.reason)) {
+    const u = window.sdSafeUrl(r.reasonSource);
+    if (u) { el.append(' '); const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Source'; el.append(a); }
+  }
+});
+['userAction', 'continues'].forEach((f) => {
+  const name = { userAction: 'p-action', continues: 'p-continues' }[f];
   dash.draw(name, (el) => { const p = sdProfile(); sdWhere(el); el.textContent = p && p[f] ? p[f] : 'Not added yet'; });
 });
 

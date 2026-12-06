@@ -1,7 +1,7 @@
 [
  {
   "project": "DefiTuna",
-  "category": "DeFi (Solana)",
+  "category": "DeFi",
   "group": "DeFi",
   "chain": "Solana",
   "announced": "2026-12-03",
@@ -43,7 +43,7 @@
  },
  {
   "project": "Drake Exchange",
-  "category": "Perpetuals (Monad)",
+  "category": "Perpetuals",
   "group": "Trading",
   "chain": "Monad",
   "announced": "2026-11-28",
@@ -85,7 +85,7 @@
  },
  {
   "project": "Echo Protocol",
-  "category": "Bitcoin DeFi (Aptos)",
+  "category": "Bitcoin DeFi",
   "group": "DeFi",
   "chain": "Aptos",
   "announced": "2026-10-19",
@@ -95,7 +95,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/echo-protocol.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Not stated",
+  "reasonNote": "Wind-down notice gives no reason, only the timeline and steps for users.",
+  "reasonSource": "https://x.com/EchoProtocol_/status/2112182551792242811"
  },
  {
   "project": "StandX",
@@ -123,7 +125,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/blur.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Not stated",
+  "reasonNote": "No reason given; only the website frontend and new Blend loans are being retired.",
+  "reasonSource": "https://x.com/blur_io/status/2109735810857861203"
  },
  {
   "project": "Abstract",
@@ -151,7 +155,9 @@
   "linkKind": "Official site",
   "linkNote": "site notice",
   "logo": "logos/artizen.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Not stated",
+  "reasonNote": "No reason given; it only says active operations have ended and the site is now payout-only.",
+  "reasonSource": "https://artizen.fund/"
  },
  {
   "project": "Blast",
@@ -183,7 +189,7 @@
  },
  {
   "project": "Neon EVM",
-  "category": "EVM on Solana",
+  "category": "EVM runtime",
   "group": "Chains",
   "chain": "Solana",
   "announced": "2026-10-01",
@@ -193,7 +199,9 @@
   "linkKind": "Official site",
   "linkNote": "",
   "logo": "logos/neon-evm.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Not stated",
+  "reasonNote": "No specific reason; the site only says the decision followed a review of the project's position.",
+  "reasonSource": "https://www.neonevm.org/"
  },
  {
   "project": "Abracadabra",
@@ -249,7 +257,9 @@
   "linkKind": "Official site",
   "linkNote": "",
   "logo": "logos/universal-protocol.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Weak usage or revenue",
+  "reasonNote": "Adoption never grew enough to keep the protocol sustainable.",
+  "reasonSource": "https://www.universal.xyz/winddown"
  },
  {
   "project": "Linera",
@@ -263,7 +273,9 @@
   "linkKind": "Official site",
   "linkNote": "site notice",
   "logo": "logos/linera.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Funding ran out",
+  "reasonNote": "Token sale missed its minimum and no emergency funding was found to reach mainnet.",
+  "reasonSource": "https://linera.io/"
  },
  {
   "project": "Across Protocol",
@@ -347,7 +359,8 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/router-protocol.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Not stated",
+  "reasonNote": "No reason given in an official source that could be read."
  },
  {
   "project": "Silicon Network",
@@ -360,11 +373,13 @@
   "link": "https://docs.silicon.network/important-service-termination",
   "linkKind": "Official site",
   "linkNote": "",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Not stated",
+  "reasonNote": "No reason given; the notice only covers dates, withdrawals and the Terms of Use.",
+  "reasonSource": "https://docs.silicon.network/important-service-termination"
  },
  {
   "project": "Full Sail",
-  "category": "DEX (Sui)",
+  "category": "DEX",
   "group": "Trading",
   "chain": "Sui",
   "announced": "2026-09-01",
@@ -374,7 +389,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/full-sail.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Exploit or bad debt",
+  "reasonNote": "A Switchboard oracle exploit drained vaults; Sui declined support and the treasury took losses.",
+  "reasonSource": "https://x.com/FullSailFi/status/2094895938846261466"
  },
  {
   "project": "Lisk Chain",
@@ -402,7 +419,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/solana-identity.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Weak usage or revenue",
+  "reasonNote": "Couldn't get enough partners and users on both sides; revenue fell in the bear market and capital was thin.",
+  "reasonSource": "https://x.com/solanaidentity/status/2090060170378301484"
  },
  {
   "project": "Printr",
@@ -444,7 +463,9 @@
   "linkKind": "X profile",
   "linkNote": "pinned post",
   "logo": "logos/trepa.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Weak usage or revenue",
+  "reasonNote": "The team could not find product-market fit for its accuracy-based prediction game.",
+  "reasonSource": "https://x.com/trepa_io/status/2086748576483528920"
  },
  {
   "project": "Fireplace",
@@ -458,7 +479,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/fireplace.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Not stated",
+  "reasonNote": "No reason given; the post only announces the closure and withdrawal deadline.",
+  "reasonSource": "https://x.com/fireplacegg/status/2086770360930734102"
  },
  {
   "project": "Flash Trade",
@@ -472,7 +495,9 @@
   "linkKind": "Official site",
   "linkNote": "site notice",
   "logo": "logos/flash-trade.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Refocus or owner decision",
+  "reasonNote": "Founders felt at odds with where crypto is heading and saw no value in continuing.",
+  "reasonSource": "https://x.com/FlashTrade_/status/2085749366468534524"
  },
  {
   "project": "Step App",
@@ -486,7 +511,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/step-app.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Not stated",
+  "reasonNote": "No reason given in the post text, beyond thanking users after four years.",
+  "reasonSource": "https://x.com/StepApp_/status/2085038602828783837"
  },
  {
   "project": "Proof of Play",
@@ -514,7 +541,9 @@
   "linkKind": "X post",
   "linkNote": "founder",
   "logo": "logos/poap.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Weak usage or revenue",
+  "reasonNote": "Founder says it could not become a sustainable business without giving up what made it special.",
+  "reasonSource": "https://x.com/izonline/status/2084273977938080092"
  },
  {
   "project": "DeFi Kingdoms (DFK Chain)",
@@ -556,7 +585,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/forma.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Weak usage or revenue",
+  "reasonNote": "Running the chain was no longer sustainable, so NFTs move to Ethereum L1.",
+  "reasonSource": "https://x.com/Formachain/status/2081046187570798955"
  },
  {
   "project": "Odos Protocol",
@@ -570,7 +601,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/odos-protocol.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Not stated",
+  "reasonNote": "Operating company is winding down; no reason given.",
+  "reasonSource": "https://x.com/odosprotocol/status/2080337624922018014"
  },
  {
   "project": "Shimmer",
@@ -668,7 +701,9 @@
   "linkKind": "X profile",
   "linkNote": "pinned post",
   "logo": "logos/exchange-art.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Weak usage or revenue",
+  "reasonNote": "No financially viable path during the long slump in on-chain art.",
+  "reasonSource": "https://x.com/exchgart/status/2072744267789828222"
  },
  {
   "project": "Moonbeam",
@@ -714,9 +749,9 @@
  },
  {
   "project": "Oxium",
-  "category": "Exchange (Sei)",
+  "category": "Exchange",
   "group": "Trading",
-  "chain": "",
+  "chain": "Sei",
   "announced": "2026-06-25",
   "announcedNote": "",
   "closing": "2026-08-01",
@@ -724,7 +759,9 @@
   "linkKind": "X profile",
   "linkNote": "pinned post",
   "logo": "logos/oxium.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Weak usage or revenue",
+  "reasonNote": "Long weak markets left revenue too low to keep running the exchange.",
+  "reasonSource": "https://x.com/oxiumxyz/status/2070162907145330799"
  },
  {
   "project": "Ionic",
@@ -766,7 +803,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/swellchain.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Refocus or owner decision",
+  "reasonNote": "Team dropped the L2 to put its resources into its Faro trading app.",
+  "reasonSource": "https://x.com/swellnetworkio/status/2049065334536016382"
  },
  {
   "project": "Powerloom",
@@ -780,7 +819,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/powerloom.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Funding ran out",
+  "reasonNote": "Founders had self-funded for months unpaid and could no longer sustain operations.",
+  "reasonSource": "https://blog.powerloom.io/wind-down/"
  },
  {
   "project": "Satori",
@@ -794,7 +835,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/satori.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Weak usage or revenue",
+  "reasonNote": "Revenue was too low to keep running in a long weak market.",
+  "reasonSource": "https://x.com/satorifinance/status/2066909927973740797"
  },
  {
   "project": "Ventuals",
@@ -808,7 +851,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/ventuals.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Refocus or owner decision",
+  "reasonNote": "The team chose to wind down and join another team building on Hyperliquid.",
+  "reasonSource": "https://x.com/ventuals/status/2066517389169025294"
  },
  {
   "project": "Fishing Frenzy",
@@ -878,11 +923,13 @@
   "linkKind": "Official site",
   "linkNote": "",
   "logo": "logos/goldfinch-prime.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Weak usage or revenue",
+  "reasonNote": "Prime never got enough adoption to justify more investment.",
+  "reasonSource": "https://gov.goldfinch.finance/t/gip-87-maintenance-mode-of-goldfinch-operations-and-wind-down-goldfinch-prime/2202"
  },
  {
   "project": "Botanix",
-  "category": "Bitcoin L2",
+  "category": "L2",
   "group": "Chains",
   "chain": "Bitcoin",
   "announced": "2026-06-10",
@@ -892,7 +939,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/botanix.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Weak usage or revenue",
+  "reasonNote": "No product-market fit; fee income never covered infrastructure costs.",
+  "reasonSource": "https://x.com/botanix/status/2064420116578590941"
  },
  {
   "project": "Hyli",
@@ -920,7 +969,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/dogechain.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Weak usage or revenue",
+  "reasonNote": "Adoption and activity never grew enough to cover the cost of running the chain.",
+  "reasonSource": "https://x.com/DogechainFamily/status/2063978930462175735"
  },
  {
   "project": "NFTfi",
@@ -934,11 +985,13 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/nftfi.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Weak usage or revenue",
+  "reasonNote": "The NFT market shrank so far that revenue no longer covered operating costs.",
+  "reasonSource": "https://x.com/NFTfi/status/2061804810752409998"
  },
  {
   "project": "TapTools",
-  "category": "Cardano Analytics",
+  "category": "Analytics",
   "group": "Infra & apps",
   "chain": "Cardano",
   "announced": "2026-06-02",
@@ -962,7 +1015,9 @@
   "linkKind": "X profile",
   "linkNote": "pinned post",
   "logo": "logos/pingu-exchange.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Weak usage or revenue",
+  "reasonNote": "Move to Monad brought little volume and the treasury could no longer carry the team.",
+  "reasonSource": "https://x.com/PinguExchange/status/2061487370004766813"
  },
  {
   "project": "Radiant Capital",
@@ -1017,7 +1072,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/zero-network.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Refocus or owner decision",
+  "reasonNote": "Zerion dropped its own chain to focus on its wallet and data API.",
+  "reasonSource": "https://x.com/zerodotnetwork/status/2057529610628128917"
  },
  {
   "project": "Everclear",
@@ -1031,7 +1088,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/everclear.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Funding ran out",
+  "reasonNote": "Volume never turned into revenue, and runway ran out before a B2B pivot paid off.",
+  "reasonSource": "https://x.com/everclearorg/status/2057488009562316954"
  },
  {
   "project": "Syndicate Labs",
@@ -1059,7 +1118,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/fantasytop.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Weak usage or revenue",
+  "reasonNote": "Trading volume was too low to sustain the game, and follow-up products found no market fit.",
+  "reasonSource": "https://x.com/fantasy_top_/status/2057120720799383935"
  },
  {
   "project": "Champions Tactics",
@@ -1099,7 +1160,9 @@
   "link": "https://x.com/jaysonhobby/status/2054253835003347306",
   "linkKind": "X post",
   "linkNote": "",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Weak usage or revenue",
+  "reasonNote": "The app found users but never grew big enough to sustain the company.",
+  "reasonSource": "https://x.com/jaysonhobby/status/2054253835003347306"
  },
  {
   "project": "Stream Finance",
@@ -1127,7 +1190,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/phi.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Funding ran out",
+  "reasonNote": "After cuts to stretch runway and failed pivots, it was no longer financially viable.",
+  "reasonSource": "https://x.com/phi_xyz/status/2051182324080083227"
  },
  {
   "project": "Carrot",
@@ -1145,9 +1210,9 @@
  },
  {
   "project": "Tapp Exchange",
-  "category": "DEX (Aptos)",
+  "category": "DEX",
   "group": "Trading",
-  "chain": "",
+  "chain": "Aptos",
   "announced": "2026-04-30",
   "announcedNote": "",
   "closing": "2026-05-31",
@@ -1155,7 +1220,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/tapp-exchange.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Not stated",
+  "reasonNote": "No reason given.",
+  "reasonSource": "https://x.com/TappExchange/status/2050138465288012148"
  },
  {
   "project": "Over Protocol",
@@ -1197,7 +1264,8 @@
   "linkKind": "none",
   "linkNote": "",
   "logo": "logos/wildcard.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Not stated",
+  "reasonNote": "No reason given in an official source that could be read."
  },
  {
   "project": "Luckio",
@@ -1211,7 +1279,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/luckio.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Not stated",
+  "reasonNote": "No reason given; it only said it was closing and hoped its tech finds a new home.",
+  "reasonSource": "https://x.com/luckio/status/2047642254681231545"
  },
  {
   "project": "JPG Store",
@@ -1252,7 +1322,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/mint-blockchain.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Not stated",
+  "reasonNote": "Cessation notice gives no reason, only withdrawal instructions.",
+  "reasonSource": "https://x.com/mint_blockchain/status/2044980026819617147"
  },
  {
   "project": "Pixel Heroes Adventure",
@@ -1265,7 +1337,8 @@
   "link": "",
   "linkKind": "none",
   "linkNote": "",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Not stated",
+  "reasonNote": "No official post found; press only quotes vague 'unavoidable circumstances'."
  },
  {
   "project": "XOCIETY",
@@ -1293,7 +1366,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/opulous.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Exploit or bad debt",
+  "reasonNote": "A bridge exploit released and dumped huge amounts of OPUL, collapsing the token market.",
+  "reasonSource": "https://x.com/opulousapp/status/2044409892237107327"
  },
  {
   "project": "Lattice",
@@ -1307,7 +1382,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/lattice.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Weak usage or revenue",
+  "reasonNote": "Never became a sustainable business; runway shrank and the team chose not to raise VC.",
+  "reasonSource": "https://x.com/latticexyz/status/2044103611072835744"
  },
  {
   "project": "Redstone Network",
@@ -1321,7 +1398,9 @@
   "linkKind": "X post",
   "linkNote": "via Lattice",
   "logo": "logos/redstone-network.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Funding ran out",
+  "reasonNote": "Lattice never became a sustainable business and ran out of runway without raising.",
+  "reasonSource": "https://x.com/latticexyz/status/2044103611072835744"
  },
  {
   "project": "Megaphone",
@@ -1335,7 +1414,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/megaphone.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Not stated",
+  "reasonNote": "No reason given; the company simply says it is no longer operating.",
+  "reasonSource": "https://x.com/megaphone_hq/status/2043224242054217793"
  },
  {
   "project": "Aura Finance",
@@ -1363,7 +1444,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/seamless-protocol.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Weak usage or revenue",
+  "reasonNote": "Its leverage-token product struggled with thin liquidity and weak market conditions.",
+  "reasonSource": "https://x.com/seamlessfi/status/2041572728239747558"
  },
  {
   "project": "Rootstock Token Bridge",
@@ -1391,7 +1474,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/intergaze.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Weak usage or revenue",
+  "reasonNote": "Rollup running costs outpaced the platform's activity and revenue.",
+  "reasonSource": "https://forum.initia.xyz/t/intergaze-rollup-wind-down-notice/432"
  },
  {
   "project": "Dmail",
@@ -1405,13 +1490,15 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/dmail.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Not stated",
+  "reasonNote": "Official goodbye post could not be loaded, so the reason was not verified.",
+  "reasonSource": "https://x.com/dmailofficial/status/2039749505902694636"
  },
  {
   "project": "Hashport",
-  "category": "Bridge (Hedera)",
+  "category": "Bridge",
   "group": "Bridges",
-  "chain": "",
+  "chain": "Hedera",
   "announced": "2026-04-02",
   "announcedNote": "",
   "closing": "2026-05-31",
@@ -1419,7 +1506,9 @@
   "linkKind": "Official site",
   "linkNote": "",
   "logo": "logos/hashport.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Refocus or owner decision",
+  "reasonNote": "Told that support for the platform would end; no further reason given.",
+  "reasonSource": "https://hashport-network.medium.com/the-final-chapter-hashport-to-wind-down-operations-on-may-31-2026-12-00-utc-c2e0aa335c46"
  },
  {
   "project": "Mercado Coin",
@@ -1437,9 +1526,9 @@
  },
  {
   "project": "UX Chain (formerly Umee)",
-  "category": "Cosmos L1",
+  "category": "L1",
   "group": "Chains",
-  "chain": "",
+  "chain": "Cosmos",
   "announced": "2026-03-31",
   "announcedNote": "",
   "closing": "2026-04-30 (liquidations start); 2026-05-15 (fully wound down)",
@@ -1447,7 +1536,9 @@
   "linkKind": "X profile",
   "linkNote": "pinned post",
   "logo": "logos/ux-chain-formerly-umee.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Not stated",
+  "reasonNote": "No reason given.",
+  "reasonSource": "https://x.com/ux_xyz/status/2039031451111330264"
  },
  {
   "project": "MilkyWay",
@@ -1461,7 +1552,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/milkyway.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Weak usage or revenue",
+  "reasonNote": "Expected DeFi and restaking demand never came, and runway ran out before new products fit.",
+  "reasonSource": "https://x.com/milky_way_zone/status/2011770175566332325"
  },
  {
   "project": "Balancer Labs (company)",
@@ -1517,7 +1610,8 @@
   "linkKind": "X profile",
   "linkNote": "profile",
   "logo": "logos/datahaven.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Not stated",
+  "reasonNote": "Official open letter could not be found; reason not verified."
  },
  {
   "project": "Angle Protocol",
@@ -1545,7 +1639,9 @@
   "linkKind": "Official site",
   "linkNote": "",
   "logo": "logos/genso-online.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Weak usage or revenue",
+  "reasonNote": "Operating and financial conditions made the game unsustainable under its current setup.",
+  "reasonSource": "https://x.com/genso_meta/status/2026979423971361197"
  },
  {
   "project": "Colony",
@@ -1559,7 +1655,9 @@
   "linkKind": "none",
   "linkNote": "",
   "logo": "logos/colony.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Refocus or owner decision",
+  "reasonNote": "The team said the Avalanche ecosystem changed so it could no longer pursue its mission.",
+  "reasonSource": "https://x.com/Colonylab/status/2027057233629237499"
  },
  {
   "project": "Magic Eden EVM",
@@ -1577,7 +1675,7 @@
  },
  {
   "project": "Step Finance",
-  "category": "Solana Analytics",
+  "category": "Analytics",
   "group": "Infra & apps",
   "chain": "Solana",
   "announced": "2026-02-24",
@@ -1615,7 +1713,9 @@
   "linkKind": "none",
   "linkNote": "",
   "logo": "logos/catalog.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Refocus or owner decision",
+  "reasonNote": "After slowing traction and several resets, founders decided the project had run its course.",
+  "reasonSource": "https://fin.catalog.works"
  },
  {
   "project": "ZeroLend",
@@ -1657,7 +1757,9 @@
   "linkKind": "Official site",
   "linkNote": "",
   "logo": "logos/aelf-etransfer.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Refocus or owner decision",
+  "reasonNote": "aelf merged its cross-chain services into its eBridge product.",
+  "reasonSource": "https://aelf.com/posts/etransfer-service-sunset-announcement"
  },
  {
   "project": "ICON Network",
@@ -1684,7 +1786,9 @@
   "link": "https://mightybear.notion.site/FAQ-GOAT-Gaming-Gifts-Fun-Sunset-2f6aa9982d20802e850afb0cc56b05c4",
   "linkKind": "Official site",
   "linkNote": "studio FAQ",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Weak usage or revenue",
+  "reasonNote": "Never found lasting product-market fit, and finances didn't justify continuing.",
+  "reasonSource": "https://playgoatgaming.substack.com/p/a-farewell-to-goat-gaming"
  },
  {
   "project": "Nifty Gateway",
@@ -1712,7 +1816,9 @@
   "linkKind": "X post",
   "linkNote": "founder",
   "logo": "logos/rodeo.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Weak usage or revenue",
+  "reasonNote": "The app never grew big enough to be sustainable long-term.",
+  "reasonSource": "https://x.com/saturnial/status/2016212705036939476"
  },
  {
   "project": "Forgotten Runiverse",
@@ -1726,7 +1832,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/forgotten-runiverse.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Funding ran out",
+  "reasonNote": "Keeping the game live no longer made financial sense; team hopes to return better resourced.",
+  "reasonSource": "https://x.com/RuniverseGame/status/2015967471161745673"
  },
  {
   "project": "RCADE L3",
@@ -1739,7 +1847,9 @@
   "link": "",
   "linkKind": "none",
   "linkNote": "",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Moving to another chain",
+  "reasonNote": "Dropped its own L3 to cut cost and complexity; games and token now run on Arbitrum.",
+  "reasonSource": "https://x.com/RcadeNetwork/status/2015806411062525962"
  },
  {
   "project": "Entropy",
@@ -1781,11 +1891,13 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/bloktopia.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Weak usage or revenue",
+  "reasonNote": "Metaverse interest faded and users dwindled, so costs could no longer be justified.",
+  "reasonSource": "https://medium.com/@bloktopia/a-final-chapter-for-bloktopia-fd6789e42439"
  },
  {
   "project": "Pryzm",
-  "category": "Cosmos L1",
+  "category": "L1",
   "group": "Chains",
   "chain": "Cosmos",
   "announced": "2025-12-15",
@@ -1795,7 +1907,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/pryzm.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Weak usage or revenue",
+  "reasonNote": "Fee revenue fell far below the cost of running its own chain after incentives ended.",
+  "reasonSource": "https://x.com/Pryzm_Zone/status/2000705996969091570"
  },
  {
   "project": "Sound xyz",
@@ -1809,7 +1923,9 @@
   "linkKind": "Official site",
   "linkNote": "",
   "logo": "logos/sound-xyz.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Refocus or owner decision",
+  "reasonNote": "Team shut Sound to go all-in on its new product, Vault.",
+  "reasonSource": "https://paragraph.com/@soundxyz/sunsetting-sound"
  },
  {
   "project": "Rage Trade",
@@ -1823,7 +1939,9 @@
   "linkKind": "X post",
   "linkNote": "",
   "logo": "logos/rage-trade.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Not stated",
+  "reasonNote": "Wind-down post covers fund distribution only; no reason given.",
+  "reasonSource": "https://x.com/rage_trade/status/1975111275668443509"
  },
  {
   "project": "Kinto",
@@ -1878,13 +1996,14 @@
   "link": "",
   "linkKind": "none",
   "linkNote": "",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Not stated",
+  "reasonNote": "No official post found; reports of the founder's note give no reason."
  },
  {
   "project": "Corn Network",
-  "category": "Bitcoin L2",
+  "category": "L2",
   "group": "Chains",
-  "chain": "",
+  "chain": "Bitcoin",
   "announced": "",
   "announcedNote": "",
   "closing": "2026-06-30",
@@ -1892,7 +2011,8 @@
   "linkKind": "none",
   "linkNote": "",
   "logo": "logos/corn-network.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Not stated",
+  "reasonNote": "No official statement found; news only reports a pivot to a members club."
  },
  {
   "project": "Gifts.Fun",
@@ -1906,7 +2026,9 @@
   "linkKind": "Official site",
   "linkNote": "studio FAQ",
   "logo": "logos/gifts-fun.png",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Weak usage or revenue",
+  "reasonNote": "No sustainable product-market fit; players did not stay or spend beyond token incentives.",
+  "reasonSource": "https://mightybear.notion.site/FAQ-GOAT-Gaming-Gifts-Fun-Sunset-2f6aa9982d20802e850afb0cc56b05c4"
  },
  {
   "project": "Ember Sword",
@@ -1932,6 +2054,7 @@
   "link": "",
   "linkKind": "none",
   "linkNote": "",
-  "reasonGroup": "Not stated"
+  "reasonGroup": "Not stated",
+  "reasonNote": "No official shutdown source found."
  }
 ]
