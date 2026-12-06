@@ -52,6 +52,7 @@
 .sd-foot { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .sd-view { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
 .sd-view[hidden] { display: none; }
+.sd-view-project [hidden] { display: none !important; }
 .sd-open { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--color-border-line); text-underline-offset: 3px; }
 .sd-open:hover { text-decoration-color: currentColor; }
 .sd-back { font: inherit; font-size: var(--cds-font-size-caption); align-self: flex-start; border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg); border-radius: 999px; padding: var(--cds-pad-xs) var(--cds-pad-md); cursor: pointer; }
@@ -1015,7 +1016,7 @@ dash.draw('p-meta', (el) => {
 });
 dash.draw('p-summary', (el) => {
   const p = sdProfile();
-  if (p) { sdWhere(el); el.dataset.field = 'summary'; el.textContent = p.summary; }
+  if (p) { sdWhere(el); el.dataset.field = 'summary'; el.textContent = p.summary || 'No write-up yet'; }
   else el.textContent = 'No write-up yet';
 });
 dash.draw('p-reason', (el) => {
@@ -1563,6 +1564,32 @@ window.sdAgentToggle = function (name) {
   const sw = document.getElementById('p-swap');
   const sd = dash.data('swaps');
   if (sw) sw.hidden = !(sd.status === 'ok' && sd.data.some((r) => r.project === name));
+  // Closed projects: show only what there is. No withdrawal card unless the project published steps, and no
+  // empty metric, timeline or figures blocks.
+  const ok = (k) => { const d = dash.data(k); return d.status === 'ok' && d.data ? d.data : null; };
+  const st = ok('status'), steps = ok('steps'), metrics = ok('metrics'), events = ok('events'), facts = ok('facts');
+  const x = st ? st.find((r) => r.project === name) : null;
+  const closed = !!(x && x.status === 'Closed');
+  const has = (rows) => !rows || rows.some((r) => r.project === name);
+  const hide = (el, h) => { if (el) el.hidden = h; };
+  const withdraw = !!(p && (p.withdrawNote || p.withdrawGuide || p.agentPlaybook)) || (steps && steps.some((r) => r.project === name));
+  hide(document.getElementById('p-withdraw'), closed && !withdraw);
+  const act = document.querySelector('#p-what [data-draw="p-action"]');
+  hide(act && act.parentElement, closed && !(p && p.userAction));
+  const why = document.querySelector('#p-what [data-draw="p-reason"]');
+  if (why && why.previousElementSibling) why.previousElementSibling.textContent = closed ? 'Why it closed' : 'Why it is closing';
+  const cont = document.querySelector('#p-what [data-draw="p-continues"]');
+  hide(cont && cont.parentElement, closed && !(p && p.continues));
+  const noMetrics = closed && !has(metrics);
+  hide(document.getElementById('p-kpis'), noMetrics);
+  const charts = document.getElementById('p-tvl');
+  hide(charts && charts.parentElement, noMetrics);
+  const tl = document.getElementById('p-timeline');
+  hide(tl && tl.parentElement, closed && !has(events));
+  const ft = document.querySelector('#p-facts table'), fh = document.querySelector('#p-facts h2'), fs = document.querySelector('#p-facts .sd-sub');
+  const noFacts = closed && !has(facts);
+  [ft, fs].forEach((el) => hide(el, noFacts));
+  if (fh) fh.textContent = noFacts ? 'Links' : 'Figures from the announcement';
 };
 dash.onData(() => window.sdAgentToggle(dash.params().project));
 </script>
