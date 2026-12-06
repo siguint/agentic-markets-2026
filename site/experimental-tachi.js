@@ -1,10 +1,8 @@
-// EXPERIMENTAL: shown only when the site runs on localhost, so the deployed site is unchanged.
-// On the Babylon page, adds a card under "How to withdraw your funds" that suggests a Tachi
-// TAURUS vault for the BTC once it is back in the user's wallet. Shown only on localhost.
+// EXPERIMENTAL: on the Babylon page, adds a card under "How to withdraw your funds" that suggests
+// a Tachi TAURUS vault for the BTC once it is back in the user's wallet.
 // Links out only: nothing from Tachi is loaded into this page.
 (function () {
-  const LOCAL = ['localhost', '127.0.0.1', '[::1]', '::1'].includes(location.hostname);
-  if (!LOCAL || !window.dash) return;
+  if (!window.dash) return;
   const PROJECT = 'Babylon (BTC staking)';
   const LINKS = [
     ['Open TAURUS Vault', 'https://vault.tachibtc.com/', true],
@@ -18,7 +16,7 @@
   function build() {
     const card = el('section', 'sd-card sd-tachi');
     card.id = 'p-tachi';
-    const tag = el('span', 'sd-tachi-tag', 'Experimental · local only');
+    const tag = el('span', 'sd-tachi-tag', 'Experimental');
     const h = el('h2', null, 'Next step for your BTC: a Tachi TAURUS vault');
     const sub = el('p', 'sd-sub', 'Once your BTC is back in your own wallet, you could put it in a Tachi TAURUS vault, a self-custody Bitcoin vault that Tachi\'s EVM apps (SatVM) can use.');
     const ul = el('ul', 'sd-tachi-list');
