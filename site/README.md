@@ -54,7 +54,7 @@ Every quote or swap request counts against a per-visitor limit (`RATE_LIMIT_PER_
 | `../api/`, `../vercel.json` | The Vercel deployment: one function per endpoint, all calling `lib/uniswap-proxy.mjs`. |
 | `uniswap-lib.js` | Uniswap pricing: Trading API quotes and onchain v2/v3/v4 pool prices. |
 | `scripts/uniswap-snapshot.mjs` | Refreshes the price snapshot in `data/swaps.json`. |
-| `experimental-tachi.js` | Experimental card on the Babylon page suggesting a Tachi TAURUS vault for BTC once it is back in the user's wallet. Links to Tachi's sites only; no Tachi code is loaded. |
+| `tachi-card.js` | Card on the Babylon page suggesting a Tachi TAURUS vault for BTC once it is back in the user's wallet. Links to Tachi's sites only; no Tachi code is loaded. |
 | `runtime.js` | Small stand-in for the Claude dashboard runtime (`dash.data`, `dash.calc`, `dash.draw`, params, links). |
 | `page.html` | The dashboard page itself, the same file as the Claude artifact's page. |
 | `data/shutdowns.json` | The shutdown list (one row per project). |
