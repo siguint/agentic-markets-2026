@@ -1,4 +1,4 @@
-// EXPERIMENTAL: on the Babylon page, adds a card under "How to withdraw your funds" that suggests
+// On the Babylon page, adds a card under "How to withdraw your funds" that suggests
 // a Tachi TAURUS vault for the BTC once it is back in the user's wallet.
 // Links out only: nothing from Tachi is loaded into this page.
 (function () {
@@ -16,7 +16,6 @@
   function build() {
     const card = el('section', 'sd-card sd-tachi');
     card.id = 'p-tachi';
-    const tag = el('span', 'sd-tachi-tag', 'Experimental');
     const h = el('h2', null, 'Next step for your BTC: a Tachi TAURUS vault');
     const sub = el('p', 'sd-sub', 'Once your BTC is back in your own wallet, you could put it in a Tachi TAURUS vault, a self-custody Bitcoin vault that Tachi\'s EVM apps (SatVM) can use.');
     const ul = el('ul', 'sd-tachi-list');
@@ -32,14 +31,12 @@
       a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer';
       links.append(a);
     });
-    card.append(tag, h, sub, ul, links);
+    card.append(h, sub, ul, links);
     return card;
   }
 
   const css = document.createElement('style');
   css.textContent = [
-    '.sd-card.sd-tachi { border-style: dashed; }',
-    '.sd-tachi-tag { display: inline-block; font-size: var(--cds-font-size-caption); color: var(--color-warn); border: 1px solid currentColor; border-radius: 999px; padding: 0 var(--cds-pad-sm); margin-bottom: var(--cds-gap-sm); }',
     '.sd-tachi-list { margin: var(--cds-gap-sm) 0; padding-left: 1.2em; }',
     '.sd-tachi-list li { margin: var(--cds-gap-xs) 0; }',
     '.sd-tachi-links { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); }',
