@@ -865,19 +865,38 @@ function sdShow(project) {
   document.querySelectorAll('.sd-view-list').forEach((el) => { el.hidden = !!project; });
   document.querySelectorAll('.sd-view-project').forEach((el) => { el.hidden = !project; });
 }
-window.sdOpen = function (project) {
+// Each page change adds a browser history entry, so Back / Forward (and back swipes) move between the list and
+// project pages. dash.setLink only replaces the URL. fromHistory: called by popstate, so don't push again.
+function sdPush(hash) {
+  try { if (location.hash !== hash) history.pushState(null, '', hash); } catch (e) { /* history API blocked (artifact sandbox) */ }
+}
+window.sdOpen = function (project, fromHistory) {
+  if (!fromHistory) sdPush('#p-' + window.sdSlug(project));
   dash.setParams({ project });
   sdShow(project);
   if (window.sdAgentToggle) window.sdAgentToggle(project);
   dash.setLink('p-' + window.sdSlug(project));
   document.querySelectorAll('.sd-view-project').forEach((el) => el.scrollIntoView({ block: 'start' }));
 };
-window.sdClose = function () {
+window.sdClose = function (fromHistory) {
+  if (!fromHistory) sdPush('#all');
   dash.setParams({ project: '' });
   sdShow('');
   dash.setLink('all');
   document.querySelectorAll('#all').forEach((el) => el.scrollIntoView({ block: 'start' }));
 };
+window.addEventListener('popstate', () => {
+  const h = decodeURIComponent(location.hash || '');
+  if (h.startsWith('#p-')) {
+    const s = dash.data('shutdowns');
+    const r = s.status === 'ok' ? s.data.find((x) => window.sdSlug(x.project) === h.slice(3)) : null;
+    if (r) window.sdOpen(r.project, true);
+  } else if (h === '' || h === '#' || h === '#all' || h === '#overview') {
+    if (window.sdProject()) window.sdClose(true);
+    if (h !== '#all') window.scrollTo({ top: 0 });
+  }
+  // other hashes (#check… from the risk agent) are handled by site-agent.js
+});
 document.addEventListener('click', (ev) => {
   const t = ev.target.closest ? ev.target.closest('[data-open]') : null;
   if (t) { window.sdOpen(t.dataset.open); return; }
