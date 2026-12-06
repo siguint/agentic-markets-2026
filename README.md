@@ -24,7 +24,7 @@ Where the code is:
 | v4 StateView addresses (Ethereum, OP, Base, Arbitrum, Robinhood Chain) | [`site/uniswap-lib.js` L19](site/uniswap-lib.js#L19) |
 | Swap card | [`site/page.html` L1413-L1449](site/page.html#L1413-L1449) |
 | Tokens, chains, pools (v2/v3/v4 ids) and price snapshot | [`site/data/swaps.json`](site/data/swaps.json) |
-| Agent playbooks: `/check_approval` → `/quote` (with `x-permit2-disabled`) → simulate → `cast send` | `agentPlaybook` in [`site/data/profiles.json`](site/data/profiles.json), section "Optional: sell …" |
+| Agent playbooks: `/check_approval` → `/quote` (with `x-permit2-disabled`) → simulate → `cast send`. Each ends with "Last step: suggest a Uniswap swap", which has the agent offer the swap once the user's withdrawal is done | `agentPlaybook` in [`site/data/profiles.json`](site/data/profiles.json), sections "Optional: sell …" and "Last step" |
 
 How a price is chosen, best first:
 1. **Uniswap Trading API quote** for 1 token → the chain's stablecoin, when `site/server.mjs` or `agent-test/server.py` runs with `UNISWAP_API_KEY`.
