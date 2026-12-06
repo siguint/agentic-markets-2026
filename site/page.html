@@ -977,10 +977,14 @@ function sdFormatUnits(v, dec, max = 6) {
 async function sdPost(path, body) {
   const r = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
   const j = await r.json().catch(() => ({}));
+  if (r.status === 503) throw new Error('The site server has no Uniswap API key, so it cannot build the swap. Restart it with UNISWAP_API_KEY=<your key> node site/server.mjs.');
   if (!r.ok) throw new Error(j.error || 'Request failed (' + r.status + ')');
   return j;
 }
-const sdEth = (method, params) => window.ethereum.request({ method, params });
+const sdEth = (method, params) => {
+  if (!window.ethereum) throw new Error('No wallet found in this browser. Install MetaMask or Rabby, then reload the page.');
+  return window.ethereum.request({ method, params });
+};
 async function sdEnsureChain(chainId) {
   const cur = parseInt(await sdEth('eth_chainId'), 16);
   if (cur === chainId) return;
@@ -1057,9 +1061,12 @@ const sdActions = {
     st.quote = await sdQuote(st, row); st.quotedAmount = st.amount; st.msg = '';
   },
   async swap(st, row) {
-    const shown = st.quote;
-    if (!shown || st.quotedAmount !== st.amount) throw new Error('Get a quote for this amount first.');
     await sdEnsureChain(row.chainId);
+    if (!st.quote || st.quotedAmount !== st.amount) {
+      st.msg = 'Getting a Uniswap quote…'; dash.draw('p-swaps');
+      st.quote = await sdQuote(st, row); st.quotedAmount = st.amount;
+    }
+    const shown = st.quote;
     const amount = sdParseUnits(st.amount, row.decimals).toString();
     st.msg = 'Checking the ' + row.symbol + ' allowance…'; dash.draw('p-swaps');
     const ap = await sdPost('api/swap/approval', { chainId: row.chainId, token: row.address, amount, walletAddress: st.account });
@@ -1093,19 +1100,11 @@ function sdSwapForm(r) {
     wrap.append(sdEl('p', null, 'Swapping from your wallet works on the self-hosted site (node site/server.mjs with a Uniswap API key). This copy only shows prices.'));
     return wrap;
   }
-  if (!window.ethereum) {
-    wrap.append(sdEl('p', null, 'To swap here, open this page in a browser with a wallet extension such as MetaMask or Rabby.'));
-    return wrap;
-  }
-  if (sdApiCfgVal && !sdApiCfgVal.uniswapApi) {
-    wrap.append(sdEl('p', null, 'Swaps need the server to run with a Uniswap API key (UNISWAP_API_KEY).'));
-    return wrap;
-  }
   const key = r.chainId + ':' + r.address;
   const st = sdSwapState[key] || (sdSwapState[key] = { amount: '', account: null, balance: null, quote: null, txs: [], msg: '', err: '', busy: false });
   const act = (name) => () => sdRun(st, r, () => sdActions[name](st, r));
   if (!st.account) {
-    const b = sdEl('button', 'sd-btn sd-btn-main', 'Connect wallet to swap'); b.type = 'button'; b.disabled = st.busy; b.addEventListener('click', act('connect'));
+    const b = sdEl('button', 'sd-btn sd-btn-main', 'Connect wallet to swap ' + r.symbol); b.type = 'button'; b.disabled = st.busy; b.addEventListener('click', act('connect'));
     wrap.append(b);
   } else {
     const who = sdEl('p', null, 'Wallet ' + st.account.slice(0, 6) + '…' + st.account.slice(-4) + (st.balance != null ? ' · balance ' + sdFormatUnits(st.balance, r.decimals) + ' ' + r.symbol : ''));
@@ -1113,7 +1112,7 @@ function sdSwapForm(r) {
     const row = sdEl('div', 'sd-swap-row');
     const inp = sdEl('input', 'sd-search'); inp.type = 'text'; inp.inputMode = 'decimal'; inp.placeholder = 'Amount of ' + r.symbol; inp.value = st.amount;
     inp.setAttribute('aria-label', 'Amount of ' + r.symbol + ' to sell'); inp.disabled = st.busy;
-    inp.addEventListener('input', () => { st.amount = inp.value; });
+    inp.addEventListener('input', () => { st.amount = inp.value; st.done = false; const b = wrap.querySelector('.sd-btn-main'); if (b) b.textContent = 'Swap ' + (st.amount ? st.amount + ' ' : '') + r.symbol + ' for ' + r.quoteToken.symbol + ' on Uniswap'; });
     const max = sdEl('button', 'sd-btn', 'Max'); max.type = 'button'; max.disabled = st.busy || !st.balance;
     max.addEventListener('click', () => { st.amount = sdFormatUnits(st.balance, r.decimals, r.decimals).replace(/,/g, ''); st.quote = null; dash.draw('p-swaps'); });
     const qb = sdEl('button', 'sd-btn', st.quote ? 'Refresh quote' : 'Get quote'); qb.type = 'button'; qb.disabled = st.busy; qb.addEventListener('click', act('quote'));
@@ -1127,13 +1126,11 @@ function sdSwapForm(r) {
       const qp = sdEl('p', 'sd-swap-quote', parts.join(', ') + '.');
       wrap.append(qp);
       if (Number(q.priceImpact) > 5) wrap.append(sdEl('p', 'sd-swap-warn', 'High price impact: you lose more than 5% to the pool. Try a smaller amount.'));
-      if (!st.done) {
-        const sb = sdEl('button', 'sd-btn sd-btn-main', 'Swap ' + st.amount + ' ' + r.symbol + ' for ' + r.quoteToken.symbol); sb.type = 'button'; sb.disabled = st.busy;
-        sb.addEventListener('click', act('swap'));
-        wrap.append(sb);
-        wrap.append(sdEl('p', null, 'Your wallet asks you to confirm each transaction: an approval for ' + r.symbol + ' if needed, then the swap.'));
-      }
     }
+    const sb = sdEl('button', 'sd-btn sd-btn-main', 'Swap ' + (st.amount ? st.amount + ' ' : '') + r.symbol + ' for ' + r.quoteToken.symbol + ' on Uniswap'); sb.type = 'button'; sb.disabled = st.busy;
+    sb.addEventListener('click', act('swap'));
+    wrap.append(sb);
+    wrap.append(sdEl('p', null, 'Your wallet asks you to confirm each transaction: an approval for ' + r.symbol + ' if needed, then the swap.'));
   }
   if (st.msg) wrap.append(sdEl('p', 'sd-swap-status', st.msg));
   if (st.err) wrap.append(sdEl('p', 'sd-swap-warn', st.err));
