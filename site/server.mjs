@@ -1,12 +1,23 @@
 // Static server for the site, plus a small proxy to the Uniswap Trading API.
 //
-//   UNISWAP_API_KEY=... node site/server.mjs      # live quotes from the Uniswap API
-//   node site/server.mjs                          # no key: the page quotes onchain instead
+//   UNISWAP_API_KEY=... node site/server.mjs      # live quotes and in-page wallet swaps
+//   node site/server.mjs                          # no key: the page quotes onchain, no swaps
 //
 // Uniswap asks integrators to keep the API key server-side and never ship it to the
 // browser (developers.uniswap.org, Trading API integration guide). The browser therefore
-// calls /api/quote here, and this server adds the key and forwards the request.
-// Only the tokens listed in data/swaps.json can be quoted, so this is not an open proxy.
+// calls /api/* here, and this server adds the key and forwards the request.
+// Only the token -> stablecoin pairs listed in data/swaps.json are accepted, so this is not an open proxy.
+// This server never holds keys or signs anything: it returns unsigned transactions, and the
+// user's own wallet (window.ethereum in the page) signs and sends them.
+//
+// Endpoints:
+//   GET  /api/config                                                -> {uniswapApi}
+//   POST /api/quote        {chainId, tokenIn, tokenOut, amount}     -> price-only quote
+//   POST /api/swap/quote   {chainId, tokenIn, tokenOut, amount, swapper} -> CLASSIC quote + swapTransaction
+//   POST /api/swap/approval {chainId, token, amount, walletAddress} -> approval / cancel transactions
+//   POST /api/swap/tx      {quote}                                  -> swap transaction for a quote
+// Every Trading API call sends `x-permit2-disabled: true`: the swap is then a plain ERC-20 approve
+// plus one router call, with no EIP-712 permit signature.
 
 import http from 'node:http';
 import fs from 'node:fs/promises';
@@ -16,7 +27,11 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 8731);
 const API_KEY = process.env.UNISWAP_API_KEY || '';
-const TRADE_API = 'https://trade-api.gateway.uniswap.org/v1';
+// TRADE_API_URL is only for tests against a mock server.
+const TRADE_API = process.env.TRADE_API_URL || 'https://trade-api.gateway.uniswap.org/v1';
+const API_HEADERS = { 'x-api-key': API_KEY, 'content-type': 'application/json', accept: 'application/json' };
+// Direct approve-then-swap, no Permit2 signature (accepted on /quote, /check_approval and /swap).
+const SWAP_HEADERS = { ...API_HEADERS, 'x-permit2-disabled': 'true' };
 // Placeholder swapper for price-only quotes: the burn address. /swap is never called here.
 const QUOTE_SWAPPER = '0x000000000000000000000000000000000000dEaD';
 
@@ -38,9 +53,9 @@ async function allowedPairs() {
   return set;
 }
 
-async function readBody(req) {
+async function readBody(req, max = 10000) {
   let size = 0; const chunks = [];
-  for await (const c of req) { size += c.length; if (size > 10000) throw new Error('body too large'); chunks.push(c); }
+  for await (const c of req) { size += c.length; if (size > max) throw new Error('body too large'); chunks.push(c); }
   return JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
 }
 
@@ -59,7 +74,7 @@ async function quote(req, res) {
   }
   const r = await fetch(TRADE_API + '/quote', {
     method: 'POST',
-    headers: { 'x-api-key': API_KEY, 'content-type': 'application/json', accept: 'application/json' },
+    headers: API_HEADERS,
     body: JSON.stringify({
       type: 'EXACT_INPUT', amount: b.amount,
       tokenIn: b.tokenIn, tokenOut: b.tokenOut, tokenInChainId: chainId, tokenOutChainId: chainId,
@@ -80,6 +95,79 @@ async function quote(req, res) {
   });
 }
 
+// ---- In-page wallet swaps -------------------------------------------------------------------
+
+const pairKey = (chainId, tokenIn, tokenOut) => [chainId, String(tokenIn).toLowerCase(), String(tokenOut).toLowerCase()].join(':');
+
+async function tradeApi(pathname, body) {
+  const r = await fetch(TRADE_API + pathname, { method: 'POST', headers: SWAP_HEADERS, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  return { ok: r.ok, status: r.status, j, error: r.ok ? null : (j.detail || j.errorCode || 'Uniswap API error ' + r.status) };
+}
+
+// POST /api/swap/quote {chainId, tokenIn, tokenOut, amount, swapper}
+// A real quote for the connected wallet. Returns the full quote (needed by /api/swap/tx) and,
+// when the API includes it, the ready-to-send swapTransaction.
+async function swapQuote(req, res) {
+  if (!API_KEY) return send(res, 503, { error: 'UNISWAP_API_KEY is not set on the server' });
+  let b;
+  try { b = await readBody(req); } catch { return send(res, 400, { error: 'bad JSON' }); }
+  const chainId = Number(b.chainId);
+  if (!Number.isInteger(chainId) || !isAddr(b.tokenIn) || !isAddr(b.tokenOut) || !isUint(b.amount) || b.amount === '0' || !isAddr(b.swapper)) {
+    return send(res, 400, { error: 'expected {chainId, tokenIn, tokenOut, amount, swapper}' });
+  }
+  if (!(await allowedPairs()).has(pairKey(chainId, b.tokenIn, b.tokenOut))) return send(res, 403, { error: 'pair not listed in data/swaps.json' });
+  const r = await tradeApi('/quote', {
+    type: 'EXACT_INPUT', amount: b.amount, tokenIn: b.tokenIn, tokenOut: b.tokenOut,
+    tokenInChainId: chainId, tokenOutChainId: chainId, swapper: b.swapper,
+    routingPreference: 'BEST_PRICE', protocols: ['V2', 'V3', 'V4'], autoSlippage: 'DEFAULT'
+  });
+  if (!r.ok) return send(res, r.status, { error: r.error });
+  if (r.j.routing !== 'CLASSIC') return send(res, 422, { error: 'Expected a CLASSIC (Uniswap pool) route, got ' + r.j.routing });
+  const q = r.j.quote || {};
+  send(res, 200, {
+    requestId: r.j.requestId || null, routing: r.j.routing, quote: q,
+    swapTransaction: r.j.swapTransaction || null,
+    amountOut: q.output && q.output.amount, minimumOut: q.output && q.output.minimumAmount,
+    slippage: q.slippage ?? null, priceImpact: q.priceImpact ?? null, gasFeeUSD: q.gasFeeUSD || null
+  });
+}
+
+// POST /api/swap/approval {chainId, token, amount, walletAddress}
+// -> {approval, cancel}: unsigned transactions, or null when the allowance is already enough.
+async function swapApproval(req, res) {
+  if (!API_KEY) return send(res, 503, { error: 'UNISWAP_API_KEY is not set on the server' });
+  let b;
+  try { b = await readBody(req); } catch { return send(res, 400, { error: 'bad JSON' }); }
+  const chainId = Number(b.chainId);
+  if (!Number.isInteger(chainId) || !isAddr(b.token) || !isUint(b.amount) || !isAddr(b.walletAddress)) {
+    return send(res, 400, { error: 'expected {chainId, token, amount, walletAddress}' });
+  }
+  const rows = JSON.parse(await fs.readFile(path.join(ROOT, 'data', 'swaps.json'), 'utf8'));
+  if (!rows.some((x) => x.chainId === chainId && x.address.toLowerCase() === b.token.toLowerCase())) {
+    return send(res, 403, { error: 'token not listed in data/swaps.json' });
+  }
+  const r = await tradeApi('/check_approval', { walletAddress: b.walletAddress, token: b.token, amount: b.amount, chainId });
+  if (!r.ok) return send(res, r.status, { error: r.error });
+  send(res, 200, { requestId: r.j.requestId || null, approval: r.j.approval || null, cancel: r.j.cancel || null });
+}
+
+// POST /api/swap/tx {quote} -> {swap}: the unsigned swap transaction for a quote from /api/swap/quote.
+async function swapTx(req, res) {
+  if (!API_KEY) return send(res, 503, { error: 'UNISWAP_API_KEY is not set on the server' });
+  let b;
+  try { b = await readBody(req, 500000); } catch { return send(res, 400, { error: 'bad JSON' }); }
+  const q = b && b.quote;
+  const tin = q && q.input && q.input.token, tout = q && q.output && q.output.token;
+  if (!q || !Number.isInteger(q.chainId) || !isAddr(tin) || !isAddr(tout) || !isAddr(q.swapper)) {
+    return send(res, 400, { error: 'expected {quote} from /api/swap/quote' });
+  }
+  if (!(await allowedPairs()).has(pairKey(q.chainId, tin, tout))) return send(res, 403, { error: 'pair not listed in data/swaps.json' });
+  const r = await tradeApi('/swap', { quote: q, refreshGasPrice: true });
+  if (!r.ok) return send(res, r.status, { error: r.error });
+  send(res, 200, { requestId: r.j.requestId || null, swap: r.j.swap || null });
+}
+
 async function serveStatic(req, res) {
   const url = new URL(req.url, 'http://localhost');
   let rel = decodeURIComponent(url.pathname);
@@ -95,7 +183,12 @@ async function serveStatic(req, res) {
 http.createServer(async (req, res) => {
   try {
     if (req.url === '/api/config') return send(res, 200, { uniswapApi: Boolean(API_KEY) });
-    if (req.url === '/api/quote' && req.method === 'POST') return await quote(req, res);
+    if (req.method === 'POST') {
+      if (req.url === '/api/quote') return await quote(req, res);
+      if (req.url === '/api/swap/quote') return await swapQuote(req, res);
+      if (req.url === '/api/swap/approval') return await swapApproval(req, res);
+      if (req.url === '/api/swap/tx') return await swapTx(req, res);
+    }
     if (req.method === 'GET' || req.method === 'HEAD') return await serveStatic(req, res);
     send(res, 405, { error: 'method not allowed' });
   } catch (e) {
@@ -103,5 +196,5 @@ http.createServer(async (req, res) => {
     send(res, 500, { error: 'server error' });
   }
 }).listen(PORT, () => {
-  console.log(`Site on http://localhost:${PORT} (Uniswap API quotes ${API_KEY ? 'on' : 'off: set UNISWAP_API_KEY'})`);
+  console.log(`Site on http://localhost:${PORT} (Uniswap API quotes and swaps ${API_KEY ? 'on' : 'off: set UNISWAP_API_KEY'})`);
 });

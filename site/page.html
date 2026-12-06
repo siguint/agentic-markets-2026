@@ -88,7 +88,12 @@
 .sd-swap p { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .sd-swap .sd-swap-price { font-size: var(--cds-font-size-heading); color: var(--color-fg); font-variant-numeric: tabular-nums; }
 .sd-swap .sd-swap-warn { color: var(--color-warn); }
-.sd-swap a.sd-btn { text-decoration: none; justify-self: start; }
+.sd-swap-form { display: grid; gap: var(--cds-gap-sm); }
+.sd-swap-row { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; }
+.sd-swap-row .sd-search { flex: 1 1 120px; max-width: none; }
+.sd-swap .sd-btn-main { justify-self: start; background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
+.sd-swap .sd-btn:disabled { opacity: 0.5; cursor: default; }
+.sd-swap .sd-swap-quote { color: var(--color-fg); }
 .sd-swap code { font-size: 11px; overflow-wrap: anywhere; }
 @media print { .sd-pre { max-height: none; } .sd-copy { display: none; } }
 @media print { .sd-back { display: none; } }
@@ -206,7 +211,7 @@
 
   <section class="sd-card" id="p-swap" hidden>
     <h2>Swap the token on Uniswap</h2>
-    <p class="sd-sub">If you hold this project's token, you can sell it through Uniswap pools. The button opens the Uniswap app with the swap filled in; you review and sign it in your own wallet. Check any official redemption or buyout first: it may pay more than the market.</p>
+    <p class="sd-sub">If you hold this project's token, you can sell it here through Uniswap pools. Connect your wallet, get a quote from the Uniswap API, and confirm the approval and the swap in your own wallet. This site never holds your keys or your tokens. Check any official redemption or buyout first: it may pay more than the market.</p>
     <div class="sd-swaps" data-draw="p-swaps" data-source="swaps"></div>
   </section>
 
@@ -930,12 +935,13 @@ window.sdFmtUsd = function (v) {
 };
 const sdLive = {};
 let sdApiCfg = null;
+let sdApiCfgVal = null;
 function sdLiveQuote(row) {
   const lib = window.sdUniLib;
   const key = row.chainId + ':' + row.address;
   if (!lib || sdLive[key]) return;
   sdLive[key] = { state: 'loading' };
-  if (!sdApiCfg) sdApiCfg = fetch('api/config').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  if (!sdApiCfg) sdApiCfg = fetch('api/config').then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((c) => { sdApiCfgVal = c; return c; });
   sdApiCfg.then(async (cfg) => {
     let res = null;
     if (cfg.uniswapApi) {
@@ -947,6 +953,201 @@ function sdLiveQuote(row) {
     sdLive[key] = res ? { state: 'ok', res } : { state: 'none' };
     dash.draw('p-swaps');
   });
+}
+// In-page swap: the user's own wallet (EIP-1193 window.ethereum) signs and sends. Quotes and unsigned
+// transactions come from the Uniswap Trading API through site/server.mjs (/api/swap/*), with
+// x-permit2-disabled, so a sale is at most: (reset allowance) -> approve -> one Universal Router call.
+const sdSwapState = {};
+const SD_EXPLORER = { 1: 'https://etherscan.io', 10: 'https://optimistic.etherscan.io', 8453: 'https://basescan.org', 42161: 'https://arbiscan.io', 59144: 'https://lineascan.build', 4663: 'https://robinhoodchain.blockscout.com' };
+const SD_CHAIN_NAME = { 1: 'Ethereum', 10: 'OP Mainnet', 8453: 'Base', 42161: 'Arbitrum One', 59144: 'Linea', 4663: 'Robinhood Chain' };
+const sdHex = (v) => '0x' + BigInt(v || 0).toString(16);
+const sdLower = (a) => String(a || '').toLowerCase();
+function sdParseUnits(str, dec) {
+  const m = /^\s*(\d*)(?:\.(\d*))?\s*$/.exec(String(str || ''));
+  if (!m || (!m[1] && !m[2])) return null;
+  const frac = (m[2] || '');
+  if (frac.length > dec) return null;
+  return BigInt((m[1] || '0') + frac.padEnd(dec, '0'));
+}
+function sdFormatUnits(v, dec, max = 6) {
+  const s = BigInt(v).toString().padStart(dec + 1, '0');
+  const i = s.slice(0, s.length - dec), f = s.slice(s.length - dec).replace(/0+$/, '').slice(0, max);
+  return BigInt(i).toLocaleString('en-US') + (f ? '.' + f : '');
+}
+async function sdPost(path, body) {
+  const r = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || 'Request failed (' + r.status + ')');
+  return j;
+}
+const sdEth = (method, params) => window.ethereum.request({ method, params });
+async function sdEnsureChain(chainId) {
+  const cur = parseInt(await sdEth('eth_chainId'), 16);
+  if (cur === chainId) return;
+  try {
+    await sdEth('wallet_switchEthereumChain', [{ chainId: sdHex(chainId) }]);
+  } catch (e) {
+    if (e && e.code !== 4902) throw e;
+    const rpc = window.sdUniLib && window.sdUniLib.RPC[chainId];
+    await sdEth('wallet_addEthereumChain', [{ chainId: sdHex(chainId), chainName: SD_CHAIN_NAME[chainId] || 'Chain ' + chainId,
+      nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 }, rpcUrls: rpc ? [rpc] : [], blockExplorerUrls: SD_EXPLORER[chainId] ? [SD_EXPLORER[chainId]] : [] }]);
+  }
+  if (parseInt(await sdEth('eth_chainId'), 16) !== chainId) throw new Error('Switch your wallet to ' + (SD_CHAIN_NAME[chainId] || 'chain ' + chainId) + ' and try again.');
+}
+async function sdWaitReceipt(hash) {
+  for (let i = 0; i < 150; i++) {
+    const rc = await sdEth('eth_getTransactionReceipt', [hash]).catch(() => null);
+    if (rc && rc.blockNumber) { if (rc.status !== '0x1') throw new Error('Transaction ' + hash.slice(0, 10) + '… reverted.'); return rc; }
+    await new Promise((r) => setTimeout(r, 2000));
+  }
+  throw new Error('Still waiting for ' + hash.slice(0, 10) + '… after 5 minutes. Check it in the explorer.');
+}
+async function sdSend(st, tx, label) {
+  const req = { from: st.account, to: tx.to, data: tx.data, value: sdHex(tx.value || 0) };
+  if (tx.gasLimit) req.gas = sdHex(tx.gasLimit);
+  st.msg = label + ': confirm in your wallet…'; dash.draw('p-swaps');
+  const hash = await sdEth('eth_sendTransaction', [req]);
+  st.txs.push({ label, hash });
+  st.msg = label + ': waiting for the transaction to be included…'; dash.draw('p-swaps');
+  await sdWaitReceipt(hash);
+  return hash;
+}
+// Checks on what the API returned, before anything reaches the wallet.
+function sdCheckApprove(tx, row, chainId) {
+  if (!tx) return null;
+  if (sdLower(tx.to) !== sdLower(row.address)) throw new Error('Approval is not for the ' + row.symbol + ' contract. Stopped.');
+  if (!/^0x095ea7b3/i.test(tx.data || '')) throw new Error('Approval data is not an ERC-20 approve(). Stopped.');
+  if (BigInt(tx.value || 0) !== 0n) throw new Error('Approval sends ETH. Stopped.');
+  if (tx.chainId && Number(tx.chainId) !== chainId) throw new Error('Approval is for another chain. Stopped.');
+  return '0x' + tx.data.slice(10 + 24, 10 + 64);
+}
+function sdCheckSwap(tx, st, row, spender) {
+  if (!tx || !tx.to || !tx.data) throw new Error('The Uniswap API returned no swap transaction.');
+  if (Number(tx.chainId) !== row.chainId) throw new Error('Swap is for another chain. Stopped.');
+  if (tx.from && sdLower(tx.from) !== sdLower(st.account)) throw new Error('Swap is for another wallet. Stopped.');
+  if (BigInt(tx.value || 0) !== 0n) throw new Error('Swap sends ETH, but you are selling a token. Stopped.');
+  if (spender && sdLower(tx.to) !== sdLower(spender)) throw new Error('Swap goes to a different contract than the one approved. Stopped.');
+}
+async function sdQuote(st, row) {
+  const amt = sdParseUnits(st.amount, row.decimals);
+  if (!amt || amt <= 0n) throw new Error('Enter an amount of ' + row.symbol + '.');
+  if (st.balance != null && amt > st.balance) throw new Error('That is more than your ' + row.symbol + ' balance.');
+  return sdPost('api/swap/quote', { chainId: row.chainId, tokenIn: row.address, tokenOut: row.quoteToken.address, amount: amt.toString(), swapper: st.account });
+}
+async function sdRun(st, row, fn) {
+  if (st.busy) return;
+  st.busy = true; st.err = ''; dash.draw('p-swaps');
+  try { await fn(); } catch (e) { st.err = (e && (e.message || e.code)) ? String(e.code === 4001 ? 'Rejected in your wallet.' : e.message) : 'Something went wrong.'; st.msg = ''; }
+  st.busy = false; dash.draw('p-swaps');
+}
+const sdActions = {
+  async connect(st, row) {
+    const acc = await sdEth('eth_requestAccounts');
+    st.account = acc && acc[0];
+    if (!st.account) throw new Error('No account was shared by the wallet.');
+    st.quote = null; st.done = false; st.txs = [];
+    await sdActions.balance(st, row);
+  },
+  async balance(st, row) {
+    const hex = await window.sdUniLib.ethCall(row.chainId, row.address, '0x70a08231' + st.account.slice(2).toLowerCase().padStart(64, '0'));
+    st.balance = BigInt(hex);
+  },
+  async quote(st, row) {
+    st.quote = null; st.done = false; st.txs = []; st.msg = 'Getting a Uniswap quote…'; dash.draw('p-swaps');
+    st.quote = await sdQuote(st, row); st.quotedAmount = st.amount; st.msg = '';
+  },
+  async swap(st, row) {
+    const shown = st.quote;
+    if (!shown || st.quotedAmount !== st.amount) throw new Error('Get a quote for this amount first.');
+    await sdEnsureChain(row.chainId);
+    const amount = sdParseUnits(st.amount, row.decimals).toString();
+    st.msg = 'Checking the ' + row.symbol + ' allowance…'; dash.draw('p-swaps');
+    const ap = await sdPost('api/swap/approval', { chainId: row.chainId, token: row.address, amount, walletAddress: st.account });
+    const spender = sdCheckApprove(ap.approval, row, row.chainId);
+    if (ap.approval) {
+      // Before approving anything: the spender must be the contract the swap will call.
+      const router = (shown.swapTransaction && shown.swapTransaction.to) || ((await sdPost('api/swap/tx', { quote: shown.quote })).swap || {}).to;
+      if (!router || sdLower(router) !== sdLower(spender)) throw new Error('The approval is for a different contract than the Uniswap swap. Nothing was sent.');
+    }
+    if (ap.cancel) { sdCheckApprove(ap.cancel, row, row.chainId); await sdSend(st, ap.cancel, 'Reset the old ' + row.symbol + ' allowance'); }
+    if (ap.approval) await sdSend(st, ap.approval, 'Allow Uniswap to use your ' + row.symbol);
+    // Fresh quote right before the swap; stop if the price got noticeably worse than what was shown.
+    st.msg = 'Refreshing the quote…'; dash.draw('p-swaps');
+    const q = await sdQuote(st, row);
+    if (BigInt(q.amountOut) * 100n < BigInt(shown.amountOut) * 98n) {
+      st.quote = q; st.msg = '';
+      throw new Error('The price moved more than 2% since your quote. Check the new quote and press Swap again.');
+    }
+    st.quote = q;
+    const tx = q.swapTransaction || (await sdPost('api/swap/tx', { quote: q.quote })).swap;
+    sdCheckSwap(tx, st, row, spender);
+    await sdSend(st, tx, 'Swap ' + st.amount + ' ' + row.symbol + ' for ' + row.quoteToken.symbol);
+    st.done = true; st.msg = 'Done. The ' + row.quoteToken.symbol + ' is in your wallet.';
+    await sdActions.balance(st, row).catch(() => {});
+  }
+};
+function sdEl(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function sdSwapForm(r) {
+  const wrap = sdEl('div', 'sd-swap-form');
+  if (!window.sdUniLib) {
+    wrap.append(sdEl('p', null, 'Swapping from your wallet works on the self-hosted site (node site/server.mjs with a Uniswap API key). This copy only shows prices.'));
+    return wrap;
+  }
+  if (!window.ethereum) {
+    wrap.append(sdEl('p', null, 'To swap here, open this page in a browser with a wallet extension such as MetaMask or Rabby.'));
+    return wrap;
+  }
+  if (sdApiCfgVal && !sdApiCfgVal.uniswapApi) {
+    wrap.append(sdEl('p', null, 'Swaps need the server to run with a Uniswap API key (UNISWAP_API_KEY).'));
+    return wrap;
+  }
+  const key = r.chainId + ':' + r.address;
+  const st = sdSwapState[key] || (sdSwapState[key] = { amount: '', account: null, balance: null, quote: null, txs: [], msg: '', err: '', busy: false });
+  const act = (name) => () => sdRun(st, r, () => sdActions[name](st, r));
+  if (!st.account) {
+    const b = sdEl('button', 'sd-btn sd-btn-main', 'Connect wallet to swap'); b.type = 'button'; b.disabled = st.busy; b.addEventListener('click', act('connect'));
+    wrap.append(b);
+  } else {
+    const who = sdEl('p', null, 'Wallet ' + st.account.slice(0, 6) + '…' + st.account.slice(-4) + (st.balance != null ? ' · balance ' + sdFormatUnits(st.balance, r.decimals) + ' ' + r.symbol : ''));
+    wrap.append(who);
+    const row = sdEl('div', 'sd-swap-row');
+    const inp = sdEl('input', 'sd-search'); inp.type = 'text'; inp.inputMode = 'decimal'; inp.placeholder = 'Amount of ' + r.symbol; inp.value = st.amount;
+    inp.setAttribute('aria-label', 'Amount of ' + r.symbol + ' to sell'); inp.disabled = st.busy;
+    inp.addEventListener('input', () => { st.amount = inp.value; });
+    const max = sdEl('button', 'sd-btn', 'Max'); max.type = 'button'; max.disabled = st.busy || !st.balance;
+    max.addEventListener('click', () => { st.amount = sdFormatUnits(st.balance, r.decimals, r.decimals).replace(/,/g, ''); st.quote = null; dash.draw('p-swaps'); });
+    const qb = sdEl('button', 'sd-btn', st.quote ? 'Refresh quote' : 'Get quote'); qb.type = 'button'; qb.disabled = st.busy; qb.addEventListener('click', act('quote'));
+    row.append(inp, max, qb); wrap.append(row);
+    if (st.quote && st.quotedAmount === st.amount) {
+      const q = st.quote, d = r.quoteToken.decimals;
+      const parts = ['You get about ' + sdFormatUnits(q.amountOut, d, 4) + ' ' + r.quoteToken.symbol];
+      if (q.minimumOut) parts.push('at least ' + sdFormatUnits(q.minimumOut, d, 4) + ' after slippage' + (q.slippage != null ? ' (' + q.slippage + '%)' : ''));
+      if (q.priceImpact != null) parts.push('price impact ' + q.priceImpact + '%');
+      if (q.gasFeeUSD) parts.push('network fee about ' + window.sdFmtUsd(Number(q.gasFeeUSD)));
+      const qp = sdEl('p', 'sd-swap-quote', parts.join(', ') + '.');
+      wrap.append(qp);
+      if (Number(q.priceImpact) > 5) wrap.append(sdEl('p', 'sd-swap-warn', 'High price impact: you lose more than 5% to the pool. Try a smaller amount.'));
+      if (!st.done) {
+        const sb = sdEl('button', 'sd-btn sd-btn-main', 'Swap ' + st.amount + ' ' + r.symbol + ' for ' + r.quoteToken.symbol); sb.type = 'button'; sb.disabled = st.busy;
+        sb.addEventListener('click', act('swap'));
+        wrap.append(sb);
+        wrap.append(sdEl('p', null, 'Your wallet asks you to confirm each transaction: an approval for ' + r.symbol + ' if needed, then the swap.'));
+      }
+    }
+  }
+  if (st.msg) wrap.append(sdEl('p', 'sd-swap-status', st.msg));
+  if (st.err) wrap.append(sdEl('p', 'sd-swap-warn', st.err));
+  st.txs.forEach((t) => {
+    const p = sdEl('p', null, t.label + ': ');
+    const base = SD_EXPLORER[r.chainId];
+    if (base) { const a = sdEl('a', null, t.hash.slice(0, 10) + '…'); a.href = base + '/tx/' + t.hash; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.style.color = 'inherit'; p.append(a); }
+    else p.append(t.hash);
+    wrap.append(p);
+  });
+  return wrap;
+}
+if (window.ethereum && window.ethereum.on) {
+  window.ethereum.on('accountsChanged', () => { Object.keys(sdSwapState).forEach((k) => delete sdSwapState[k]); dash.draw('p-swaps'); });
 }
 dash.draw('p-swaps', (el) => {
   const s = dash.data('swaps');
@@ -978,11 +1179,7 @@ dash.draw('p-swaps', (el) => {
     }
     box.append(liq);
     const why = document.createElement('p'); why.textContent = r.why; box.append(why);
-    const a = document.createElement('a'); a.className = 'sd-btn'; a.target = '_blank'; a.rel = 'noopener noreferrer';
-    const qs = new URLSearchParams({ chain: r.chain, inputCurrency: r.address, outputCurrency: r.quoteToken.address });
-    a.href = 'https://app.uniswap.org/swap?' + qs.toString();
-    a.textContent = 'Swap ' + r.symbol + ' for ' + r.quoteToken.symbol + ' on Uniswap ↗';
-    box.append(a);
+    box.append(sdSwapForm(r));
     const tok = document.createElement('p'); tok.append('Token contract: '); const c = document.createElement('code'); c.textContent = r.address; tok.append(c); box.append(tok);
     el.append(box);
     sdLiveQuote(r);

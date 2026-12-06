@@ -8,13 +8,13 @@ A static site for the shutdown list in [`../crypto-shutdowns-2026.md`](../crypto
 node site/server.mjs
 ```
 
-Then open http://localhost:8731. To get live quotes from the Uniswap Trading API, start it with your own key (free at https://developers.uniswap.org/dashboard):
+Then open http://localhost:8731. To get live quotes and in-page wallet swaps through the Uniswap Trading API, start it with your own key (free at https://developers.uniswap.org/dashboard):
 
 ```bash
 UNISWAP_API_KEY=<your key> node site/server.mjs
 ```
 
-Without a key, the swap card reads prices straight from the Uniswap pools onchain. Any static file server works too (for example `python3 -m http.server 8731 --directory site`); it just has no API quotes. The site must be served over HTTP: opening `index.html` as a file won't load the data.
+With a key, the swap card lets the user connect a browser wallet (MetaMask, Rabby or any EIP-1193 wallet), get a quote, and confirm the approval and the swap in that wallet. Without a key, the card only shows prices, read straight from the Uniswap pools onchain. Any static file server works too (for example `python3 -m http.server 8731 --directory site`); it just has no API quotes or swaps. The site must be served over HTTP: opening `index.html` as a file won't load the data.
 
 To refresh the stored price snapshot (shown where live prices can't run, such as the Claude artifact copy):
 
@@ -27,7 +27,7 @@ UNISWAP_API_KEY=<your key> node site/scripts/uniswap-snapshot.mjs   # or without
 | File | What it is |
 |---|---|
 | `index.html` | Page shell: colors, fonts and d3 (from jsDelivr). |
-| `server.mjs` | Static server plus `/api/quote`, a proxy to the Uniswap Trading API that keeps the API key server-side. |
+| `server.mjs` | Static server plus `/api/quote` and `/api/swap/*` (quote, approval, swap transaction), a proxy to the Uniswap Trading API that keeps the API key server-side. It returns unsigned transactions only. `TRADE_API_URL` points it at a mock API for tests. |
 | `uniswap-lib.js` | Uniswap pricing: Trading API quotes and onchain v2/v3/v4 pool prices. |
 | `scripts/uniswap-snapshot.mjs` | Refreshes the price snapshot in `data/swaps.json`. |
 | `runtime.js` | Small stand-in for the Claude dashboard runtime (`dash.data`, `dash.calc`, `dash.draw`, params, links). |
