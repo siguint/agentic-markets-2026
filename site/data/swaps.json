@@ -1,0 +1,364 @@
+[
+ {
+  "project": "Angle Protocol",
+  "symbol": "ANGLE",
+  "chain": "mainnet",
+  "chainName": "Ethereum",
+  "chainId": 1,
+  "address": "0x31429d1856aD1377A8A0079410B297e1a9e214c2",
+  "decimals": 18,
+  "addressSource": "Angle GitHub AngleProtocol/angle-core contracts/router/AngleRouter.sol (ANGLE constant); cross-checked on eth.blockscout.com (verified contract) name ANGLE",
+  "why": "ANGLE is Angle's governance token. The wind-down covers EURA and USDA; ANGLE itself has no redemption.",
+  "quoteToken": {
+   "symbol": "USDC",
+   "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+   "decimals": 6
+  },
+  "pool": null,
+  "liquidityNote": "Most ANGLE liquidity is on Sushiswap, not Uniswap.",
+  "snapshot": null
+ },
+ {
+  "project": "Aura Finance",
+  "symbol": "AURA",
+  "chain": "mainnet",
+  "chainName": "Ethereum",
+  "chainId": 1,
+  "address": "0xC0c293ce456fF0ED870ADd98a0828Dd4d2903DBF",
+  "decimals": 18,
+  "addressSource": "Aura GitHub aurafinance/aura-contracts tasks/deploy/mainnet-config.ts (cvx: AuraToken); cross-checked on eth.blockscout.com (verified contract) name AuraToken",
+  "why": "AURA can be redeemed for a share of Aura's treasury until 2027-05-10. Compare that value with the market price before swapping.",
+  "quoteToken": {
+   "symbol": "USDC",
+   "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+   "decimals": 6
+  },
+  "pool": null,
+  "liquidityNote": "AURA liquidity is mostly on Balancer, not Uniswap.",
+  "snapshot": null
+ },
+ {
+  "project": "Abracadabra",
+  "symbol": "SPELL",
+  "chain": "mainnet",
+  "chainName": "Ethereum",
+  "chainId": 1,
+  "address": "0x090185f2135308BaD17527004364eBcC2D37e5F6",
+  "decimals": 18,
+  "addressSource": "Abracadabra docs docs.abracadabra.money/tokens/tokenomics (SPELL table); cross-checked on eth.blockscout.com (verified contract)",
+  "why": "SPELL is Abracadabra's governance token. The DAO says it holds no accounting value until MIM is repaid.",
+  "quoteToken": {
+   "symbol": "USDC",
+   "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+   "decimals": 6
+  },
+  "pool": null,
+  "liquidityNote": "SPELL liquidity is mostly on Sushiswap; Uniswap only has a thin pool.",
+  "snapshot": null
+ },
+ {
+  "project": "Abracadabra",
+  "symbol": "MIM",
+  "chain": "arbitrum",
+  "chainName": "Arbitrum",
+  "chainId": 42161,
+  "address": "0xFEa7a6a0B346362BF88A9e4A88416B77a57D6c2A",
+  "decimals": 18,
+  "addressSource": "Abracadabra docs docs.abracadabra.money/tokens/tokenomics (MIM table)",
+  "why": "MIM trades far below $1. The unwind site pays an ETH share to MIM holders at the snapshot; selling on Uniswap is the alternative.",
+  "quoteToken": {
+   "symbol": "USDC",
+   "address": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+   "decimals": 6
+  },
+  "pool": {
+   "version": "v3",
+   "id": "0x27807dd7adf218e1f4d885d54ed51c70efb9de50",
+   "pair": "USDT",
+   "pairDecimals": 6,
+   "pairUsd": true,
+   "pairEth": false,
+   "tokenIs0": false,
+   "feeTier": "0.05%",
+   "tvlUsd": 312000,
+   "url": "https://app.uniswap.org/explore/pools/arbitrum/0x27807dd7adf218e1f4d885d54ed51c70efb9de50"
+  },
+  "liquidityNote": null,
+  "snapshot": {
+   "priceUsd": 0.0171504,
+   "source": "onchain",
+   "detail": "Spot price in the Uniswap v3 MIM/USDT 0.05% pool, before price impact",
+   "at": "2026-12-06T08:41:09.087Z"
+  }
+ },
+ {
+  "project": "Across Protocol",
+  "symbol": "ACX",
+  "chain": "mainnet",
+  "chainName": "Ethereum",
+  "chainId": 1,
+  "address": "0x44108f0223A3C3028F5Fe7AEC7f9bb2E66beF82F",
+  "decimals": 18,
+  "addressSource": "Across GitHub across-protocol/constants src/tokens.ts and across-protocol/across-token deployments/mainnet/AcrossToken.json; cross-checked on eth.blockscout.com (verified contract) name Across Protocol Token",
+  "why": "ACX is being retired. Holders can apply for the equity exchange or USDC buyout until 2027-01-08; compare that offer with the market price.",
+  "quoteToken": {
+   "symbol": "USDC",
+   "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+   "decimals": 6
+  },
+  "pool": {
+   "version": "v4",
+   "id": "0x2073f11d7fbeb83fbefb37daac5221c5ba02e724be70a25bf17a98d07747b783",
+   "pair": "ETH",
+   "pairDecimals": 18,
+   "pairUsd": false,
+   "pairEth": true,
+   "tokenIs0": false,
+   "feeTier": "1%",
+   "tvlUsd": 24800,
+   "url": "https://app.uniswap.org/explore/pools/ethereum/0x2073f11d7fbeb83fbefb37daac5221c5ba02e724be70a25bf17a98d07747b783"
+  },
+  "liquidityNote": null,
+  "snapshot": {
+   "priceUsd": 0.0422534,
+   "source": "onchain",
+   "detail": "Spot price in the Uniswap v4 ACX/ETH 1% pool, before price impact",
+   "at": "2026-12-06T08:41:09.087Z"
+  }
+ },
+ {
+  "project": "Balancer Labs (company)",
+  "symbol": "BAL",
+  "chain": "mainnet",
+  "chainName": "Ethereum",
+  "chainId": 1,
+  "address": "0xba100000625a3754423978a60c9317c58a424e3D",
+  "decimals": 18,
+  "addressSource": "Balancer GitHub balancer/bal-burn src/config.ts and balancer/vebal-ui src/config/chain.ts; cross-checked on eth.blockscout.com (verified contract) name Balancer",
+  "why": "BAL can be burned for a share of Balancer's treasury from about the end of May 2027. Selling now on the market is the alternative.",
+  "quoteToken": {
+   "symbol": "USDC",
+   "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+   "decimals": 6
+  },
+  "pool": null,
+  "liquidityNote": "BAL liquidity is mostly on Balancer, not Uniswap.",
+  "snapshot": null
+ },
+ {
+  "project": "Radiant Capital",
+  "symbol": "RDNT",
+  "chain": "arbitrum",
+  "chainName": "Arbitrum",
+  "chainId": 42161,
+  "address": "0x3082CC23568eA640225c2467653dB90e9250AaA0",
+  "decimals": 18,
+  "addressSource": "Radiant docs docs.radiant.capital/radiant/contracts-and-security/arbitrum-contracts (rdntToken, v2)",
+  "why": "RDNT emissions have stopped. Vested RDNT and unlocked dLP can be withdrawn from the Radiant app.",
+  "quoteToken": {
+   "symbol": "USDC",
+   "address": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+   "decimals": 6
+  },
+  "pool": null,
+  "liquidityNote": "RDNT liquidity is mostly on Balancer, not Uniswap.",
+  "snapshot": null
+ },
+ {
+  "project": "ZeroLend",
+  "symbol": "ZERO",
+  "chain": "linea",
+  "chainName": "Linea",
+  "chainId": 59144,
+  "address": "0x78354f8dccb269a615a7e0a24f9b0718fdc3c7a7",
+  "decimals": 18,
+  "addressSource": "ZeroLend docs (GitHub zerolend/docs.zerolend.xyz security/deployed-addresses.md and governance/token-overview)",
+  "why": "ZERO is ZeroLend's governance token on Linea.",
+  "quoteToken": {
+   "symbol": "USDC",
+   "address": "0x176211869cA2b568f2A7D4EE941E073a821EE1ff",
+   "decimals": 6
+  },
+  "pool": null,
+  "liquidityNote": "No Uniswap pool with real liquidity was found for ZERO.",
+  "snapshot": null
+ },
+ {
+  "project": "Synthetix sUSD",
+  "symbol": "SNX",
+  "chain": "mainnet",
+  "chainName": "Ethereum",
+  "chainId": 1,
+  "address": "0xC011a73ee8576Fb46F5E1c5751cA3B9Fe0af2a6F",
+  "decimals": 18,
+  "addressSource": "Synthetix GitHub Synthetixio (synthetix-deployments); cross-checked on eth.blockscout.com (verified contract) name Synthetix Network",
+  "why": "sUSD holders are repaid in SNX that vests until 2027-06-26. This is the market for SNX itself.",
+  "quoteToken": {
+   "symbol": "USDC",
+   "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+   "decimals": 6
+  },
+  "pool": {
+   "version": "v2",
+   "id": "0x43ae24960e5534731fc831386c07755a2dc33d47",
+   "pair": "WETH",
+   "pairDecimals": 18,
+   "pairUsd": false,
+   "pairEth": true,
+   "tokenIs0": true,
+   "feeTier": "0.3%",
+   "tvlUsd": 55000,
+   "url": "https://app.uniswap.org/explore/pools/ethereum/0x43ae24960e5534731fc831386c07755a2dc33d47"
+  },
+  "liquidityNote": null,
+  "snapshot": {
+   "priceUsd": 0.109246,
+   "source": "onchain",
+   "detail": "Spot price in the Uniswap v2 SNX/WETH 0.3% pool, before price impact",
+   "at": "2026-12-06T08:41:09.087Z"
+  }
+ },
+ {
+  "project": "Synthetix sUSD",
+  "symbol": "sUSD",
+  "chain": "optimism",
+  "chainName": "OP Mainnet",
+  "chainId": 10,
+  "address": "0x8c6f28f2F1A3C87F0f938b96d27520d9751ec8d9",
+  "decimals": 18,
+  "addressSource": "cross-checked on optimism.blockscout.com (verified contract, name Synthetix sUSD)",
+  "why": "sUSD is being retired and holders get vested SNX. Selling sUSD on Uniswap is the alternative to waiting.",
+  "quoteToken": {
+   "symbol": "USDC",
+   "address": "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+   "decimals": 6
+  },
+  "pool": {
+   "version": "v3",
+   "id": "0xadb35413ec50e0afe41039eac8b930d313e94fa4",
+   "pair": "DAI",
+   "pairDecimals": 18,
+   "pairUsd": true,
+   "pairEth": false,
+   "tokenIs0": true,
+   "feeTier": "0.05%",
+   "tvlUsd": 13000,
+   "url": "https://app.uniswap.org/explore/pools/optimism/0xadb35413ec50e0afe41039eac8b930d313e94fa4"
+  },
+  "liquidityNote": null,
+  "snapshot": {
+   "priceUsd": 0.232074,
+   "source": "onchain",
+   "detail": "Spot price in the Uniswap v3 sUSD/DAI 0.05% pool, before price impact",
+   "at": "2026-12-06T08:41:09.087Z"
+  }
+ },
+ {
+  "project": "ZetaChain L1",
+  "symbol": "ZETA",
+  "chain": "mainnet",
+  "chainName": "Ethereum",
+  "chainId": 1,
+  "address": "0xf091867EC603A6628eD83D274E835539D82e9cc8",
+  "decimals": 18,
+  "addressSource": "ZetaChain GitHub zeta-chain/protocol-contracts-evm data/addresses.mainnet.json (type zetaToken, chain_id 1); cross-checked on eth.blockscout.com (verified contract)",
+  "why": "ERC-20 ZETA on Ethereum. Check ZetaChain's migration to Solana before swapping: the ZetaChain L1 halts on 2026-12-09.",
+  "quoteToken": {
+   "symbol": "USDC",
+   "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+   "decimals": 6
+  },
+  "pool": {
+   "version": "v4",
+   "id": "0x011a8d01db299bd16b64e2a26c295566259b61d613c4253f317ab2fad88e1b0a",
+   "pair": "ETH",
+   "pairDecimals": 18,
+   "pairUsd": false,
+   "pairEth": true,
+   "tokenIs0": false,
+   "feeTier": "1%",
+   "tvlUsd": 13700,
+   "url": "https://app.uniswap.org/explore/pools/ethereum/0x011a8d01db299bd16b64e2a26c295566259b61d613c4253f317ab2fad88e1b0a"
+  },
+  "liquidityNote": null,
+  "snapshot": {
+   "priceUsd": 0.0276706,
+   "source": "onchain",
+   "detail": "Spot price in the Uniswap v4 ZETA/ETH 1% pool, before price impact",
+   "at": "2026-12-06T08:41:09.087Z"
+  }
+ },
+ {
+  "project": "Syndicate Labs",
+  "symbol": "SYND",
+  "chain": "base",
+  "chainName": "Base",
+  "chainId": 8453,
+  "address": "0x11dC28D01984079b7efE7763b533e6ed9E3722B9",
+  "decimals": 18,
+  "addressSource": "Syndicate GitHub SyndicateProtocol/syndicate-appchains synd-contracts/script/DeployStakingContracts.s.sol (L2_TOKEN, links basescan)",
+  "why": "SYND stays in holders' wallets after the wind-down; the treasury's SYND is being burned.",
+  "quoteToken": {
+   "symbol": "USDC",
+   "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "decimals": 6
+  },
+  "pool": null,
+  "liquidityNote": "Only junk-fee Uniswap v4 pools exist for SYND.",
+  "snapshot": null
+ },
+ {
+  "project": "Proof of Play",
+  "symbol": "PIRATE",
+  "chain": "mainnet",
+  "chainName": "Ethereum",
+  "chainId": 1,
+  "address": "0x7613C48E0cd50E42dD9Bf0f6c235063145f6f8DC",
+  "decimals": 18,
+  "addressSource": "Pirate Nation docs docs.piratenation.game/learn/usdpirate-faqs/what-is-usdpirate (token contract)",
+  "why": "PIRATE continues under the independent Pirate Nation Foundation.",
+  "quoteToken": {
+   "symbol": "USDC",
+   "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+   "decimals": 6
+  },
+  "pool": null,
+  "liquidityNote": "PIRATE's largest pool is a Bunni pool built on Uniswap v4 hooks; the Uniswap app may not route through it.",
+  "snapshot": null
+ },
+ {
+  "project": "The Standard Reserve",
+  "symbol": "STANDARD",
+  "chain": "robinhood",
+  "chainName": "Robinhood Chain",
+  "chainId": 4663,
+  "address": "0x88ad8DdF1E3898412146a534538d418c6F8A9062",
+  "decimals": 18,
+  "addressSource": "Official site thestandardreserve.xyz app bundle (contract config 'standard:'); the site's own 'buy' link is app.uniswap.org/explore/tokens/robinhood/0x88ad8DdF1E3898412146a534538d418c6F8A9062",
+  "why": "STANDARD is issued to Charter holders. The protocol keeps running autonomously.",
+  "quoteToken": {
+   "symbol": "USDG",
+   "address": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+   "decimals": 6
+  },
+  "pool": {
+   "version": "v4",
+   "id": "0xc73f3cd3fb68288e63f008e08ef69caa0437224e420963c6aeb4526178e87ad9",
+   "pair": "WETH",
+   "pairDecimals": 18,
+   "pairUsd": false,
+   "pairEth": true,
+   "tokenIs0": false,
+   "feeTier": "1%",
+   "tvlUsd": 2925000,
+   "url": "https://app.uniswap.org/explore/pools/robinhood/0xc73f3cd3fb68288e63f008e08ef69caa0437224e420963c6aeb4526178e87ad9"
+  },
+  "liquidityNote": null,
+  "snapshot": {
+   "priceUsd": 0.0324826,
+   "source": "onchain",
+   "detail": "Spot price in the Uniswap v4 STANDARD/WETH 1% pool, before price impact",
+   "at": "2026-12-06T08:41:09.087Z"
+  }
+ }
+]

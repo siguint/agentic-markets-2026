@@ -82,6 +82,14 @@
 .sd-agent summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-body); }
 .sd-agent .sd-sub { margin-top: var(--cds-gap-sm); }
 .sd-pre { margin: var(--cds-gap-sm) 0 0; padding: var(--cds-pad-md); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 480px; overflow-y: auto; }
+.sd-swaps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--cds-gap-lg); }
+.sd-swap { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); display: grid; gap: var(--cds-gap-sm); align-content: start; }
+.sd-swap h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0; }
+.sd-swap p { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.sd-swap .sd-swap-price { font-size: var(--cds-font-size-heading); color: var(--color-fg); font-variant-numeric: tabular-nums; }
+.sd-swap .sd-swap-warn { color: var(--color-warn); }
+.sd-swap a.sd-btn { text-decoration: none; justify-self: start; }
+.sd-swap code { font-size: 11px; overflow-wrap: anywhere; }
 @media print { .sd-pre { max-height: none; } .sd-copy { display: none; } }
 @media print { .sd-back { display: none; } }
 @media print { .sd-controls { display: none; } .sd-mini-wrap { max-height: none; } }
@@ -194,6 +202,12 @@
       <span class="sd-note sd-copyfail" hidden>Copying isn't allowed here: select the text below and copy it.</span>
       <pre class="sd-pre" data-draw="p-agentText" data-source="profiles" data-field="agentPlaybook">—</pre>
     </details>
+  </section>
+
+  <section class="sd-card" id="p-swap" hidden>
+    <h2>Swap the token on Uniswap</h2>
+    <p class="sd-sub">If you hold this project's token, you can sell it through Uniswap pools. The button opens the Uniswap app with the swap filled in; you review and sign it in your own wallet. Check any official redemption or buyout first: it may pay more than the market.</p>
+    <div class="sd-swaps" data-draw="p-swaps" data-source="swaps"></div>
   </section>
 
   <section class="sd-kpis" id="p-kpis">
@@ -789,14 +803,14 @@ dash.draw('p-feeChart', (el) => {
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
     .attr('aria-label', 'Monthly fees from ' + window.sdFmt(data[0].month) + ' to ' + window.sdFmt(data[data.length - 1].month) + ', highest ' + window.sdMoney(d3.max(data, (d) => d.fees)));
   const x = d3.scaleBand().domain(data.map((d) => d.month)).range([m.l, W - m.r]).padding(0.15);
-  const y = d3.scaleLinear().domain([0, d3.max(data, (d) => d.fees) || 1]).nice().range([H - m.b, m.t]);
+  const y = d3.scaleLinear().domain([Math.min(0, d3.min(data, (d) => d.fees)), d3.max(data, (d) => d.fees) || 1]).nice().range([H - m.b, m.t]);
   svg.append('g').attr('class', 'sd-grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat(''));
   svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(0).tickPadding(6).tickFormat((v) => window.sdMoney(v))).call((g) => g.select('.domain').remove());
   svg.append('g').attr('transform', `translate(0,${H - m.b})`)
     .call(d3.axisBottom(x).tickValues(data.map((d) => d.month).filter((k) => k.endsWith('-01'))).tickSize(0).tickPadding(6).tickFormat((k) => k.slice(0, 4)));
   const tip = document.createElement('div'); tip.className = 'sd-tip'; tip.hidden = true; el.append(tip);
   svg.append('g').selectAll('rect').data(data).join('rect')
-    .attr('x', (d) => x(d.month)).attr('width', x.bandwidth()).attr('y', (d) => y(d.fees)).attr('height', (d) => y(0) - y(d.fees)).attr('rx', 1)
+    .attr('x', (d) => x(d.month)).attr('width', x.bandwidth()).attr('y', (d) => y(Math.max(0, d.fees))).attr('height', (d) => Math.abs(y(0) - y(d.fees))).attr('rx', 1)
     .style('fill', dash.colors[0])
     .on('pointerenter pointermove', (ev, d) => {
       const [px, py] = d3.pointer(ev, el);
@@ -908,12 +922,81 @@ dash.draw('p-sourceNote', (el) => {
   const p = sdProfile();
   el.textContent = p && p.metricsSource ? 'Metrics: ' + p.metricsSource + '. ' + (p.volumeNote || '') : p ? 'DefiLlama has no TVL or fee data for this project.' : 'Onchain metrics have not been added for this project yet.';
 });
+// Uniswap swap card. Prices: live from the Uniswap API (via site/server.mjs) or onchain pool state when
+// window.sdUniLib is loaded (static site); otherwise the snapshot stored in swaps.json (Claude artifact).
+window.sdFmtUsd = function (v) {
+  if (!(v > 0) || !isFinite(v)) return '—';
+  return '$' + (v >= 1 ? v.toLocaleString('en-US', { maximumFractionDigits: 2 }) : v.toPrecision(3));
+};
+const sdLive = {};
+let sdApiCfg = null;
+function sdLiveQuote(row) {
+  const lib = window.sdUniLib;
+  const key = row.chainId + ':' + row.address;
+  if (!lib || sdLive[key]) return;
+  sdLive[key] = { state: 'loading' };
+  if (!sdApiCfg) sdApiCfg = fetch('api/config').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  sdApiCfg.then(async (cfg) => {
+    let res = null;
+    if (cfg.uniswapApi) {
+      try {
+        res = await lib.apiPrice(row, (body) => fetch('api/quote', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then((r) => r.json()));
+      } catch (e) { res = null; }
+    }
+    if (!res && row.pool) { try { res = await lib.onchainPrice(row); } catch (e) { res = null; } }
+    sdLive[key] = res ? { state: 'ok', res } : { state: 'none' };
+    dash.draw('p-swaps');
+  });
+}
+dash.draw('p-swaps', (el) => {
+  const s = dash.data('swaps');
+  el.replaceChildren();
+  if (s.status !== 'ok') return;
+  const rows = s.data.filter((r) => r.project === window.sdProject());
+  rows.forEach((r) => {
+    const box = document.createElement('div'); box.className = 'sd-swap';
+    const h = document.createElement('h3'); h.textContent = r.symbol + ' on ' + r.chainName; box.append(h);
+    const live = sdLive[r.chainId + ':' + r.address];
+    const q = live && live.state === 'ok' ? live.res : r.snapshot;
+    const price = document.createElement('div'); price.className = 'sd-swap-price';
+    price.textContent = q ? window.sdFmtUsd(q.priceUsd) + ' per ' + r.symbol : 'No Uniswap price';
+    box.append(price);
+    const src = document.createElement('p');
+    if (live && live.state === 'loading') src.textContent = 'Getting a live Uniswap price…';
+    else if (q) src.textContent = (live && live.state === 'ok' ? 'Live. ' : 'Snapshot from ' + window.sdFmt(String(q.at || '').slice(0, 10)) + '. ') + q.detail + '.';
+    else src.textContent = 'No Uniswap quote is available for this token right now.';
+    box.append(src);
+    const liq = document.createElement('p');
+    if (r.pool) {
+      liq.append('Main pool: Uniswap ' + r.pool.version + ' ' + r.symbol + '/' + r.pool.pair + ' ' + r.pool.feeTier + ', about ' + window.sdFmtUsd(r.pool.tvlUsd) + ' liquidity. ');
+      const u = window.sdSafeUrl(r.pool.url);
+      if (u) { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Pool'; a.style.color = 'inherit'; liq.append(a); }
+      if (r.pool.tvlUsd < 50000) { const w = document.createElement('span'); w.className = 'sd-swap-warn'; w.textContent = ' Thin pool: large swaps will move the price.'; liq.append(w); }
+    } else {
+      liq.className = 'sd-swap-warn';
+      liq.textContent = (r.liquidityNote || 'No Uniswap pool with real liquidity was found.') + ' The Uniswap app may still find a route, but check the quote carefully.';
+    }
+    box.append(liq);
+    const why = document.createElement('p'); why.textContent = r.why; box.append(why);
+    const a = document.createElement('a'); a.className = 'sd-btn'; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    const qs = new URLSearchParams({ chain: r.chain, inputCurrency: r.address, outputCurrency: r.quoteToken.address });
+    a.href = 'https://app.uniswap.org/swap?' + qs.toString();
+    a.textContent = 'Swap ' + r.symbol + ' for ' + r.quoteToken.symbol + ' on Uniswap ↗';
+    box.append(a);
+    const tok = document.createElement('p'); tok.append('Token contract: '); const c = document.createElement('code'); c.textContent = r.address; tok.append(c); box.append(tok);
+    el.append(box);
+    sdLiveQuote(r);
+  });
+});
 window.sdAgentToggle = function (name) {
   const box = document.getElementById('p-agent');
   if (!box) return;
   const pr = dash.data('profiles');
   const p = pr.status === 'ok' ? pr.data.find((r) => r.project === name) : null;
   box.hidden = !(p && p.agentPlaybook);
+  const sw = document.getElementById('p-swap');
+  const sd = dash.data('swaps');
+  if (sw) sw.hidden = !(sd.status === 'ok' && sd.data.some((r) => r.project === name));
 };
 dash.onData(() => window.sdAgentToggle(dash.params().project));
 </script>
