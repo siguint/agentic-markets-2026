@@ -23,7 +23,7 @@
   const pad = (addr) => addr.slice(2).toLowerCase().padStart(64, "0");
 
   async function api(op, payload) {
-    const r = await fetch("/api/uniswap/" + op, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ payload }) });
+    const r = await fetch("/agent/api/uniswap/" + op, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ payload }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.detail || `Uniswap ${op} failed (${r.status})`);
     return j;

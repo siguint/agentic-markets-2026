@@ -5,6 +5,15 @@
   "installCommand": "",
   "outputDirectory": "site",
   "functions": {
-    "api/**/*.mjs": { "includeFiles": "site/data/swaps.json", "maxDuration": 20 }
-  }
+    "api/**/*.mjs": {
+      "includeFiles": "site/data/swaps.json",
+      "maxDuration": 20
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/agent/:path*",
+      "destination": "https://sundown-agent.onrender.com/agent/:path*"
+    }
+  ]
 }

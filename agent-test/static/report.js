@@ -10,12 +10,12 @@ const logo = (src, cls = "sd-logo") => src && /^https?:/.test(src)
   ? `<img class="${cls}" src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`
   : `<span class="${cls}"></span>`;
 let config = {};  // which server-side features are on (booleans only)
-const configReady = fetch(API + "/api/config").then((r) => r.json()).then((c) => (config = c)).catch(() => {});
+const configReady = fetch(API + "/agent/api/config").then((r) => r.json()).then((c) => (config = c)).catch(() => {});
 
 // Stream /api/score. handlers: step(text), result(ev), premade(ev), error(text)
 async function stream(entity, { live = false, fresh = false, x_handle = "" } = {}, h = {}) {
   try {
-    const res = await fetch(API + "/api/score", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ entity, live, fresh, x_handle }) });
+    const res = await fetch(API + "/agent/api/score", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ entity, live, fresh, x_handle }) });
     if (!res.ok) {
       let j = {}; try { j = await res.json(); } catch (e) {}
       if (j.limit && h.limit) return h.limit(j.limit);
@@ -155,7 +155,7 @@ async function mountNotify(el, e) {
     <p class="sd-foot" id="nt-msg" style="margin:8px 0 0"></p>`;
   el.hidden = false;
   const msg = (t, bad) => { const m = el.querySelector("#nt-msg"); m.textContent = t; m.style.color = bad ? "var(--color-bad)" : ""; };
-  const post = (body) => fetch(API + "/api/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ entity: e, ...body }) })
+  const post = (body) => fetch(API + "/agent/api/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ entity: e, ...body }) })
     .then(async (r) => ({ ok: r.ok, ...(await r.json().catch(() => ({}))) }));
   const tg = el.querySelector("#nt-tg");
   if (tg) tg.onclick = async () => {

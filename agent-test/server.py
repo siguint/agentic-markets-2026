@@ -167,6 +167,11 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def _url(self):
+        # The site proxies the agent under /agent/ (vercel.json), so /agent/api/x is the same as /api/x.
+        u = urlsplit(self.path)
+        return u._replace(path=u.path[len("/agent"):]) if u.path.startswith("/agent/api/") else u
+
     def _ip(self):
         if TRUST_PROXY:
             fwd = (self.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
@@ -190,7 +195,7 @@ class Handler(BaseHTTPRequestHandler):
 
     # ---- GET ------------------------------------------------------------------
     def do_GET(self):
-        u = urlsplit(self.path)
+        u = self._url()
         qs = parse_qs(u.query)
         if u.path == "/api/config":
             cfg = {k: bool(v) for k, v in env_keys().items()}
@@ -221,15 +226,14 @@ class Handler(BaseHTTPRequestHandler):
             name = json.loads(sub["entity"]).get("name", "this project")
             # A button, not an automatic unsubscribe: mail scanners open links and would unsubscribe people by accident.
             return self._page("Stop these alerts?", f"<p>You'll stop getting alerts about <b>{html.escape(name)}</b>.</p>"
-                                                     f"<form method=\"post\" action=\"/api/unsubscribe?token={html.escape(token)}\"><button>Unsubscribe</button></form>")
+                                                     f"<form method=\"post\" action=\"/agent/api/unsubscribe?token={html.escape(token)}\"><button>Unsubscribe</button></form>")
         root, path = STATIC, u.path.lstrip("/")
         if not SITE and path.startswith("logos/"):  # project icons live with the site data
             root = os.path.join(os.path.dirname(premade.APP), "site")
-        if SITE:
-            if path == "agent" or path.startswith("agent/"):
-                path = path[len("agent"):].lstrip("/")
-            else:
-                root = SITE
+        if path == "agent" or path.startswith("agent/"):  # this app's files, also when the site is hosted elsewhere
+            path = path[len("agent"):].lstrip("/")
+        elif SITE:
+            root = SITE
         path = path or "index.html"
         full = os.path.realpath(os.path.join(root, path))
         if not full.startswith(os.path.realpath(root) + os.sep) or not os.path.isfile(full):
@@ -246,7 +250,7 @@ class Handler(BaseHTTPRequestHandler):
 
     # ---- POST -----------------------------------------------------------------
     def do_POST(self):
-        u = urlsplit(self.path)
+        u = self._url()
         try:
             body = self._body()
         except ValueError as e:
