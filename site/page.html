@@ -157,7 +157,7 @@
 .sd-table, .sd-mini { line-height: 1.4; }
 .sd-lede { font-size: 15px; }
 /* Pill links keep their pill look, no underline */
-.sd-links a, a.sd-btn { text-decoration: none !important; }
+.sd-links a, a.sd-btn, a.sd-brand { text-decoration: none !important; }
 
 /* Custom dropdown */
 .sd-dd-native { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; opacity: 0; pointer-events: none; }
@@ -189,11 +189,15 @@
 .sd-tip-list b { display: block; margin-bottom: 4px; }
 .sd-tip-list div { display: flex; align-items: center; gap: 6px; }
 .sd-mcol { cursor: default; }
+.sd-brand { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 -4px; color: var(--color-fg); text-decoration: none; font-family: var(--font-anthropic-serif); font-weight: 600; font-size: 20px; letter-spacing: -0.02em; }
+.sd-brand:hover { text-decoration: none; }
+.sd-brand img { display: block; }
 .sd-chart .sd-mcol rect { opacity: 1 !important; }
 .sd-chart svg:has(.sd-mcol:hover) .sd-mcol:not(:hover) { opacity: .45; transition: opacity .15s; }
 </style>
 
 <div class="sd">
+<a class="sd-brand" href="./"><img src="brand/mark.svg" alt="" width="30" height="30"><span>sundown</span></a>
 <div class="sd-view sd-view-list" id="list">
   <header class="sd-head" id="overview">
     <h1>Crypto Shutdowns 2026</h1>
@@ -279,7 +283,6 @@
 </div>
 
 <div class="sd-view sd-view-project" id="project" hidden>
-  <button type="button" class="sd-back">← All shutdowns</button>
   <header class="sd-head">
     <p class="sd-eyebrow" data-draw="p-meta" data-source="shutdowns">—</p>
     <h1 data-draw="p-name" data-source="shutdowns">—</h1>
@@ -853,7 +856,7 @@ window.sdClose = function () {
 document.addEventListener('click', (ev) => {
   const t = ev.target.closest ? ev.target.closest('[data-open]') : null;
   if (t) { window.sdOpen(t.dataset.open); return; }
-  if (ev.target.closest && ev.target.closest('.sd-back')) window.sdClose();
+  if (ev.target.closest && ev.target.closest('.sd-brand')) { ev.preventDefault(); window.sdClose(); window.scrollTo({ top: 0 }); }
 });
 
 let sdHashDone = false;

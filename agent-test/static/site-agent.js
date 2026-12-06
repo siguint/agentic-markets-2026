@@ -50,7 +50,6 @@
     view = document.createElement("div");
     view.className = "sd-view ag-view"; view.id = "check"; view.hidden = true;
     view.innerHTML = `
-      <button type="button" class="sd-back ag-back">← All shutdowns</button>
       <header class="sd-head">
         <p class="sd-eyebrow">Shutdown risk check</p>
         <h1>Is a protocol at risk of shutting down?</h1>
@@ -70,7 +69,6 @@
     box = view.querySelector("#ag-report"); progress = view.querySelector("#ag-progress");
     attachSearch(view.querySelector("#ag-q"), view.querySelector("#ag-drop"), pick, identify);
     view.querySelector("#ag-go").onclick = () => identify(view.querySelector("#ag-q").value.trim());
-    view.querySelector(".ag-back").onclick = () => { hideCheck(); window.sdClose(); };
     view.querySelector("#ag-ex").onclick = async () => {
       setHash("example");
       view.querySelector("#ag-identify").innerHTML = ""; progress.hidden = true;
@@ -200,7 +198,7 @@
   whenReady(() => {
     buildView(); hookTable(); floatBuild();
     // The site's own "← All shutdowns" and project links hide the list/project views; keep #check hidden then too.
-    document.addEventListener("click", (ev) => { if (ev.target.closest && (ev.target.closest("[data-open]") || ev.target.closest(".sd-back:not(.ag-back)"))) hideCheck(); });
+    document.addEventListener("click", (ev) => { if (ev.target.closest && (ev.target.closest("[data-open]") || ev.target.closest(".sd-brand"))) hideCheck(); });
     window.addEventListener("hashchange", route);
     route();
   });
