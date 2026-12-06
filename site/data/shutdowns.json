@@ -1,7 +1,7 @@
 [
  {
   "project": "DefiTuna",
-  "category": "DeFi (Solana)",
+  "category": "DeFi",
   "group": "DeFi",
   "chain": "Solana",
   "announced": "2026-12-03",
@@ -43,7 +43,7 @@
  },
  {
   "project": "Drake Exchange",
-  "category": "Perpetuals (Monad)",
+  "category": "Perpetuals",
   "group": "Trading",
   "chain": "Monad",
   "announced": "2026-11-28",
@@ -85,7 +85,7 @@
  },
  {
   "project": "Echo Protocol",
-  "category": "Bitcoin DeFi (Aptos)",
+  "category": "Bitcoin DeFi",
   "group": "DeFi",
   "chain": "Aptos",
   "announced": "2026-10-19",
@@ -189,7 +189,7 @@
  },
  {
   "project": "Neon EVM",
-  "category": "EVM on Solana",
+  "category": "EVM runtime",
   "group": "Chains",
   "chain": "Solana",
   "announced": "2026-10-01",
@@ -379,7 +379,7 @@
  },
  {
   "project": "Full Sail",
-  "category": "DEX (Sui)",
+  "category": "DEX",
   "group": "Trading",
   "chain": "Sui",
   "announced": "2026-09-01",
@@ -749,9 +749,9 @@
  },
  {
   "project": "Oxium",
-  "category": "Exchange (Sei)",
+  "category": "Exchange",
   "group": "Trading",
-  "chain": "",
+  "chain": "Sei",
   "announced": "2026-06-25",
   "announcedNote": "",
   "closing": "2026-08-01",
@@ -929,7 +929,7 @@
  },
  {
   "project": "Botanix",
-  "category": "Bitcoin L2",
+  "category": "L2",
   "group": "Chains",
   "chain": "Bitcoin",
   "announced": "2026-06-10",
@@ -991,7 +991,7 @@
  },
  {
   "project": "TapTools",
-  "category": "Cardano Analytics",
+  "category": "Analytics",
   "group": "Infra & apps",
   "chain": "Cardano",
   "announced": "2026-06-02",
@@ -1210,9 +1210,9 @@
  },
  {
   "project": "Tapp Exchange",
-  "category": "DEX (Aptos)",
+  "category": "DEX",
   "group": "Trading",
-  "chain": "",
+  "chain": "Aptos",
   "announced": "2026-04-30",
   "announcedNote": "",
   "closing": "2026-05-31",
@@ -1496,9 +1496,9 @@
  },
  {
   "project": "Hashport",
-  "category": "Bridge (Hedera)",
+  "category": "Bridge",
   "group": "Bridges",
-  "chain": "",
+  "chain": "Hedera",
   "announced": "2026-04-02",
   "announcedNote": "",
   "closing": "2026-05-31",
@@ -1526,9 +1526,9 @@
  },
  {
   "project": "UX Chain (formerly Umee)",
-  "category": "Cosmos L1",
+  "category": "L1",
   "group": "Chains",
-  "chain": "",
+  "chain": "Cosmos",
   "announced": "2026-03-31",
   "announcedNote": "",
   "closing": "2026-04-30 (liquidations start); 2026-05-15 (fully wound down)",
@@ -1675,7 +1675,7 @@
  },
  {
   "project": "Step Finance",
-  "category": "Solana Analytics",
+  "category": "Analytics",
   "group": "Infra & apps",
   "chain": "Solana",
   "announced": "2026-02-24",
@@ -1897,7 +1897,7 @@
  },
  {
   "project": "Pryzm",
-  "category": "Cosmos L1",
+  "category": "L1",
   "group": "Chains",
   "chain": "Cosmos",
   "announced": "2025-12-15",
@@ -2001,9 +2001,9 @@
  },
  {
   "project": "Corn Network",
-  "category": "Bitcoin L2",
+  "category": "L2",
   "group": "Chains",
-  "chain": "",
+  "chain": "Bitcoin",
   "announced": "",
   "announcedNote": "",
   "closing": "2026-06-30",

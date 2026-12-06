@@ -141,6 +141,12 @@
 .sd-pill.ok { --tone: var(--color-ok); }
 .sd-pill.closed, .sd-pill.nodate, .sd-pill.muted { --tone: var(--color-fg-muted); }
 .sd-pill.reason { --tone: var(--dash-series-1); }
+/* Chains with icons */
+.sd-chainlist { display: inline-flex; flex-wrap: wrap; gap: 4px 10px; vertical-align: middle; }
+.sd-chain { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.sd-cicon { width: 16px; height: 16px; flex: none; border-radius: 50%; object-fit: cover; box-shadow: inset 0 0 0 1px rgba(16, 24, 40, .06); }
+.sd-cicon-letter, .sd-cicon-globe { display: inline-grid; place-items: center; background: var(--chip-bg); color: var(--chip-fg); font-size: 9px; font-weight: 600; }
+.sd-eyebrow .sd-chainlist { gap: 4px 8px; }
 .sd-eyebrow .sd-pill { margin-left: 8px; }
 .sd-dl dd > .sd-pill:first-child { margin: 0 4px 0 0; }
 .sd-chip { background: var(--chip-bg); color: var(--chip-fg); }
@@ -641,6 +647,44 @@ window.sdLogo = function (project, big) {
   if (src) { const img = document.createElement('img'); img.src = src; img.alt = ''; img.loading = 'lazy'; img.onerror = letter; box.append(img); } else letter();
   return box;
 };
+// Category text without what the group tag already says: "NFT Marketplace" under the NFT tag reads
+// "Marketplace", and "Web3 Gaming" under Gaming or "Bridge" under Bridges is dropped.
+window.sdCatLabel = function (r) {
+  const cat = String((r && r.category) || '').trim(), g = String((r && r.group) || '').trim();
+  if (!cat || !g) return cat;
+  const lc = cat.toLowerCase(), lg = g.toLowerCase(), one = lg.replace(/s$/, '');
+  if (lc === lg || lc === one || lc === 'web3 ' + lg) return '';
+  for (const w of [lg + ' / ', one + ' / ', lg + ' ', one + ' ']) if (lc.startsWith(w)) return cat.slice(w.length).replace(/^\(|\)$/g, '').trim();
+  return cat;
+};
+// Chain names with their icons (site/chains, from DefiLlama's chain icons). Unknown chains get a letter,
+// "Multichain" a globe. "Ethereum + multichain" keeps its text and takes the Ethereum icon.
+window.SD_CHAIN_ICON = { 'solana': 'solana', 'sui': 'sui', 'monad': 'monad', 'bitcoin': 'bitcoin', 'aptos': 'aptos', 'bnb chain': 'binance',
+  'ethereum': 'ethereum', 'base': 'base', 'coinex smart chain': 'csc', 'harmony': 'harmony', 'polygon': 'polygon', 'avalanche': 'avalanche',
+  'arbitrum': 'arbitrum', 'gnosis': 'gnosis', 'iota': 'iota', 'abstract': 'abstract', 'polkadot': 'polkadot', 'mode': 'mode',
+  'hyperliquid': 'hyperliquid', 'ronin': 'ronin', 'optimism': 'optimism', 'cardano': 'cardano', 'blast': 'blast', 'algorand': 'algorand',
+  'initia': 'initia', 'cosmos': 'cosmos', 'icon': 'icon', 'immutable zkevm': 'immutablezkevm', 'robinhood chain': 'robinhood',
+  'sei': 'sei', 'hedera': 'hedera' };
+window.sdChains = function (text) {
+  const box = document.createElement('span'); box.className = 'sd-chainlist';
+  const t = String(text || '').trim();
+  if (!t || t === '—') { box.textContent = '—'; return box; }
+  t.split(/\s*,\s*|\s+\/\s+/).filter(Boolean).forEach((part) => {
+    const it = document.createElement('span'); it.className = 'sd-chain';
+    const lc = part.toLowerCase();
+    const key = Object.keys(window.SD_CHAIN_ICON).sort((a, b) => b.length - a.length).find((k) => lc === k || lc.startsWith(k + ' '));
+    let ic;
+    if (key) { ic = document.createElement('img'); ic.src = 'chains/' + window.SD_CHAIN_ICON[key] + '.png'; ic.alt = ''; ic.loading = 'lazy'; }
+    else if (lc.startsWith('multichain')) {
+      ic = document.createElement('span'); ic.className = 'sd-cicon-globe';
+      ic.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>';
+    } else { ic = document.createElement('span'); ic.className = 'sd-cicon-letter'; ic.textContent = part.charAt(0).toUpperCase(); }
+    ic.classList.add('sd-cicon'); ic.setAttribute('aria-hidden', 'true');
+    it.append(ic, part);
+    box.append(it);
+  });
+  return box;
+};
 function sdNameCell(project, button) { const w = document.createElement('span'); w.className = 'sd-pname'; w.append(window.sdLogo(project), button); return w; }
 
 dash.draw('upcomingRows', (tb) => {
@@ -777,8 +821,9 @@ dash.draw('rows', (tb) => {
     const n = tr.insertCell(); const nm = document.createElement('button'); nm.type = 'button'; nm.className = 'sd-name sd-open'; nm.dataset.open = r.project; nm.textContent = r.project; n.append(sdNameCell(r.project, nm));
     const c = tr.insertCell();
     if (r.group) { const chip = document.createElement('span'); chip.className = 'sd-chip'; chip.textContent = r.group; c.append(chip); }
-    if (r.category && r.category !== r.group) { const sp = document.createElement('span'); sp.className = 'sd-muted'; sp.textContent = r.category; c.append(sp); }
-    tr.insertCell().textContent = r.chain || '—';
+    const cat = window.sdCatLabel(r);
+    if (cat) { const sp = document.createElement('span'); sp.className = 'sd-muted'; sp.textContent = cat; c.append(sp); }
+    tr.insertCell().append(window.sdChains(r.chain));
     tr.insertCell().append(window.sdReasonPill(r));
     const a = tr.insertCell(); a.className = 'sd-num'; a.textContent = window.sdFmt(r.announced);
     if (r.announcedNote) a.title = r.announcedNote;  // kept as a hover note, not a caption, so rows stay compact
@@ -964,7 +1009,8 @@ function sdWhere(el) { el.dataset.where = 'project=' + encodeURIComponent(window
 dash.draw('p-name', (el) => { const r = sdRow(); el.classList.add('sd-with-logo'); el.replaceChildren(); if (r) el.append(window.sdLogo(r.project, true), r.project); else el.textContent = '—'; });
 dash.draw('p-meta', (el) => {
   const r = sdRow();
-  el.textContent = r ? [r.group, r.category, r.chain].filter((x, i, a) => x && x !== '—' && a.indexOf(x) === i).join(', ') : '—';
+  el.textContent = r ? [r.group, window.sdCatLabel(r)].filter((x, i, a) => x && x !== '—' && a.indexOf(x) === i).join(', ') : '—';
+  if (r && r.chain && r.chain !== '—') { el.append(' · '); el.append(window.sdChains(r.chain)); }
   if (r) el.append(window.sdReasonPill(r));
 });
 dash.draw('p-summary', (el) => {
