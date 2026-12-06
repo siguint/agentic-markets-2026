@@ -24,12 +24,34 @@ To refresh the stored price snapshot (shown where live prices can't run, such as
 UNISWAP_API_KEY=<your key> node site/scripts/uniswap-snapshot.mjs   # or without the key: onchain pool prices
 ```
 
+## Deploy
+
+### Vercel (recommended)
+
+The repo has a [`vercel.json`](../vercel.json): Vercel serves `site/` as static files, with no build step, and runs the Uniswap endpoints as four small functions in [`api/`](../api/). They share their code with `server.mjs` ([`lib/uniswap-proxy.mjs`](../lib/uniswap-proxy.mjs)).
+
+1. On vercel.com: **Add New → Project**, import this GitHub repository. Keep the root directory as the repo root and the framework preset as **Other**; `vercel.json` sets the rest.
+2. Under **Environment Variables**, add `UNISWAP_API_KEY` with your key. Never commit it.
+3. Click **Deploy**. Every push to `main` redeploys; pull requests get preview URLs.
+
+Without `UNISWAP_API_KEY` the site still works: prices come from the Uniswap pools onchain and the swap button says the key is missing. The shutdown-risk checker (`agent-test/server.py`) is not part of the Vercel deployment.
+
+### Any Node host (Render, Railway, Fly.io, a VPS)
+
+Start command `node site/server.mjs`, no install or build step (it only uses Node's built-in modules). Set `UNISWAP_API_KEY`, and set `TRUST_PROXY=1` when the host puts a proxy in front, so the rate limit sees each visitor's real IP. The server reads `PORT` from the host.
+
+### Rate limit
+
+Every quote or swap request counts against a per-visitor limit (`RATE_LIMIT_PER_MIN`, default 30 a minute) and a limit for all visitors together (`RATE_LIMIT_GLOBAL_PER_MIN`, default 300 a minute). Past it the endpoints answer 429. A page view uses one or two quotes, and a swap about four requests. On Vercel the counts are kept per running function instance, so under heavy traffic the real ceiling is a few times higher; for a hard cap, also set a usage limit for the key in the Uniswap developer dashboard.
+
 ## Files
 
 | File | What it is |
 |---|---|
 | `index.html` | Page shell: colors, fonts and d3 (from jsDelivr). |
 | `server.mjs` | Static server plus `/api/quote` and `/api/swap/*` (quote, approval, swap transaction), a proxy to the Uniswap Trading API that keeps the API key server-side. It returns unsigned transactions only. `TRADE_API_URL` points it at a mock API for tests. |
+| `../lib/uniswap-proxy.mjs` | The proxy and rate limit themselves, shared by `server.mjs` and the Vercel functions. |
+| `../api/`, `../vercel.json` | The Vercel deployment: one function per endpoint, all calling `lib/uniswap-proxy.mjs`. |
 | `uniswap-lib.js` | Uniswap pricing: Trading API quotes and onchain v2/v3/v4 pool prices. |
 | `scripts/uniswap-snapshot.mjs` | Refreshes the price snapshot in `data/swaps.json`. |
 | `runtime.js` | Small stand-in for the Claude dashboard runtime (`dash.data`, `dash.calc`, `dash.draw`, params, links). |
