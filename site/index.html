@@ -3,12 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crypto Shutdowns 2026</title>
+<title>Crypto Shutdowns 2026 | sundown</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="brand/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="sundown">
+<meta property="og:description" content="Crypto shutdowns 2026, tracked and scored.">
+<meta property="og:image" content="brand/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Onchain crypto projects that announced a shutdown in 2026, with deadlines, official announcements and per-project pages.">
 <style>
 :root {
-  --font-anthropic-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-anthropic-serif: ui-serif, Georgia, "Times New Roman", serif;
+  color-scheme: light;
+  --font-anthropic-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-anthropic-serif: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
   --cds-font-size-caption: 13px;
   --cds-font-size-body: 15px;
   --cds-font-size-heading: 18px;
@@ -18,50 +26,27 @@
   --cds-pad-xs: 4px; --cds-pad-sm: 8px; --cds-pad-md: 12px; --cds-pad-lg: 18px; --cds-pad-xl: 28px;
   --cds-radius: 10px;
 
-  --color-fg: #1f1e1b;
-  --color-fg-muted: #6b6860;
-  --color-bg: #ffffff;
-  --color-panel: #faf9f6;
-  --color-border-line: #e4e1d9;
-  --color-ok: #2f7d4f;
-  --color-warn: #b26b00;
-  --color-bad: #c2362b;
+  --color-fg: #16181d;
+  --color-fg-muted: #646a73;
+  --color-bg: #f4f5f7;
+  --color-panel: #ffffff;
+  --color-border-line: #e7e9ed;
+  --color-ok: #0f9f6e;
+  --color-warn: #e07a0b;
+  --color-bad: #e5484d;
 
-  --cds-text-secondary: #6b6860;
-  --cds-chart-axis: #d6d2c8;
-  --cds-chart-grid: #eeebe4;
-  --cds-chart-reference: #8f8a7e;
+  --cds-text-secondary: #646a73;
+  --cds-chart-axis: #d9dce1;
+  --cds-chart-grid: #eef0f3;
+  --cds-chart-reference: #8b919a;
   --cds-surface-popover: #ffffff;
-  --cds-border: #e4e1d9;
+  --cds-border: #e6e8ec;
   --cds-shadow-popover: 0 4px 16px rgba(0, 0, 0, 0.12);
 
-  --dash-series-1: #3f6fd8;
-  --dash-series-2: #d9822b;
-  --dash-series-3: #2f9e74;
-  --dash-series-4: #a35bd6;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-fg: #ecebe6;
-    --color-fg-muted: #a5a197;
-    --color-bg: #1c1b19;
-    --color-panel: #252421;
-    --color-border-line: #3a3833;
-    --color-ok: #5cbf86;
-    --color-warn: #e3a447;
-    --color-bad: #ef6b5f;
-    --cds-text-secondary: #a5a197;
-    --cds-chart-axis: #4a4740;
-    --cds-chart-grid: #302e2a;
-    --cds-chart-reference: #8a857a;
-    --cds-surface-popover: #2c2b27;
-    --cds-border: #3a3833;
-    --cds-shadow-popover: 0 4px 16px rgba(0, 0, 0, 0.5);
-    --dash-series-1: #7aa2f7;
-    --dash-series-2: #f0a35e;
-    --dash-series-3: #5cc49a;
-    --dash-series-4: #c08ef0;
-  }
+  --dash-series-1: #5b5bd6;
+  --dash-series-2: #e07a0b;
+  --dash-series-3: #0f9f6e;
+  --dash-series-4: #d6409f;
 }
 html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); }
 #dash-root { max-width: 1200px; margin: 0 auto; padding: 24px 20px 48px; }
@@ -72,9 +57,17 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); fon
 .site-foot { max-width: 1200px; margin: 0 auto; padding: 0 20px 32px; font-size: 12px; color: var(--color-fg-muted); }
 .site-foot a { color: inherit; }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="uniswap-lib.js"></script>
 <script src="runtime.js"></script>
+<!-- Shutdown-risk agent (served by agent-test/server.py with SITE_DIR=site; missing files are harmless on a plain static host) -->
+<link rel="stylesheet" href="agent/site-agent.css">
+<script src="agent/charts.js" defer></script>
+<script src="agent/swap.js" defer></script>
+<script src="agent/report.js" defer></script>
+<script src="agent/site-agent.js" defer></script>
 </head>
 <body>
 <div id="dash-root"></div>

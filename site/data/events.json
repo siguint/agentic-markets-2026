@@ -272,7 +272,7 @@
  {
   "project": "StandX",
   "date": "2027-01-31",
-  "event": "Last day for withdrawals and DUSD redemption requests. DEX liquidity removed.",
+  "event": "Last day to withdraw and to request DUSD redemption (completed by Feb 7). StandX removes DUSD liquidity from PancakeSwap and Raydium.",
   "link": "https://x.com/StandX_Official/status/2110613283967230232"
  },
  {
@@ -338,7 +338,7 @@
  {
   "project": "Aura Finance",
   "date": "2027-05-10",
-  "event": "Stage 1 closes; rAURA and auraBAL redemptions open",
+  "event": "Expected: stage 1 closes; rAURA and auraBAL redemptions open (about 12 months after the veBAL unwind began)",
   "link": "https://x.com/AuraFinance/status/2054904140954849648"
  },
  {
@@ -735,7 +735,7 @@
   "project": "Genome Protocol",
   "date": "2026-03-10",
   "event": "Shutdown post published (since deleted).",
-  "link": "https://x.com/genome_protocol/status/2031466677020598412"
+  "link": ""
  },
  {
   "project": "ZeroLend",
@@ -754,5 +754,17 @@
   "date": "2025-05-16",
   "event": "Studio announces Nyan Heroes is closing about a month after its 4th playtest.",
   "link": "https://x.com/nyanheroes/status/1923349230636421330"
+ },
+ {
+  "project": "StandX",
+  "date": "2026-10-26",
+  "event": "Airdrop checker goes live (00:00 UTC).",
+  "link": "https://x.com/StandX_Official/status/2110613283967230232"
+ },
+ {
+  "project": "StandX",
+  "date": "2026-11-01",
+  "event": "DUSD airdrop claim opens (00:00 UTC), no lockup.",
+  "link": "https://x.com/StandX_Official/status/2110613283967230232"
  }
 ]

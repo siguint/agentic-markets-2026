@@ -2,13 +2,13 @@
 <meta name="dash-form" content="dashboard">
 <style>
 .sd { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
-.sd-head h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-xs); }
+.sd-head h1 { font-family: var(--font-anthropic-serif); font-weight: 600; letter-spacing: -0.02em; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-xs); }
 .sd-lede { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); max-width: 70ch; }
 .sd-lede b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
 .sd-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
 .sd-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--cds-gap-md); }
 .sd-kpi-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-xs); }
-.sd-kpi-value { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.sd-kpi-value { font-family: var(--font-anthropic-serif); font-weight: 600; letter-spacing: -0.02em; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.1; }
 .sd-kpi-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; }
 .sd-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); }
 .sd-card h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
@@ -40,12 +40,12 @@
 .sd-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sd-name { font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-body); }
 .sd-muted { color: var(--color-fg-muted); }
-.sd-chip { display: inline-block; border: 1px solid var(--color-border-line); border-radius: 999px; padding: 0 6px; margin-right: 4px; white-space: nowrap; }
-.sd-pill { display: inline-block; border-radius: 999px; padding: 1px 8px; font-weight: var(--cds-font-weight-medium); white-space: nowrap; border: 1px solid currentColor; }
-.sd-pill.ahead { color: var(--color-warn); }
-.sd-pill.urgent { color: var(--color-bad); }
-.sd-pill.closed { color: var(--color-fg-muted); }
-.sd-pill.nodate { color: var(--color-fg-muted); border-style: dashed; }
+/* Tags: soft tint, no outline; spacing when a tag follows text */
+.sd-pill { display: inline-flex; align-items: center; border: 0; border-radius: 6px; padding: 2px 8px; font-size: 12px; font-weight: 500; line-height: 1.4; white-space: nowrap; background: color-mix(in srgb, currentColor 12%, transparent); vertical-align: middle; }
+.sd-chip { display: inline-flex; align-items: center; border: 0; border-radius: 6px; padding: 2px 8px; margin-right: 8px; font-size: 12px; font-weight: 500; line-height: 1.4; white-space: nowrap; background: var(--color-border-line); color: var(--color-fg); vertical-align: middle; }
+.sd-pill:not(:first-child), .sd-chip:not(:first-child) { margin-left: 6px; }
+.sd-row > .sd-pill, .sd-row > .sd-chip { margin-left: 0; }
+:is(div, p, br) + .sd-pill:not(:first-child) { margin-left: 0; margin-top: 4px; }
 .sd-closing { min-width: 200px; max-width: 340px; }
 .sd-table a, .sd-mini a { color: inherit; }
 .sd-empty { color: var(--color-fg-muted); padding: var(--cds-pad-md) 0; }
@@ -57,8 +57,6 @@
 .sd-back { font: inherit; font-size: var(--cds-font-size-caption); align-self: flex-start; border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg); border-radius: 999px; padding: var(--cds-pad-xs) var(--cds-pad-md); cursor: pointer; }
 .sd-eyebrow { margin: 0 0 var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .sd-banner { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); align-items: center; border: 1px solid var(--color-border-line); border-left: 4px solid var(--color-warn); border-radius: var(--cds-radius); padding: var(--cds-pad-md) var(--cds-pad-lg); background: var(--color-panel); font-size: var(--cds-font-size-body); }
-.sd-banner.urgent { border-left-color: var(--color-bad); }
-.sd-banner.closed, .sd-banner.nodate { border-left-color: var(--color-fg-muted); }
 .sd-banner a { color: inherit; }
 .sd-dl { margin: 0; display: grid; gap: var(--cds-gap-md); }
 .sd-dl dt { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 2px; }
@@ -82,25 +80,143 @@
 .sd-agent summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-body); }
 .sd-agent .sd-sub { margin-top: var(--cds-gap-sm); }
 .sd-pre { margin: var(--cds-gap-sm) 0 0; padding: var(--cds-pad-md); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 480px; overflow-y: auto; }
-.sd-swaps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--cds-gap-lg); }
-.sd-swap { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); display: grid; gap: var(--cds-gap-sm); align-content: start; }
-.sd-swap h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0; }
-.sd-swap p { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-.sd-swap .sd-swap-price { font-size: var(--cds-font-size-heading); color: var(--color-fg); font-variant-numeric: tabular-nums; }
-.sd-swap .sd-swap-warn { color: var(--color-warn); }
-.sd-swap-form { display: grid; gap: var(--cds-gap-sm); }
-.sd-swap-row { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; }
-.sd-swap-row .sd-search { flex: 1 1 120px; max-width: none; }
-.sd-swap .sd-btn-main { justify-self: start; background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
-.sd-swap .sd-btn:disabled { opacity: 0.5; cursor: default; }
-.sd-swap .sd-swap-quote { color: var(--color-fg); }
-.sd-swap code { font-size: 11px; overflow-wrap: anywhere; }
+.sd-swaps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); }
+/* Token swap box: same nested surface as the agent's embedded swap (light fill inside the white card) */
+.sd-tok { border: 1px solid var(--color-border-line); background: var(--color-bg); border-radius: 12px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+.sd-tok h3 { font-size: var(--cds-font-size-body); font-weight: 600; margin: 0; }
+.sd-tok p { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.sd-tok-price { font-family: var(--font-anthropic-serif); font-weight: 600; letter-spacing: -0.02em; font-size: 22px; color: var(--color-fg); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.sd-tok-price small { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-caption); font-weight: 400; letter-spacing: 0; color: var(--color-fg-muted); margin-left: 6px; }
+.sd-tok .sd-pill { margin-left: 6px; }
+.sd-tok .sd-tok-warn { color: var(--color-warn); }
+.sd-tok .sd-tok-err { color: var(--color-bad); }
+.sd-tok .sd-tok-quote { color: var(--color-fg); }
+.sd-tok-form { display: grid; gap: 10px; padding-top: 12px; border-top: 1px solid var(--color-border-line); }
+.sd-tok-row { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; }
+.sd-tok .sd-input { font: inherit; font-size: var(--cds-font-size-body); border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); border-radius: var(--cds-radius); padding: 7px var(--cds-pad-sm); flex: 1 1 120px; min-width: 0; box-sizing: border-box; }
+.sd-tok .sd-btn { padding: 7px 14px; }
+.sd-btn.primary { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
+.sd-tok .sd-btn.primary { justify-self: start; font-weight: 500; }
+.sd-tok .sd-btn:disabled { opacity: 0.5; cursor: default; }
+.sd-tok code { font-size: 11px; overflow-wrap: anywhere; }
 @media print { .sd-pre { max-height: none; } .sd-copy { display: none; } }
 @media print { .sd-back { display: none; } }
 @media print { .sd-controls { display: none; } .sd-mini-wrap { max-height: none; } }
+/* Empty states */
+.sd-void { position: relative; height: 220px; }
+.sd-void-svg { display: block; width: 100%; }
+.sd-void-grid { stroke: var(--cds-chart-grid); stroke-dasharray: 2 4; }
+.sd-void-line { fill: none; stroke: var(--color-border-line); stroke-width: 2; }
+.sd-void-area { fill: var(--color-border-line); opacity: .35; }
+.sd-void-bar { fill: var(--color-border-line); opacity: .55; }
+.sd-void-card { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: 10px; padding: 10px 14px 10px 10px; box-shadow: 0 4px 14px rgba(0, 0, 0, .06); max-width: 85%; white-space: nowrap; }
+.sd-void-card b { display: block; font-size: 14px; font-weight: 600; }
+.sd-void-card small { display: block; font-size: 12px; color: var(--color-fg-muted); }
+.sd-void-icon { width: 30px; height: 30px; flex: none; border-radius: 8px; display: grid; place-items: center; color: var(--color-fg-muted); background: var(--color-panel); border: 1px solid var(--color-border-line); }
+.sd-kpi-na { font-size: 18px !important; color: var(--color-fg-muted); font-weight: 500 !important; letter-spacing: 0 !important; }
+.sd-scan-head { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: color-mix(in srgb, var(--color-ok) 9%, transparent); }
+.sd-scan-head.partial { background: var(--color-bg); border: 1px solid var(--color-border-line); }
+.sd-scan-icon { width: 30px; height: 30px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--color-ok); color: #fff; }
+.sd-scan-head.partial .sd-scan-icon { background: color-mix(in srgb, var(--color-ok) 14%, transparent); color: var(--color-ok); }
+.sd-scan-head b { display: block; font-size: 15px; font-weight: 600; }
+.sd-scan-head small { display: block; font-size: 12px; color: var(--color-fg-muted); }
+.sd-scan-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); column-gap: 20px; }
+.sd-scan-list li { display: flex; align-items: center; gap: 8px; padding: 9px 2px; border-bottom: 1px solid var(--color-border-line); font-size: 13px; }
+.sd-scan-list li svg { color: var(--color-ok); flex: none; }
+.sd-scan-list li.off { color: var(--color-fg-muted); }
+.sd-scan-list li.off svg { color: var(--color-fg-muted); }
+.sd-scan-list li .sd-pill { margin-left: auto; }
+.sd-missing { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--color-border-line); font-size: 12px; color: var(--color-fg-muted); }
+.sd-missing > span:first-child { margin-right: 4px; }
+.sd-missing .sd-chip { margin: 0; color: var(--color-fg-muted); }
+.sd-drivers tr.zero td { color: var(--color-fg-muted); }
+.sd-ev-by { margin: 6px 0 0; display: flex; gap: 10px; }
+
+/* Status palette and badges: soft tint in the status colour; banners show the countdown as large coloured text */
+:root { --chip-bg: #f0f1f4; --chip-fg: #3a3f47; --zebra: rgba(16, 24, 40, .035); }
+.sd-pill { background: color-mix(in srgb, var(--tone, var(--color-fg-muted)) 13%, transparent); color: var(--tone, var(--color-fg-muted)); }
+.sd-pill::before { content: none; }
+.sd-pill.urgent, .sd-pill.bad { --tone: var(--color-bad); }
+.sd-pill.ahead, .sd-pill.warn { --tone: var(--color-warn); }
+.sd-pill.ok { --tone: var(--color-ok); }
+.sd-pill.closed, .sd-pill.nodate, .sd-pill.muted { --tone: var(--color-fg-muted); }
+.sd-chip { background: var(--chip-bg); color: var(--chip-fg); }
+.sd-banner { display: grid; grid-template-columns: auto 1fr; column-gap: 18px; row-gap: 2px; align-items: center; border: 1px solid var(--color-border-line); border-radius: 12px; padding: 16px 20px; background: var(--color-panel); }
+.sd-banner > :not(.sd-pill) { grid-column: 2; }
+.sd-banner > .sd-pill { grid-row: span 2; grid-column: 1; align-self: stretch; display: flex; align-items: center; margin: 0; padding: 0 18px 0 0; border-radius: 0; background: none; border-right: 1px solid var(--color-border-line); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+.sd-banner > b { font-size: 16px; font-weight: 600; }
+.sd-banner:not(:has(> .sd-pill)) { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+/* Tables: alternating rows instead of rules */
+.sd-table td, .sd-mini td { border-bottom: 0 !important; }
+.sd-table tbody tr:nth-child(even) td, .sd-mini tbody tr:nth-child(even) td { background: var(--zebra); }
+.sd-table tbody td:first-child, .sd-mini tbody td:first-child { border-radius: 6px 0 0 6px; }
+.sd-table tbody td:last-child, .sd-mini tbody td:last-child { border-radius: 0 6px 6px 0; }
+.sd-table thead th, .sd-mini thead th { border-bottom: 1px solid var(--color-border-line); }
+/* Charts: room under the title, centred in tall cards, softer axes, hover focus on bars */
+.sd-card:has(> .sd-chart) { display: flex; flex-direction: column; }
+.sd-card > .sd-chart { flex: 1; display: flex; flex-direction: column; justify-content: center; margin-top: 18px; }
+.sd-chart .sd-grid line { stroke-dasharray: 2 4; }
+.sd-chart .domain { display: none; }
+.sd-chart .tick text { font-size: 11px; }
+.sd-chart svg:has(rect[style*="fill"]:hover) rect[style*="fill"] { opacity: .45; transition: opacity .15s; }
+.sd-chart svg rect[style*="fill"]:hover { opacity: 1 !important; }
+.sd-chart .sd-line { stroke-width: 2; }
+.sd-chart .sd-area { opacity: 1; }
+.sd-end-dot { stroke: var(--color-bg); stroke-width: 2; }
+.sd-end-label { font-size: 11px; font-weight: 600; fill: var(--color-fg); }
+.sd a:not(.sd-btn), .sd-card a:not(.sd-btn) { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
+.sd a:not(.sd-btn):hover, .sd-card a:not(.sd-btn):hover { text-decoration-color: currentColor; }
+
+/* Surfaces: white cards on a light page, hairline border, no grey fill */
+.sd-card, .sd-banner { background: var(--color-panel); border: 1px solid var(--color-border-line); box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }
+/* Type: Inter for reading, Plus Jakarta Sans for headings and big numbers */
+.sd-head h1, .sd-card h2, .sd h3, .sd-kpi-value, .sd-banner > b, .sd-banner > .sd-pill, .sd-void-card b, .sd-scan-head b { font-family: var(--font-anthropic-serif); }
+.sd-card { line-height: 1.55; }
+.sd-lede, .sd-summary, .sd-card p, .sd-card li { line-height: 1.6; }
+.sd-table, .sd-mini { line-height: 1.4; }
+.sd-lede { font-size: 15px; }
+/* Pill links keep their pill look, no underline */
+.sd-links a, a.sd-btn, a.sd-brand { text-decoration: none !important; }
+
+/* Custom dropdown */
+.sd-dd-native { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; opacity: 0; pointer-events: none; }
+.sd-dd { position: relative; }
+.sd-dd-btn { font: inherit; font-size: var(--cds-font-size-caption); display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.sd-dd-btn svg { color: var(--color-fg-muted); transition: transform .15s; }
+.sd-dd-btn:hover { border-color: #c9cdd4; }
+.sd-dd-btn[aria-expanded="true"] { border-color: var(--color-fg); }
+.sd-dd-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.sd-dd-list { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; min-width: 200px; margin: 0; padding: 6px; list-style: none; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 12px; box-shadow: 0 12px 32px rgba(16, 24, 40, .12), 0 2px 6px rgba(16, 24, 40, .06); max-height: 320px; overflow: auto; }
+.sd-dd-list li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 7px 10px; border-radius: 8px; font-size: var(--cds-font-size-caption); cursor: pointer; }
+.sd-dd-list li:hover, .sd-dd-list li:focus { background: var(--chip-bg); outline: none; }
+.sd-dd-list li[aria-selected="true"] { font-weight: 600; }
+.sd-dd-list li[aria-selected="true"]::after { content: ""; width: 14px; height: 14px; flex: none; background: var(--dash-series-1); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* Project icons */
+.sd-plogo { display: inline-grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 6px; overflow: hidden; background: var(--chip-bg); color: var(--chip-fg); font-size: 11px; font-weight: 600; box-shadow: inset 0 0 0 1px rgba(16, 24, 40, .06); }
+.sd-plogo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sd-plogo.lg { width: 44px; height: 44px; border-radius: 12px; font-size: 18px; }
+.sd-pname { display: inline-flex; align-items: center; gap: 10px; }
+.sd-head h1.sd-with-logo { display: flex; align-items: center; gap: 14px; }
+
+/* Reason legend and stacked bars */
+.sd-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 10px; font-size: 12px; color: var(--color-fg-muted); }
+.sd-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.sd-legend-item i, .sd-tip-list i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
+.sd-legend-item b { color: var(--color-fg); font-weight: 600; }
+.sd-tip-list { white-space: normal; min-width: 190px; }
+.sd-tip-list b { display: block; margin-bottom: 4px; }
+.sd-tip-list div { display: flex; align-items: center; gap: 6px; }
+.sd-mcol { cursor: default; }
+.sd-brand { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 -4px; color: var(--color-fg); text-decoration: none; font-family: var(--font-anthropic-serif); font-weight: 600; font-size: 20px; letter-spacing: -0.02em; }
+.sd-brand:hover { text-decoration: none; }
+.sd-brand img { display: block; }
+.sd-chart .sd-mcol rect { opacity: 1 !important; }
+.sd-chart svg:has(.sd-mcol:hover) .sd-mcol:not(:hover) { opacity: .45; transition: opacity .15s; }
 </style>
 
 <div class="sd">
+<a class="sd-brand" href="./"><img src="brand/mark.svg" alt="" width="30" height="30"><span>sundown</span></a>
 <div class="sd-view sd-view-list" id="list">
   <header class="sd-head" id="overview">
     <h1>Crypto Shutdowns 2026</h1>
@@ -111,34 +227,34 @@
     <div class="sd-card">
       <p class="sd-kpi-label">Shutdowns tracked</p>
       <div class="sd-kpi-value dash-skeleton" data-draw="k-total" data-source="totals" data-field="total" data-row="0">—</div>
-      <p class="sd-kpi-note">Onchain projects only. Wallets and offchain companies are excluded.</p>
+      <p class="sd-kpi-note">Onchain projects only, no wallets or offchain companies</p>
     </div>
     <div class="sd-card">
       <p class="sd-kpi-label">Deadlines still ahead</p>
       <div class="sd-kpi-value dash-skeleton" data-draw="k-ahead" data-source="totals" data-field="ahead" data-row="0">—</div>
-      <p class="sd-kpi-note">A withdrawal or shutdown date after today.</p>
+      <p class="sd-kpi-note">Withdrawal or shutdown date after today</p>
     </div>
     <div class="sd-card">
       <p class="sd-kpi-label">Announced in the last 30 days</p>
       <div class="sd-kpi-value dash-skeleton" data-draw="k-last30" data-source="totals" data-field="last30" data-row="0">—</div>
-      <p class="sd-kpi-note">By announcement date.</p>
+      <p class="sd-kpi-note">By announcement date</p>
     </div>
     <div class="sd-card">
       <p class="sd-kpi-label">Chains affected</p>
       <div class="sd-kpi-value dash-skeleton" data-draw="k-chains" data-source="totals" data-field="chains" data-row="0">—</div>
-      <p class="sd-kpi-note">Distinct chains among projects with a known chain.</p>
+      <p class="sd-kpi-note">Distinct chains across listed projects</p>
     </div>
   </section>
 
   <section class="sd-split">
     <div class="sd-card" id="by-month">
       <h2>Shutdowns announced per month</h2>
-      <p class="sd-sub">2026, by announcement date.</p>
+      <p class="sd-sub">2026, by announcement date and main reason</p>
       <div class="sd-chart" data-draw="monthChart" data-source="byMonth"></div>
     </div>
     <div class="sd-card" id="upcoming">
       <h2>Upcoming deadlines</h2>
-      <p class="sd-sub">Next withdrawal or shutdown date for each project, soonest first.</p>
+      <p class="sd-sub">Next date per project, soonest first</p>
       <div class="sd-mini-wrap">
         <table class="sd-mini" data-source="upcoming" data-row-key="project">
           <thead><tr><th data-field="project">Project</th><th data-field="nextDeadline">Date</th><th data-field="daysLeft">Days left</th></tr></thead>
@@ -150,7 +266,7 @@
 
   <section class="sd-card" id="all">
     <h2>All shutdowns</h2>
-    <p class="sd-sub">Links go to the project's own X post or official site. Upcoming deadlines come first, soonest at the top, then projects with no fixed date, then closed ones (most recent first). Click a column header to re-sort, or a project name to open its page.</p>
+    <p class="sd-sub">Upcoming deadlines first, then no fixed date, then closed. Click a header to sort or a name to open its page</p>
     <div class="sd-controls">
       <div class="sd-tabs" role="tablist" aria-label="Deadline status">
         <button class="sd-tab" role="tab" data-status="all" aria-selected="true">All<span class="sd-count" data-draw="c-total" data-source="totals" data-field="total" data-row="0">—</span></button>
@@ -186,7 +302,6 @@
 </div>
 
 <div class="sd-view sd-view-project" id="project" hidden>
-  <button type="button" class="sd-back">← All shutdowns</button>
   <header class="sd-head">
     <p class="sd-eyebrow" data-draw="p-meta" data-source="shutdowns">—</p>
     <h1 data-draw="p-name" data-source="shutdowns">—</h1>
@@ -201,17 +316,17 @@
     <div class="sd-links" data-draw="p-withdrawLink" data-source="profiles"></div>
     <details class="sd-agent" id="p-agent">
       <summary>For AI agents: step-by-step commands</summary>
-      <p class="sd-sub">A playbook you can paste to an AI agent that runs commands for you. It checks the balance and asks before it sends anything. Your seed phrase or private key never goes in the chat.</p>
+      <p class="sd-sub">Paste it to an AI agent that runs commands. It checks balances and asks before sending. Never share your seed phrase or private key</p>
       <button type="button" class="sd-btn sd-copy">Copy playbook</button>
-      <span class="sd-note sd-copied" hidden>Copied.</span>
-      <span class="sd-note sd-copyfail" hidden>Copying isn't allowed here: select the text below and copy it.</span>
+      <span class="sd-note sd-copied" hidden>Copied</span>
+      <span class="sd-note sd-copyfail" hidden>Copying is blocked here, select the text and copy it</span>
       <pre class="sd-pre" data-draw="p-agentText" data-source="profiles" data-field="agentPlaybook">—</pre>
     </details>
   </section>
 
   <section class="sd-card" id="p-swap" hidden>
     <h2>Swap the token on Uniswap</h2>
-    <p class="sd-sub">If you hold this project's token, you can sell it here through Uniswap pools. Connect your wallet, get a quote from the Uniswap API, and confirm the approval and the swap in your own wallet. This site never holds your keys or your tokens. Check any official redemption or buyout first: it may pay more than the market.</p>
+    <p class="sd-sub">Sell the token through Uniswap pools from your own wallet. The site never holds your keys or tokens. Check any official redemption first, it may pay more</p>
     <div class="sd-swaps" data-draw="p-swaps" data-source="swaps"></div>
   </section>
 
@@ -241,12 +356,12 @@
   <section class="sd-split">
     <div class="sd-card" id="p-tvl">
       <h2>Total value locked</h2>
-      <p class="sd-sub">Daily, in US dollars. Dashed lines mark the announcement and the closing date.</p>
+      <p class="sd-sub">Daily, USD. Dashed lines mark the announcement and closing date</p>
       <div class="sd-chart" data-draw="p-tvlChart" data-source="pSeries"></div>
     </div>
     <div class="sd-card" id="p-feesChart">
       <h2>Fees per month</h2>
-      <p class="sd-sub">Fees paid by users (trading fees for apps, transaction fees for chains), by calendar month.</p>
+      <p class="sd-sub">Trading fees for apps, transaction fees for chains, monthly</p>
       <div class="sd-chart" data-draw="p-feeChart" data-source="pMonthlyFees"></div>
     </div>
   </section>
@@ -254,7 +369,7 @@
   <section class="sd-split">
     <div class="sd-card" id="p-timeline">
       <h2>Timeline</h2>
-      <p class="sd-sub">Key dates, oldest first.</p>
+      <p class="sd-sub">Oldest first</p>
       <table class="sd-mini" data-source="events" data-row-key="project,date">
         <thead><tr><th data-field="date">Date</th><th data-field="event">What happened</th></tr></thead>
         <tbody data-draw="p-events"></tbody>
@@ -273,7 +388,7 @@
     </div>
     <div class="sd-card" id="p-facts">
       <h2>Figures from the announcement</h2>
-      <p class="sd-sub">Numbers the project gave itself, not checked independently.</p>
+      <p class="sd-sub">As stated by the project, not verified</p>
       <table class="sd-mini" data-source="facts" data-row-key="project,label">
         <thead><tr><th data-field="label">Figure</th><th data-field="value">Value</th></tr></thead>
         <tbody data-draw="p-factRows"></tbody>
@@ -285,6 +400,37 @@
 </div>
 </div>
 
+<script>
+// Empty chart: a faint ghost of the chart it replaces, with a small centred label. Shared by the site and the agent.
+window.sdVoidChart = window.sdVoidChart || function (el, opts) {
+  opts = opts || {};
+  const W = el.clientWidth || 320, H = 220, m = { t: 12, r: 8, b: 22, l: 8 };
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H); svg.setAttribute("aria-hidden", "true");
+  svg.classList.add("sd-void-svg");
+  const add = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); svg.append(n); return n; };
+  for (let i = 0; i < 4; i++) { const y = m.t + i * (H - m.t - m.b) / 3; add("line", { x1: m.l, x2: W - m.r, y1: y, y2: y, class: "sd-void-grid" }); }
+  const n = 24, base = H - m.b, top = m.t + 30;
+  const ys = Array.from({ length: n }, (_, i) => base - (base - top) * (0.3 + 0.35 * i / n + 0.12 * Math.sin(i / 1.7) + 0.07 * Math.sin(i / 0.9 + 1)));
+  const x = (i) => m.l + i * (W - m.l - m.r) / (n - 1);
+  if (opts.kind === "bar") {
+    const bw = (W - m.l - m.r) / n * 0.7;
+    ys.forEach((y, i) => add("rect", { x: x(i) - bw / 2, y, width: bw, height: base - y, rx: 2, class: "sd-void-bar" }));
+  } else {
+    const d = ys.map((y, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y.toFixed(1)}`).join("");
+    add("path", { d: `${d}L${x(n - 1)},${base}L${x(0)},${base}Z`, class: "sd-void-area" });
+    add("path", { d, class: "sd-void-line" });
+  }
+  const box = document.createElement("div"); box.className = "sd-void";
+  const card = document.createElement("div"); card.className = "sd-void-card";
+  card.innerHTML = `<span class="sd-void-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/><path d="M3 3l18 18"/></svg></span><span><b></b><small></small></span>`;
+  card.querySelector("b").textContent = opts.title || "No data";
+  card.querySelector("small").textContent = opts.text || "";
+  box.append(svg, card);
+  el.replaceChildren(box);
+};
+</script>
 <script>
 window.sdState = { status: 'all', group: '', q: '', sort: 'closing', dir: -1 };
 window.sdToday = function () { return new Date().toISOString().slice(0, 10); };
@@ -344,21 +490,29 @@ dash.calc('totals', {
   }
 });
 
+window.SD_REASONS = [
+  ['Weak usage or revenue', '#3e3eb8'], ['Refocus or owner decision', '#5b5bd6'], ['Funding ran out', '#8184ee'],
+  ['Moving to another chain', '#a8aaf8'], ['Legal or corporate', '#cbccfb'], ['Exploit or bad debt', '#e5484d'], ['Not stated', '#e6e8ec'],
+];
 dash.calc('byMonth', {
   title: 'Shutdowns per month',
-  description: 'Projects counted by the month of their announcement, January to December 2026.',
+  description: 'Projects counted by the month of their announcement, January to December 2026, split by main reason.',
   inputs: ['shutdowns'],
   fn: (shutdowns) => {
-    const counts = {};
-    shutdowns.forEach((r) => {
-      const m = String(r.announced || '').slice(0, 7);
-      if (/^2026-\d{2}$/.test(m)) counts[m] = (counts[m] || 0) + 1;
-    });
+    const keys = window.SD_REASONS.map((r) => r[0]);
     const out = [];
     for (let i = 1; i <= 12; i++) {
-      const m = '2026-' + String(i).padStart(2, '0');
-      out.push({ month: m, count: counts[m] || 0 });
+      const row = { month: '2026-' + String(i).padStart(2, '0'), count: 0 };
+      keys.forEach((k) => (row[k] = 0));
+      out.push(row);
     }
+    shutdowns.forEach((r) => {
+      const m = String(r.announced || '').slice(0, 7);
+      const row = out.find((x) => x.month === m);
+      if (!row) return;
+      const k = keys.includes(r.reasonGroup) ? r.reasonGroup : 'Not stated';
+      row[k] += 1; row.count += 1;
+    });
     return out;
   }
 });
@@ -392,7 +546,7 @@ dash.draw('t-next', (el) => {
   el.replaceChildren();
   if (u.status !== 'ok' || !u.data || !u.data.length) { el.textContent = '.'; return; }
   const r = u.data[0];
-  el.append('; the next is ');
+  el.append(', next is ');
   const b1 = document.createElement('b');
   b1.dataset.source = 'upcoming'; b1.dataset.field = 'project'; b1.dataset.row = '0';
   b1.textContent = r.project;
@@ -407,29 +561,50 @@ dash.draw('monthChart', (el) => {
   el.replaceChildren();
   if (res.status === 'loading') { el.classList.add('dash-skeleton'); return; }
   el.classList.remove('dash-skeleton');
-  if (res.status !== 'ok' || !res.data) { const p = document.createElement('p'); p.className = 'sd-empty'; p.textContent = 'The chart could not load.'; el.append(p); return; }
+  if (res.status !== 'ok' || !res.data) { const p = document.createElement('p'); p.className = 'sd-empty'; p.textContent = 'Chart failed to load'; el.append(p); return; }
   const data = res.data;
+  const R = window.SD_REASONS, keys = R.map((r) => r[0]), color = new Map(R);
+  // legend with the 2026 total per reason
+  const legend = document.createElement('div'); legend.className = 'sd-legend';
+  R.forEach(([k, c]) => {
+    const n = d3.sum(data, (d) => d[k]);
+    if (!n) return;
+    const it = document.createElement('span'); it.className = 'sd-legend-item';
+    const sw = document.createElement('i'); sw.style.background = c;
+    const b = document.createElement('b'); b.textContent = n;
+    it.append(sw, k + ' ', b); legend.append(it);
+  });
+  el.append(legend);
   const W = el.clientWidth || 320, H = 220, m = { t: 18, r: 4, b: 22, l: 4 };
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
-    .attr('aria-label', 'Bar chart of shutdowns announced per month in 2026: ' + data.map((d) => d3.utcFormat('%b')(window.sdParse(d.month)) + ' ' + d.count).join(', '));
+    .attr('aria-label', 'Stacked bar chart of shutdowns announced per month in 2026 by main reason: ' + data.map((d) => d3.utcFormat('%b')(window.sdParse(d.month)) + ' ' + d.count).join(', '));
   const x = d3.scaleBand().domain(data.map((d) => d.month)).range([m.l, W - m.r]).padding(0.25);
   const y = d3.scaleLinear().domain([0, d3.max(data, (d) => d.count) || 1]).nice().range([H - m.b, m.t]);
   const narrow = W < 420;
   svg.append('g').attr('transform', `translate(0,${H - m.b})`)
-    .call(d3.axisBottom(x).tickSize(0).tickPadding(6).tickFormat((d) => { const f = d3.utcFormat(narrow ? '%b' : '%b')(window.sdParse(d)); return narrow ? f.slice(0, 1) : f; }));
-  const tip = document.createElement('div'); tip.className = 'sd-tip'; tip.hidden = true; el.append(tip);
-  svg.append('g').selectAll('rect').data(data).join('rect')
-    .attr('x', (d) => x(d.month)).attr('width', x.bandwidth())
-    .attr('y', (d) => y(d.count)).attr('height', (d) => y(0) - y(d.count)).attr('rx', 2)
-    .style('fill', dash.colors[0])
-    .on('pointerenter pointermove', (ev, d) => {
-      tip.hidden = false;
-      tip.textContent = d3.utcFormat('%B %Y')(window.sdParse(d.month)) + ': ' + d.count + (d.count === 1 ? ' shutdown' : ' shutdowns');
-      const [px, py] = d3.pointer(ev, el);
-      const left = Math.min(Math.max(0, px + 10), Math.max(0, W - tip.offsetWidth));
-      tip.style.left = left + 'px'; tip.style.top = Math.max(0, py - 34) + 'px';
-    })
-    .on('pointerleave', () => { tip.hidden = true; });
+    .call(d3.axisBottom(x).tickSize(0).tickPadding(6).tickFormat((d) => { const f = d3.utcFormat('%b')(window.sdParse(d)); return narrow ? f.slice(0, 1) : f; }));
+  const tip = document.createElement('div'); tip.className = 'sd-tip sd-tip-list'; tip.hidden = true; el.append(tip);
+  const series = d3.stack().keys(keys)(data);
+  const uid = 'mc' + Math.random().toString(36).slice(2, 7);
+  const defs = svg.append('defs');
+  data.forEach((d, i) => {  // round the top of each whole bar, not every segment
+    defs.append('clipPath').attr('id', uid + i).append('rect').attr('x', x(d.month)).attr('width', x.bandwidth())
+      .attr('y', y(d.count)).attr('height', Math.max(0, y(0) - y(d.count)) + 4).attr('rx', 4);
+  });
+  const show = (ev, d) => {
+    tip.replaceChildren();
+    const h = document.createElement('b'); h.textContent = d3.utcFormat('%B %Y')(window.sdParse(d.month)) + ': ' + d.count + (d.count === 1 ? ' shutdown' : ' shutdowns'); tip.append(h);
+    R.forEach(([k, c]) => { if (!d[k]) return; const row = document.createElement('div'); const sw = document.createElement('i'); sw.style.background = c; row.append(sw, k + ': ' + d[k]); tip.append(row); });
+    tip.hidden = false;
+    const [px, py] = d3.pointer(ev, el);
+    tip.style.left = Math.min(Math.max(0, px + 12), Math.max(0, W - tip.offsetWidth)) + 'px'; tip.style.top = Math.max(0, py - tip.offsetHeight - 8) + 'px';
+  };
+  const cols = svg.append('g').selectAll('g').data(data).join('g').attr('clip-path', (d, i) => `url(#${uid + i})`).attr('class', 'sd-mcol');
+  cols.selectAll('rect').data((d, i) => series.map((s) => ({ key: s.key, y0: s[i][0], y1: s[i][1], d }))).join('rect')
+    .attr('x', (s) => x(s.d.month)).attr('width', x.bandwidth())
+    .attr('y', (s) => y(s.y1)).attr('height', (s) => Math.max(0, y(s.y0) - y(s.y1)))
+    .style('fill', (s) => color.get(s.key));
+  cols.on('pointerenter pointermove', show).on('pointerleave', () => { tip.hidden = true; });
   svg.append('g').selectAll('text').data(data.filter((d) => d.count > 0)).join('text')
     .attr('class', 'sd-bar-label').attr('text-anchor', 'middle')
     .attr('x', (d) => x(d.month) + x.bandwidth() / 2).attr('y', (d) => y(d.count) - 4)
@@ -448,6 +623,21 @@ function sdPill(s) {
   return span;
 }
 
+// Project icon (site/logos, 64px) or a letter placeholder when there is none.
+let sdLogoMap = null, sdLogoSrc = null;
+window.sdLogo = function (project, big) {
+  const s = dash.data('shutdowns');
+  if (s.status === 'ok' && s.data !== sdLogoSrc) { sdLogoSrc = s.data; sdLogoMap = new Map(s.data.map((r) => [r.project, r.logo])); }
+  const box = document.createElement('span');
+  box.className = 'sd-plogo' + (big ? ' lg' : '');
+  box.setAttribute('aria-hidden', 'true');
+  const letter = () => { box.replaceChildren(); box.classList.add('mono'); box.textContent = ((project || '').replace(/[^A-Za-z0-9]/g, '')[0] || '?').toUpperCase(); };
+  const src = sdLogoMap && sdLogoMap.get(project);
+  if (src) { const img = document.createElement('img'); img.src = src; img.alt = ''; img.loading = 'lazy'; img.onerror = letter; box.append(img); } else letter();
+  return box;
+};
+function sdNameCell(project, button) { const w = document.createElement('span'); w.className = 'sd-pname'; w.append(window.sdLogo(project), button); return w; }
+
 dash.draw('upcomingRows', (tb) => {
   const u = dash.data('upcoming');
   tb.replaceChildren();
@@ -456,14 +646,49 @@ dash.draw('upcomingRows', (tb) => {
     td.textContent = u.status === 'loading' ? 'Loading…' : 'The deadlines could not load.';
     return;
   }
-  if (!u.data.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 3; td.className = 'sd-empty'; td.textContent = 'No deadlines ahead.'; return; }
+  if (!u.data.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 3; td.className = 'sd-empty'; td.textContent = 'No deadlines ahead'; return; }
   u.data.forEach((r) => {
     const tr = tb.insertRow(); tr.dataset.key = r.project;
-    const pc = tr.insertCell(); const pb = document.createElement('button'); pb.type = 'button'; pb.className = 'sd-open'; pb.dataset.open = r.project; pb.textContent = r.project; pc.append(pb);
+    const pc = tr.insertCell(); const pb = document.createElement('button'); pb.type = 'button'; pb.className = 'sd-open'; pb.dataset.open = r.project; pb.textContent = r.project; pc.append(sdNameCell(r.project, pb));
     const d = tr.insertCell(); d.className = 'sd-num'; d.textContent = window.sdFmt(r.nextDeadline);
     const c = tr.insertCell(); c.append(sdPill({ status: 'Deadline ahead', daysLeft: r.daysLeft }));
   });
 });
+
+// Custom dropdown over a native <select>: the select keeps the value (and its onchange), the button and list are what people see.
+window.sdDropdown = function (sel) {
+  let dd = sel._dd;
+  if (!dd) {
+    dd = document.createElement('div'); dd.className = 'sd-dd';
+    dd.innerHTML = '<button type="button" class="sd-dd-btn" aria-haspopup="listbox" aria-expanded="false"><span></span>'
+      + '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
+      + '<ul class="sd-dd-list" role="listbox" hidden></ul>';
+    sel.after(dd); sel.classList.add('sd-dd-native'); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true'); sel._dd = dd;
+    const btn = dd.querySelector('button'), list = dd.querySelector('ul');
+    btn.setAttribute('aria-label', sel.getAttribute('aria-label') || 'Choose');
+    const close = () => { list.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+    const open = () => { list.hidden = false; btn.setAttribute('aria-expanded', 'true'); (list.querySelector('[aria-selected="true"]') || list.firstElementChild)?.focus(); };
+    const choose = (v) => { sel.value = v; sel.dispatchEvent(new Event('change')); close(); btn.focus(); window.sdDropdown(sel); };
+    btn.addEventListener('click', () => (list.hidden ? open() : close()));
+    btn.addEventListener('keydown', (ev) => { if (ev.key === 'ArrowDown') { ev.preventDefault(); open(); } });
+    list.addEventListener('click', (ev) => { const li = ev.target.closest('li'); if (li) choose(li.dataset.v); });
+    list.addEventListener('keydown', (ev) => {
+      const items = [...list.children], i = items.indexOf(document.activeElement);
+      if (ev.key === 'ArrowDown') { ev.preventDefault(); items[Math.min(i + 1, items.length - 1)].focus(); }
+      else if (ev.key === 'ArrowUp') { ev.preventDefault(); items[Math.max(i - 1, 0)].focus(); }
+      else if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); if (i >= 0) choose(items[i].dataset.v); }
+      else if (ev.key === 'Escape' || ev.key === 'Tab') { close(); if (ev.key === 'Escape') btn.focus(); }
+    });
+    document.addEventListener('click', (ev) => { if (!dd.contains(ev.target)) close(); });
+  }
+  dd.querySelector('.sd-dd-btn span').textContent = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '';
+  dd.querySelector('.sd-dd-list').replaceChildren(...[...sel.options].map((o) => {
+    const li = document.createElement('li');
+    li.setAttribute('role', 'option'); li.tabIndex = -1; li.dataset.v = o.value; li.textContent = o.text;
+    li.setAttribute('aria-selected', String(o.value === sel.value));
+    return li;
+  }));
+};
 
 dash.draw('groupSel', (sel) => {
   const s = dash.data('shutdowns');
@@ -471,6 +696,7 @@ dash.draw('groupSel', (sel) => {
   sel.replaceChildren(new Option('All categories', ''), ...groups.map((g) => new Option(g, g)));
   sel.value = window.sdState.group;
   sel.onchange = () => { window.sdState.group = sel.value; dash.draw('rows'); };
+  window.sdDropdown(sel);
 });
 
 dash.draw('rows', (tb) => {
@@ -516,17 +742,17 @@ dash.draw('rows', (tb) => {
     if (kb === null) return -1;
     return (ka < kb ? -1 : 1) * S.dir;
   });
-  if (!rows.length) { note('No projects match these filters.'); return; }
+  if (!rows.length) { note('No matches'); return; }
   rows.forEach((r) => {
     const x = byProject.get(r.project);
     const tr = tb.insertRow(); tr.dataset.key = r.project;
-    const n = tr.insertCell(); const nm = document.createElement('button'); nm.type = 'button'; nm.className = 'sd-name sd-open'; nm.dataset.open = r.project; nm.textContent = r.project; n.append(nm);
+    const n = tr.insertCell(); const nm = document.createElement('button'); nm.type = 'button'; nm.className = 'sd-name sd-open'; nm.dataset.open = r.project; nm.textContent = r.project; n.append(sdNameCell(r.project, nm));
     const c = tr.insertCell();
     if (r.group) { const chip = document.createElement('span'); chip.className = 'sd-chip'; chip.textContent = r.group; c.append(chip); }
     if (r.category && r.category !== r.group) { const sp = document.createElement('span'); sp.className = 'sd-muted'; sp.textContent = r.category; c.append(sp); }
     tr.insertCell().textContent = r.chain || '—';
     const a = tr.insertCell(); a.className = 'sd-num'; a.textContent = window.sdFmt(r.announced);
-    if (r.announcedNote) { const sp = document.createElement('div'); sp.className = 'sd-muted'; sp.textContent = r.announcedNote; a.append(sp); }
+    if (r.announcedNote) a.title = r.announcedNote;  // kept as a hover note, not a caption, so rows stay compact
     const nd = tr.insertCell(); nd.className = 'sd-num';
     if (x && x.nextDeadline) { const dt = document.createElement('div'); dt.textContent = window.sdFmt(x.nextDeadline); nd.append(dt); }
     nd.append(sdPill(x));
@@ -540,7 +766,7 @@ dash.draw('rows', (tb) => {
     if (url) {
       const aa = document.createElement('a'); aa.href = url; aa.target = '_blank'; aa.rel = 'noopener noreferrer';
       aa.textContent = r.linkKind || 'Link'; l.append(aa);
-      if (r.linkNote) { const sp = document.createElement('div'); sp.className = 'sd-muted'; sp.textContent = r.linkNote; l.append(sp); }
+      if (r.linkNote) l.title = r.linkNote;
     } else { l.className = 'sd-muted'; l.textContent = 'Not found yet'; }
   });
 });
@@ -655,7 +881,7 @@ window.sdClose = function () {
 document.addEventListener('click', (ev) => {
   const t = ev.target.closest ? ev.target.closest('[data-open]') : null;
   if (t) { window.sdOpen(t.dataset.open); return; }
-  if (ev.target.closest && ev.target.closest('.sd-back')) window.sdClose();
+  if (ev.target.closest && ev.target.closest('.sd-brand')) { ev.preventDefault(); window.sdClose(); window.scrollTo({ top: 0 }); }
 });
 
 let sdHashDone = false;
@@ -687,19 +913,19 @@ function sdProfile() {
 }
 function sdWhere(el) { el.dataset.where = 'project=' + encodeURIComponent(window.sdProject()); }
 
-dash.draw('p-name', (el) => { const r = sdRow(); el.textContent = r ? r.project : '—'; });
+dash.draw('p-name', (el) => { const r = sdRow(); el.classList.add('sd-with-logo'); el.replaceChildren(); if (r) el.append(window.sdLogo(r.project, true), r.project); else el.textContent = '—'; });
 dash.draw('p-meta', (el) => {
   const r = sdRow();
-  el.textContent = r ? [r.group, r.category, r.chain].filter((x) => x && x !== '—').join(' · ') : '—';
+  el.textContent = r ? [r.group, r.category, r.chain].filter((x, i, a) => x && x !== '—' && a.indexOf(x) === i).join(', ') : '—';
 });
 dash.draw('p-summary', (el) => {
   const p = sdProfile();
   if (p) { sdWhere(el); el.dataset.field = 'summary'; el.textContent = p.summary; }
-  else el.textContent = 'A detailed write-up for this project has not been added yet.';
+  else el.textContent = 'No write-up yet';
 });
 ['reason', 'userAction', 'continues'].forEach((f) => {
   const name = { reason: 'p-reason', userAction: 'p-action', continues: 'p-continues' }[f];
-  dash.draw(name, (el) => { const p = sdProfile(); sdWhere(el); el.textContent = p && p[f] ? p[f] : 'Not added yet.'; });
+  dash.draw(name, (el) => { const p = sdProfile(); sdWhere(el); el.textContent = p && p[f] ? p[f] : 'Not added yet'; });
 });
 
 dash.draw('p-banner', (el) => {
@@ -717,7 +943,7 @@ dash.draw('p-banner', (el) => {
   el.append(b);
   const txt = document.createElement('span');
   txt.className = 'sd-muted';
-  txt.textContent = (r.closing ? String(r.closing).replace(/\d{4}-\d{2}(?:-\d{2})?(?![\d-])/g, (m) => window.sdFmt(m)) : '') + (r.announced && /^20/.test(r.announced) ? ' · announced ' + window.sdFmt(r.announced.slice(0, 10)) : '');
+  txt.textContent = (r.closing ? String(r.closing).replace(/\d{4}-\d{2}(?:-\d{2})?(?![\d-])/g, (m) => window.sdFmt(m)) : '') + (r.announced && /^20/.test(r.announced) ? ', announced ' + window.sdFmt(r.announced.slice(0, 10)) : '');
   el.append(txt);
 });
 
@@ -727,18 +953,20 @@ function sdStat(name, fn) {
     if (t.status === 'loading') return;
     el.classList.remove('dash-skeleton');
     const row = t.status === 'ok' && t.data && t.data[0] ? t.data[0] : null;
-    el.textContent = row ? fn(row) : '—';
+    const v = row ? fn(row) : '—';
+    if (el.classList.contains('sd-kpi-value')) { el.classList.toggle('sd-kpi-na', v === '—'); el.textContent = v === '—' ? 'No data' : v; }
+    else el.textContent = v === '—' ? '' : v;
   });
 }
 const sdPct = (v) => (v === null || v === undefined ? '—' : d3.format('+.0%')(v));
 sdStat('p-tvlNow', (r) => window.sdMoney(r.tvlNow));
-sdStat('p-tvlNowNote', (r) => r.tvlNowDate ? 'As of ' + window.sdFmt(r.tvlNowDate) + '.' : 'No onchain metrics added for this project yet.');
+sdStat('p-tvlNowNote', (r) => r.tvlNowDate ? 'As of ' + window.sdFmt(r.tvlNowDate) : 'No onchain data');
 sdStat('p-tvlChange', (r) => sdPct(r.tvlChangePct));
-sdStat('p-tvlChangeNote', (r) => r.tvlAtAnnouncement !== null ? 'From ' + window.sdMoney(r.tvlAtAnnouncement) + ' on the announcement day.' : 'Needs TVL data and an announcement date.');
+sdStat('p-tvlChangeNote', (r) => r.tvlAtAnnouncement !== null ? 'From ' + window.sdMoney(r.tvlAtAnnouncement) + ' on announcement day' : 'Needs TVL and an announcement date');
 sdStat('p-peak', (r) => window.sdMoney(r.peakTvl));
-sdStat('p-peakNote', (r) => r.peakDate ? 'On ' + window.sdFmt(r.peakDate) + '; now ' + sdPct(r.peakDrawdownPct) + ' from the peak.' : '—');
+sdStat('p-peakNote', (r) => r.peakDate ? 'On ' + window.sdFmt(r.peakDate) + ', now ' + sdPct(r.peakDrawdownPct) + ' from peak' : '');
 sdStat('p-fees', (r) => window.sdMoney(r.feesAllTime));
-sdStat('p-feesNote', (r) => r.feesFirstDate ? 'Since ' + window.sdFmt(String(r.feesFirstDate).slice(0, 7)) + '.' : 'No fee data for this project.');
+sdStat('p-feesNote', (r) => r.feesFirstDate ? 'Since ' + window.sdFmt(String(r.feesFirstDate).slice(0, 7)) : 'No fee data');
 
 function sdEmpty(el, text) { const p = document.createElement('p'); p.className = 'sd-empty'; p.textContent = text; el.append(p); }
 
@@ -747,10 +975,10 @@ function sdLineChart(el, metric, label) {
   el.replaceChildren();
   if (res.status === 'loading') { el.classList.add('dash-skeleton'); return; }
   el.classList.remove('dash-skeleton');
-  if (res.status !== 'ok' || !res.data) { sdEmpty(el, 'The chart could not load.'); return; }
+  if (res.status !== 'ok' || !res.data) { sdEmpty(el, 'Chart failed to load'); return; }
   const parse = d3.utcParse('%Y-%m-%d');
   const data = res.data.filter((r) => r.metric === metric).map((r) => ({ d: parse(r.date), date: r.date, v: r.value })).filter((r) => r.d).sort((a, b) => a.d - b.d);
-  if (!data.length) { sdEmpty(el, 'No ' + label + ' data has been added for this project.'); return; }
+  if (!data.length) { window.sdVoidChart(el, { title: 'No ' + label + ' data', text: 'Not tracked on DefiLlama', kind: 'line' }); return; }
   const W = el.clientWidth || 320, H = 220, m = { t: 22, r: 8, b: 22, l: 48 };
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
     .attr('aria-label', label + ' from ' + window.sdFmt(data[0].date) + ' to ' + window.sdFmt(data[data.length - 1].date) + ', latest ' + window.sdMoney(data[data.length - 1].v));
@@ -766,8 +994,13 @@ function sdLineChart(el, metric, label) {
       if (x(d) - w / 2 < 0 || x(d) + w / 2 > W) t.remove();
     });
   const color = dash.colors[0];
-  svg.append('path').datum(data).attr('class', 'sd-area').style('fill', color).attr('d', d3.area().x((r) => x(r.d)).y0(y(0)).y1((r) => y(r.v)));
-  svg.append('path').datum(data).attr('class', 'sd-line').style('stroke', color).attr('d', d3.line().x((r) => x(r.d)).y((r) => y(r.v)));
+  const gid = 'sdg' + Math.random().toString(36).slice(2, 8);
+  const lg = svg.append('defs').append('linearGradient').attr('id', gid).attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1);
+  lg.append('stop').attr('offset', '0%').style('stop-color', color).attr('stop-opacity', 0.28);
+  lg.append('stop').attr('offset', '100%').style('stop-color', color).attr('stop-opacity', 0);
+  svg.append('path').datum(data).attr('class', 'sd-area').style('fill', 'url(#' + gid + ')').attr('d', d3.area().curve(d3.curveMonotoneX).x((r) => x(r.d)).y0(y(0)).y1((r) => y(r.v)));
+  svg.append('path').datum(data).attr('class', 'sd-line').style('stroke', color).attr('d', d3.line().curve(d3.curveMonotoneX).x((r) => x(r.d)).y((r) => y(r.v)));
+  { const L = data[data.length - 1]; svg.append('circle').attr('class', 'sd-end-dot').attr('cx', x(L.d)).attr('cy', y(L.v)).attr('r', 4).style('fill', color); }
   const row = sdRow();
   const marks = [];
   if (row && /^\d{4}-\d{2}-\d{2}/.test(row.announced || '')) marks.push({ d: parse(row.announced.slice(0, 10)), t: 'Announced' });
@@ -794,16 +1027,38 @@ function sdLineChart(el, metric, label) {
     })
     .on('pointerleave', () => { tip.hidden = true; dot.attr('opacity', 0); });
 }
-dash.draw('p-tvlChart', (el) => sdLineChart(el, 'TVL', 'TVL'));
+// Projects without TVL or fees can carry another series (e.g. "sUSD supply", "DUSD supply"); the cards take its name.
+function sdExtraMetric() {
+  const res = dash.data('pSeries');
+  if (res.status !== 'ok' || !res.data) return null;
+  const r = res.data.find((x) => x.metric !== 'TVL' && x.metric !== 'Fees');
+  return r ? r.metric : null;
+}
+function sdHas(metric) { const res = dash.data('pSeries'); return res.status === 'ok' && !!res.data && res.data.some((x) => x.metric === metric); }
+function sdCardText(el, title, sub) {
+  const card = el.closest('.sd-card');
+  if (!card) return;
+  card.querySelector('h2').textContent = title;
+  card.querySelector('.sd-sub').textContent = sub;
+}
+dash.draw('p-tvlChart', (el) => {
+  const extra = sdExtraMetric();
+  if (!sdHas('TVL') && extra) {
+    sdCardText(el, extra, 'Daily, USD, from DefiLlama stablecoins. Dashed lines mark the announcement and closing date');
+    return sdLineChart(el, extra, extra);
+  }
+  sdCardText(el, 'Total value locked', 'Daily, USD. Dashed lines mark the announcement and closing date');
+  sdLineChart(el, 'TVL', 'TVL');
+});
 
-dash.draw('p-feeChart', (el) => {
+function sdFeeBars(el) {
   const res = dash.data('pMonthlyFees');
   el.replaceChildren();
   if (res.status === 'loading') { el.classList.add('dash-skeleton'); return; }
   el.classList.remove('dash-skeleton');
-  if (res.status !== 'ok' || !res.data) { sdEmpty(el, 'The chart could not load.'); return; }
+  if (res.status !== 'ok' || !res.data) { sdEmpty(el, 'Chart failed to load'); return; }
   const data = res.data;
-  if (!data.length) { sdEmpty(el, 'No fee data has been added for this project.'); return; }
+  if (!data.length) { window.sdVoidChart(el, { title: 'No fee data', text: 'Not tracked on DefiLlama', kind: 'bar' }); return; }
   const W = el.clientWidth || 320, H = 220, m = { t: 12, r: 8, b: 22, l: 48 };
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
     .attr('aria-label', 'Monthly fees from ' + window.sdFmt(data[0].month) + ' to ' + window.sdFmt(data[data.length - 1].month) + ', highest ' + window.sdMoney(d3.max(data, (d) => d.fees)));
@@ -815,7 +1070,7 @@ dash.draw('p-feeChart', (el) => {
     .call(d3.axisBottom(x).tickValues(data.map((d) => d.month).filter((k) => k.endsWith('-01'))).tickSize(0).tickPadding(6).tickFormat((k) => k.slice(0, 4)));
   const tip = document.createElement('div'); tip.className = 'sd-tip'; tip.hidden = true; el.append(tip);
   svg.append('g').selectAll('rect').data(data).join('rect')
-    .attr('x', (d) => x(d.month)).attr('width', x.bandwidth()).attr('y', (d) => y(Math.max(0, d.fees))).attr('height', (d) => Math.abs(y(0) - y(d.fees))).attr('rx', 1)
+    .attr('x', (d) => x(d.month)).attr('width', x.bandwidth()).attr('y', (d) => y(Math.max(0, d.fees))).attr('height', (d) => Math.abs(y(0) - y(d.fees))).attr('rx', 3)
     .style('fill', dash.colors[0])
     .on('pointerenter pointermove', (ev, d) => {
       const [px, py] = d3.pointer(ev, el);
@@ -825,6 +1080,15 @@ dash.draw('p-feeChart', (el) => {
       tip.style.top = Math.max(0, py - 34) + 'px';
     })
     .on('pointerleave', () => { tip.hidden = true; });
+}
+dash.draw('p-feeChart', (el) => {
+  const extra = sdExtraMetric();
+  if (!sdHas('Fees') && sdHas('TVL') && extra) {
+    sdCardText(el, extra, 'Daily, USD, from DefiLlama stablecoins');
+    return sdLineChart(el, extra, extra);
+  }
+  sdCardText(el, 'Fees per month', 'Trading fees for apps, transaction fees for chains, monthly');
+  sdFeeBars(el);
 });
 
 dash.draw('p-events', (tb) => {
@@ -836,7 +1100,7 @@ dash.draw('p-events', (tb) => {
   if (!rows.length && row) {
     if (row.announced && /^20/.test(row.announced)) rows.push({ date: row.announced.slice(0, 10), event: 'Shutdown announced', link: row.link, derived: true });
   }
-  if (!rows.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 2; td.className = 'sd-empty'; td.textContent = e.status === 'loading' ? 'Loading…' : 'No dates added yet.'; return; }
+  if (!rows.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 2; td.className = 'sd-empty'; td.textContent = e.status === 'loading' ? 'Loading…' : 'No dates yet'; return; }
   rows.forEach((r) => {
     const tr = tb.insertRow();
     if (!r.derived) tr.dataset.key = encodeURIComponent(p) + ',' + encodeURIComponent(r.date);
@@ -853,7 +1117,7 @@ dash.draw('p-factRows', (tb) => {
   tb.replaceChildren();
   const p = window.sdProject();
   const rows = f.status === 'ok' ? f.data.filter((r) => r.project === p) : [];
-  if (!rows.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 2; td.className = 'sd-empty'; td.textContent = f.status === 'loading' ? 'Loading…' : 'None added yet.'; return; }
+  if (!rows.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 2; td.className = 'sd-empty'; td.textContent = f.status === 'loading' ? 'Loading…' : 'None yet'; return; }
   rows.forEach((r) => {
     const tr = tb.insertRow(); tr.dataset.key = encodeURIComponent(p) + ',' + encodeURIComponent(r.label);
     const l = tr.insertCell(); l.textContent = r.label;
@@ -873,7 +1137,7 @@ dash.draw('p-links', (el) => {
 dash.draw('p-withdrawNote', (el) => {
   const p = sdProfile();
   sdWhere(el);
-  el.textContent = p && p.withdrawNote ? p.withdrawNote : 'Withdrawal steps for this project have not been added yet. Check the announcement link for instructions.';
+  el.textContent = p && p.withdrawNote ? p.withdrawNote : 'No withdrawal steps yet. See the announcement';
 });
 dash.draw('p-steps', (el) => {
   const s = dash.data('steps');
@@ -907,7 +1171,7 @@ dash.draw('p-withdrawLink', (el) => {
 dash.draw('p-agentText', (el) => {
   const p = sdProfile();
   sdWhere(el);
-  el.textContent = p && p.agentPlaybook ? p.agentPlaybook : 'No agent playbook has been added for this project yet.';
+  el.textContent = p && p.agentPlaybook ? p.agentPlaybook : 'No agent playbook yet';
 });
 document.querySelectorAll('.sd-copy').forEach((btn) => {
   btn.addEventListener('click', async () => {
@@ -925,7 +1189,7 @@ window.addEventListener('beforeprint', () => { document.querySelectorAll('.sd-ag
 
 dash.draw('p-sourceNote', (el) => {
   const p = sdProfile();
-  el.textContent = p && p.metricsSource ? 'Metrics: ' + p.metricsSource + '. ' + (p.volumeNote || '') : p ? 'DefiLlama has no TVL or fee data for this project.' : 'Onchain metrics have not been added for this project yet.';
+  el.textContent = p && p.metricsSource ? 'Metrics: ' + p.metricsSource + '. ' + (p.volumeNote || '') : p ? 'No TVL or fee data on DefiLlama' : 'Onchain metrics not added yet';
 });
 // Uniswap swap card. Prices: live from the Uniswap API (via site/server.mjs) or onchain pool state when
 // window.sdUniLib is loaded (static site); otherwise the snapshot stored in swaps.json (Claude artifact).
@@ -1089,51 +1353,51 @@ const sdActions = {
     const tx = q.swapTransaction || (await sdPost('api/swap/tx', { quote: q.quote })).swap;
     sdCheckSwap(tx, st, row, spender);
     await sdSend(st, tx, 'Swap ' + st.amount + ' ' + row.symbol + ' for ' + row.quoteToken.symbol);
-    st.done = true; st.msg = 'Done. The ' + row.quoteToken.symbol + ' is in your wallet.';
+    st.done = true; st.msg = 'Done, the ' + row.quoteToken.symbol + ' is in your wallet';
     await sdActions.balance(st, row).catch(() => {});
   }
 };
 function sdEl(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function sdSwapForm(r) {
-  const wrap = sdEl('div', 'sd-swap-form');
+  const wrap = sdEl('div', 'sd-tok-form');
   if (!window.sdUniLib) {
-    wrap.append(sdEl('p', null, 'Swapping from your wallet works on the self-hosted site (node site/server.mjs with a Uniswap API key). This copy only shows prices.'));
+    wrap.append(sdEl('p', null, 'Wallet swaps work on the self-hosted site with a Uniswap API key. This copy only shows prices'));
     return wrap;
   }
   const key = r.chainId + ':' + r.address;
   const st = sdSwapState[key] || (sdSwapState[key] = { amount: '', account: null, balance: null, quote: null, txs: [], msg: '', err: '', busy: false });
   const act = (name) => () => sdRun(st, r, () => sdActions[name](st, r));
   if (!st.account) {
-    const b = sdEl('button', 'sd-btn sd-btn-main', 'Connect wallet to swap ' + r.symbol); b.type = 'button'; b.disabled = st.busy; b.addEventListener('click', act('connect'));
+    const b = sdEl('button', 'sd-btn primary', 'Connect wallet to swap ' + r.symbol); b.type = 'button'; b.disabled = st.busy; b.addEventListener('click', act('connect'));
     wrap.append(b);
   } else {
     const who = sdEl('p', null, 'Wallet ' + st.account.slice(0, 6) + '…' + st.account.slice(-4) + (st.balance != null ? ' · balance ' + sdFormatUnits(st.balance, r.decimals) + ' ' + r.symbol : ''));
     wrap.append(who);
-    const row = sdEl('div', 'sd-swap-row');
-    const inp = sdEl('input', 'sd-search'); inp.type = 'text'; inp.inputMode = 'decimal'; inp.placeholder = 'Amount of ' + r.symbol; inp.value = st.amount;
+    const row = sdEl('div', 'sd-tok-row');
+    const inp = sdEl('input', 'sd-input'); inp.type = 'text'; inp.inputMode = 'decimal'; inp.placeholder = 'Amount of ' + r.symbol; inp.value = st.amount;
     inp.setAttribute('aria-label', 'Amount of ' + r.symbol + ' to sell'); inp.disabled = st.busy;
-    inp.addEventListener('input', () => { st.amount = inp.value; st.done = false; const b = wrap.querySelector('.sd-btn-main'); if (b) b.textContent = 'Swap ' + (st.amount ? st.amount + ' ' : '') + r.symbol + ' for ' + r.quoteToken.symbol + ' on Uniswap'; });
+    inp.addEventListener('input', () => { st.amount = inp.value; st.done = false; const b = wrap.querySelector('.sd-btn.primary'); if (b) b.textContent = 'Swap ' + (st.amount ? st.amount + ' ' : '') + r.symbol + ' for ' + r.quoteToken.symbol; });
     const max = sdEl('button', 'sd-btn', 'Max'); max.type = 'button'; max.disabled = st.busy || !st.balance;
     max.addEventListener('click', () => { st.amount = sdFormatUnits(st.balance, r.decimals, r.decimals).replace(/,/g, ''); st.quote = null; dash.draw('p-swaps'); });
     const qb = sdEl('button', 'sd-btn', st.quote ? 'Refresh quote' : 'Get quote'); qb.type = 'button'; qb.disabled = st.busy; qb.addEventListener('click', act('quote'));
     row.append(inp, max, qb); wrap.append(row);
     if (st.quote && st.quotedAmount === st.amount) {
       const q = st.quote, d = r.quoteToken.decimals;
-      const parts = ['You get about ' + sdFormatUnits(q.amountOut, d, 4) + ' ' + r.quoteToken.symbol];
-      if (q.minimumOut) parts.push('at least ' + sdFormatUnits(q.minimumOut, d, 4) + ' after slippage' + (q.slippage != null ? ' (' + q.slippage + '%)' : ''));
-      if (q.priceImpact != null) parts.push('price impact ' + q.priceImpact + '%');
-      if (q.gasFeeUSD) parts.push('network fee about ' + window.sdFmtUsd(Number(q.gasFeeUSD)));
-      const qp = sdEl('p', 'sd-swap-quote', parts.join(', ') + '.');
+      const parts = ['You get ≈ ' + sdFormatUnits(q.amountOut, d, 4) + ' ' + r.quoteToken.symbol];
+      if (q.minimumOut) parts.push('at least ' + sdFormatUnits(q.minimumOut, d, 4) + ' with ' + (q.slippage != null ? q.slippage + '% ' : '') + 'slippage');
+      if (q.priceImpact != null) parts.push(q.priceImpact + '% price impact');
+      if (q.gasFeeUSD) parts.push('≈ ' + window.sdFmtUsd(Number(q.gasFeeUSD)) + ' network fee');
+      const qp = sdEl('p', 'sd-tok-quote', parts.join(' · '));
       wrap.append(qp);
-      if (Number(q.priceImpact) > 5) wrap.append(sdEl('p', 'sd-swap-warn', 'High price impact: you lose more than 5% to the pool. Try a smaller amount.'));
+      if (Number(q.priceImpact) > 5) wrap.append(sdEl('p', 'sd-tok-warn', 'Price impact over 5%, try a smaller amount'));
     }
-    const sb = sdEl('button', 'sd-btn sd-btn-main', 'Swap ' + (st.amount ? st.amount + ' ' : '') + r.symbol + ' for ' + r.quoteToken.symbol + ' on Uniswap'); sb.type = 'button'; sb.disabled = st.busy;
+    const sb = sdEl('button', 'sd-btn primary', 'Swap ' + (st.amount ? st.amount + ' ' : '') + r.symbol + ' for ' + r.quoteToken.symbol); sb.type = 'button'; sb.disabled = st.busy;
     sb.addEventListener('click', act('swap'));
     wrap.append(sb);
-    wrap.append(sdEl('p', null, 'Your wallet asks you to confirm each transaction: an approval for ' + r.symbol + ' if needed, then the swap.'));
+    wrap.append(sdEl('p', null, 'Your wallet confirms an approval for ' + r.symbol + ' if needed, then the swap'));
   }
-  if (st.msg) wrap.append(sdEl('p', 'sd-swap-status', st.msg));
-  if (st.err) wrap.append(sdEl('p', 'sd-swap-warn', st.err));
+  if (st.msg) wrap.append(sdEl('p', 'sd-tok-status', st.msg));
+  if (st.err) wrap.append(sdEl('p', 'sd-tok-err', st.err));
   st.txs.forEach((t) => {
     const p = sdEl('p', null, t.label + ': ');
     const base = SD_EXPLORER[r.chainId];
@@ -1152,27 +1416,28 @@ dash.draw('p-swaps', (el) => {
   if (s.status !== 'ok') return;
   const rows = s.data.filter((r) => r.project === window.sdProject());
   rows.forEach((r) => {
-    const box = document.createElement('div'); box.className = 'sd-swap';
+    const box = document.createElement('div'); box.className = 'sd-tok';
     const h = document.createElement('h3'); h.textContent = r.symbol + ' on ' + r.chainName; box.append(h);
     const live = sdLive[r.chainId + ':' + r.address];
     const q = live && live.state === 'ok' ? live.res : r.snapshot;
-    const price = document.createElement('div'); price.className = 'sd-swap-price';
-    price.textContent = q ? window.sdFmtUsd(q.priceUsd) + ' per ' + r.symbol : 'No Uniswap price';
+    const price = document.createElement('div'); price.className = 'sd-tok-price';
+    if (q) { price.textContent = window.sdFmtUsd(q.priceUsd); const per = document.createElement('small'); per.textContent = 'per ' + r.symbol; price.append(per); }
+    else price.textContent = 'No Uniswap price';
     box.append(price);
     const src = document.createElement('p');
     if (live && live.state === 'loading') src.textContent = 'Getting a live Uniswap price…';
-    else if (q) src.textContent = (live && live.state === 'ok' ? 'Live. ' : 'Snapshot from ' + window.sdFmt(String(q.at || '').slice(0, 10)) + '. ') + q.detail + '.';
-    else src.textContent = 'No Uniswap quote is available for this token right now.';
+    else if (q) src.textContent = (live && live.state === 'ok' ? 'Live' : 'Snapshot ' + window.sdFmt(String(q.at || '').slice(0, 10))) + ' · ' + q.detail;
+    else src.textContent = 'No Uniswap quote for this token right now';
     box.append(src);
     const liq = document.createElement('p');
     if (r.pool) {
-      liq.append('Main pool: Uniswap ' + r.pool.version + ' ' + r.symbol + '/' + r.pool.pair + ' ' + r.pool.feeTier + ', about ' + window.sdFmtUsd(r.pool.tvlUsd) + ' liquidity. ');
+      liq.append('Main pool: Uniswap ' + r.pool.version + ' ' + r.symbol + '/' + r.pool.pair + ' ' + r.pool.feeTier + ' · ' + window.sdFmtUsd(r.pool.tvlUsd) + ' liquidity · ');
       const u = window.sdSafeUrl(r.pool.url);
       if (u) { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Pool'; a.style.color = 'inherit'; liq.append(a); }
-      if (r.pool.tvlUsd < 50000) { const w = document.createElement('span'); w.className = 'sd-swap-warn'; w.textContent = ' Thin pool: large swaps will move the price.'; liq.append(w); }
+      if (r.pool.tvlUsd < 50000) { const w = document.createElement('span'); w.className = 'sd-pill warn'; w.textContent = 'Thin pool'; w.title = 'Large swaps will move the price'; liq.append(w); }
     } else {
-      liq.className = 'sd-swap-warn';
-      liq.textContent = (r.liquidityNote || 'No Uniswap pool with real liquidity was found.') + ' The Uniswap app may still find a route, but check the quote carefully.';
+      liq.className = 'sd-tok-warn';
+      liq.textContent = (r.liquidityNote || 'No Uniswap pool with real liquidity found.') + ' Check the quote carefully';
     }
     box.append(liq);
     const why = document.createElement('p'); why.textContent = r.why; box.append(why);

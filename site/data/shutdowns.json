@@ -9,7 +9,9 @@
   "closing": "2026-12-31 (withdraw)",
   "link": "https://x.com/DeFiTuna/status/2128573541272424675",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/defituna.png",
+  "reasonGroup": "Exploit or bad debt"
  },
  {
   "project": "The Standard Reserve",
@@ -21,7 +23,9 @@
   "closing": "~2026-12-09 (Charter refunds paid in ETH; confirm payout address first); protocol keeps running autonomously",
   "link": "https://x.com/standard_rsv/status/2128514488026775738",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/the-standard-reserve.png",
+  "reasonGroup": "Weak usage or revenue"
  },
  {
   "project": "Ferra Perp",
@@ -33,7 +37,9 @@
   "closing": "2026-12-07 (withdraw Perp Vault); spot continues",
   "link": "https://x.com/ferra_protocol/status/2127424176583749945",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/ferra-perp.png",
+  "reasonGroup": "Refocus or owner decision"
  },
  {
   "project": "Drake Exchange",
@@ -45,7 +51,9 @@
   "closing": "2026-12-04 (positions force-closed); 2026-12-31 (withdraw)",
   "link": "https://x.com/DrakeExchange/status/2126528750980379031",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/drake-exchange.png",
+  "reasonGroup": "Funding ran out"
  },
  {
   "project": "Bluefin Perps",
@@ -57,7 +65,9 @@
   "closing": "2026-12-04 21:00 UTC (perps closed); spot continues",
   "link": "https://x.com/bluefinapp/status/2125928029692002355",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/bluefin-perps.png",
+  "reasonGroup": "Refocus or owner decision"
  },
  {
   "project": "Babylon (BTC staking)",
@@ -69,7 +79,9 @@
   "closing": "proposed: end staking by year-end (not final)",
   "link": "https://forum.babylon.foundation/t/on-sunsetting-bitcoin-staking/790",
   "linkKind": "Official site",
-  "linkNote": "co-founder, forum"
+  "linkNote": "co-founder, forum",
+  "logo": "logos/babylon-btc-staking.png",
+  "reasonGroup": "Refocus or owner decision"
  },
  {
   "project": "Echo Protocol",
@@ -81,7 +93,9 @@
   "closing": "2026-11-19 (withdraw)",
   "link": "https://x.com/EchoProtocol_/status/2112182551792242811",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/echo-protocol.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "StandX",
@@ -93,7 +107,9 @@
   "closing": "2026-12-31 (DUSD airdrop claim closes); 2027-01-15 (positions force-closed); 2027-01-31 (withdraw)",
   "link": "https://x.com/StandX_Official/status/2110613283967230232",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/standx.png",
+  "reasonGroup": "Weak usage or revenue"
  },
  {
   "project": "Blur",
@@ -105,7 +121,9 @@
   "closing": "2026-11-12 (website off)",
   "link": "https://x.com/blur_io/status/2109735810857861203",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/blur.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Abstract",
@@ -117,7 +135,9 @@
   "closing": "2026-12-15 (chain off)",
   "link": "https://x.com/AbstractChain/status/2107554632675340420",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/abstract.png",
+  "reasonGroup": "Weak usage or revenue"
  },
  {
   "project": "Artizen",
@@ -129,7 +149,9 @@
   "closing": "payout-only portal; no deadline",
   "link": "https://artizen.fund/",
   "linkKind": "Official site",
-  "linkNote": "site notice"
+  "linkNote": "site notice",
+  "logo": "logos/artizen.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Blast",
@@ -141,7 +163,9 @@
   "closing": "2026-10-26 (withdraw via UI); 2026-11-04 (chain off)",
   "link": "https://x.com/blast/status/2106032805280891073",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/blast.png",
+  "reasonGroup": "Weak usage or revenue"
  },
  {
   "project": "Porsche 911 NFT",
@@ -153,7 +177,9 @@
   "closing": "NFTs stay on-chain; Discord read-only",
   "link": "https://x.com/eth_porsche/status/2105692323694686342",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/porsche-911-nft.png",
+  "reasonGroup": "Refocus or owner decision"
  },
  {
   "project": "Neon EVM",
@@ -165,7 +191,9 @@
   "closing": "2026-10-01 (development/support ended); 2026-12-31 (shutdown; migrate before)",
   "link": "https://www.neonevm.org/",
   "linkKind": "Official site",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/neon-evm.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Abracadabra",
@@ -177,7 +205,9 @@
   "closing": "2026-12-15 (LayerZero V1 deadline for Stargate cauldrons); claim ETH on the unwind site",
   "link": "https://snapshot.box/#/s:abracadabrabymerlinthemagician.eth/proposal/0x75596fc0bf2d86573de1754f4c8cf1228a4795ffa48ce47013cedb1daf2ae23e",
   "linkKind": "Official site",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/abracadabra.png",
+  "reasonGroup": "Exploit or bad debt"
  },
  {
   "project": "AlphaFi",
@@ -189,7 +219,9 @@
   "closing": "withdrawals open until the last user leaves",
   "link": "https://x.com/AlphaFiSUI/status/2103622950935281787",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/alphafi.png",
+  "reasonGroup": "Exploit or bad debt"
  },
  {
   "project": "ZetaChain L1",
@@ -201,7 +233,9 @@
   "closing": "2026-12-09 (L1 halts; claim on Solana via ZetaChain Hub)",
   "link": "https://x.com/ZetaChain/status/2102051386858828263",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/zetachain-l1.png",
+  "reasonGroup": "Moving to another chain"
  },
  {
   "project": "Universal Protocol",
@@ -213,7 +247,9 @@
   "closing": "2026-11-17 (then redemption-only)",
   "link": "https://www.universal.xyz/winddown",
   "linkKind": "Official site",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/universal-protocol.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Linera",
@@ -225,7 +261,9 @@
   "closing": "2026-09-25 (support ends; apps off)",
   "link": "https://linera.io/",
   "linkKind": "Official site",
-  "linkNote": "site notice"
+  "linkNote": "site notice",
+  "logo": "logos/linera.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Across Protocol",
@@ -237,7 +275,9 @@
   "closing": "2027-01-08 (equity application & USDC buyout requests close; ACX deprecated)",
   "link": "https://x.com/AcrossProtocol/status/2100662824460849498",
   "linkKind": "X post",
-  "linkNote": "ACX token sunset; bridge continues under Across, Inc."
+  "linkNote": "ACX token sunset; bridge continues under Across, Inc.",
+  "logo": "logos/across-protocol.png",
+  "reasonGroup": "Legal or corporate"
  },
  {
   "project": "OneSwap",
@@ -249,7 +289,9 @@
   "closing": "2026-09-29 (service off)",
   "link": "https://x.com/coinexcom/status/2099680522758721756",
   "linkKind": "X post",
-  "linkNote": "via CoinEx"
+  "linkNote": "via CoinEx",
+  "logo": "logos/oneswap.png",
+  "reasonGroup": "Refocus or owner decision"
  },
  {
   "project": "CoinEx Smart Chain",
@@ -261,7 +303,9 @@
   "closing": "2026-09-29 (chain off)",
   "link": "https://x.com/coinexcom/status/2099680522758721756",
   "linkKind": "X post",
-  "linkNote": "via CoinEx"
+  "linkNote": "via CoinEx",
+  "logo": "logos/coinex-smart-chain.png",
+  "reasonGroup": "Refocus or owner decision"
  },
  {
   "project": "Balancer (protocol/DAO)",
@@ -273,7 +317,9 @@
   "closing": "2026-10-30 (pools withdraw-only); 2026-11-30 (V3 vault paused)",
   "link": "https://x.com/Balancer/status/2099581376744001556",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/balancer-protocol-dao.png",
+  "reasonGroup": "Exploit or bad debt"
  },
  {
   "project": "Harmony",
@@ -285,7 +331,9 @@
   "closing": "validators off from 2026-09-10; ONE migrating to Ethereum",
   "link": "https://x.com/harmonyprotocol/status/2096604684450775296",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/harmony.png",
+  "reasonGroup": "Moving to another chain"
  },
  {
   "project": "Router Protocol",
@@ -297,7 +345,9 @@
   "closing": "2026-09-30 (service off)",
   "link": "https://x.com/routerprotocol/status/2096014360573550783",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/router-protocol.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Silicon Network",
@@ -309,7 +359,8 @@
   "closing": "2026-12-31 03:00 UTC (withdrawals end)",
   "link": "https://docs.silicon.network/important-service-termination",
   "linkKind": "Official site",
-  "linkNote": ""
+  "linkNote": "",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Full Sail",
@@ -321,7 +372,9 @@
   "closing": "vault withdrawals open since 2026-09-11, no cutoff",
   "link": "https://x.com/FullSailFi/status/2094895966407008258",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/full-sail.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Lisk Chain",
@@ -333,7 +386,9 @@
   "closing": "2026-10-31 planned, ~2026-11-02 actual (chain off); LSK continues on Ethereum",
   "link": "https://x.com/Lisk/status/2092243066174275807",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/lisk-chain.png",
+  "reasonGroup": "Refocus or owner decision"
  },
  {
   "project": "Solana Identity",
@@ -345,7 +400,9 @@
   "closing": "2026-09-30 (services off); data deleted by year-end",
   "link": "https://x.com/solanaidentity/status/2090060170378301484",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/solana-identity.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Printr",
@@ -357,7 +414,9 @@
   "closing": "2026-08-31 (ceased); airdrop cancelled",
   "link": "https://x.com/printr/status/2089378985507746006",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/printr.png",
+  "reasonGroup": "Weak usage or revenue"
  },
  {
   "project": "Paystream",
@@ -369,7 +428,9 @@
   "closing": "app offline; PAYS redeemable for USDC on MetaDAO for 3 years",
   "link": "https://x.com/Paystreamlabs/status/2088486027304550883",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/paystream.png",
+  "reasonGroup": "Funding ran out"
  },
  {
   "project": "Trepa",
@@ -381,7 +442,9 @@
   "closing": "2026-08-12 (last round); 2026-08-13 (rewards sent)",
   "link": "https://x.com/trepa_io",
   "linkKind": "X profile",
-  "linkNote": "pinned post"
+  "linkNote": "pinned post",
+  "logo": "logos/trepa.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Fireplace",
@@ -393,7 +456,9 @@
   "closing": "2026-09-30 (withdraw / site closes)",
   "link": "https://x.com/fireplacegg/status/2086770360930734102",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/fireplace.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Flash Trade",
@@ -405,7 +470,9 @@
   "closing": "2026-08-31 (close-only); orderly wind-down",
   "link": "https://www.flash.trade/USDC-SOL",
   "linkKind": "Official site",
-  "linkNote": "site notice"
+  "linkNote": "site notice",
+  "logo": "logos/flash-trade.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Step App",
@@ -417,7 +484,9 @@
   "closing": "2026-08-21",
   "link": "https://x.com/StepApp_/status/2085038602828783837",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/step-app.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Proof of Play",
@@ -429,7 +498,9 @@
   "closing": "company ceased operations; Apex & Boss chains already shut down in 2025",
   "link": "https://x.com/ProofOfPlay/status/2084699843868733615",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/proof-of-play.png",
+  "reasonGroup": "Weak usage or revenue"
  },
  {
   "project": "POAP",
@@ -441,7 +512,9 @@
   "closing": "maintenance mode since 2026-03-16; no shutdown date",
   "link": "https://x.com/izonline/status/2084273977938080092",
   "linkKind": "X post",
-  "linkNote": "founder"
+  "linkNote": "founder",
+  "logo": "logos/poap.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "DeFi Kingdoms (DFK Chain)",
@@ -453,7 +526,9 @@
   "closing": "2026-08-28 (DFK Chain off; game moves to C-Chain)",
   "link": "https://game.defikingdoms.com/",
   "linkKind": "Official site",
-  "linkNote": "site notice"
+  "linkNote": "site notice",
+  "logo": "logos/defi-kingdoms-dfk-chain.png",
+  "reasonGroup": "Moving to another chain"
  },
  {
   "project": "Dango",
@@ -465,7 +540,9 @@
   "closing": "2026-07-29 (trading halt); 2026-08-13",
   "link": "https://x.com/dango/status/2080707796144705625",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/dango.png",
+  "reasonGroup": "Weak usage or revenue"
  },
  {
   "project": "Forma",
@@ -477,7 +554,9 @@
   "closing": "~2026-11-05 (mainnet halted); NFTs moved to Ethereum",
   "link": "https://x.com/Formachain/status/2081046187570798955",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/forma.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Odos Protocol",
@@ -489,7 +568,9 @@
   "closing": "2026-07-30",
   "link": "https://x.com/odosprotocol/status/2080337624922018014",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/odos-protocol.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Shimmer",
@@ -501,7 +582,9 @@
   "closing": "2026-09-30 (L1 + ShimmerEVM stop)",
   "link": "https://blog.shimmer.network/shimmer-is-sunsetting/",
   "linkKind": "Official site",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/shimmer.png",
+  "reasonGroup": "Refocus or owner decision"
  },
  {
   "project": "Movement Labs",
@@ -513,7 +596,9 @@
   "closing": "MVMT Labs Chapter 11 2026-07-15; chain still running",
   "link": "https://x.com/wublockchain/status/2079641014067925232",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/movement-labs.png",
+  "reasonGroup": "Legal or corporate"
  },
  {
   "project": "Summer.fi",
@@ -523,9 +608,11 @@
   "announced": "2026-07-15",
   "announcedNote": "",
   "closing": "2026-08-31 (app off)",
-  "link": "https://blog.summer.fi/sunsetting-summer-fi-and-the-labs-company/",
+  "link": "http://web.archive.org/web/20260919234946/https://blog.summer.fi/sunsetting-summer-fi-and-the-labs-company/",
   "linkKind": "Official site",
-  "linkNote": ""
+  "linkNote": "archived copy; blog.summer.fi no longer loads",
+  "logo": "logos/summer-fi.png",
+  "reasonGroup": "Exploit or bad debt"
  },
  {
   "project": "Secret Network L1",
@@ -537,7 +624,9 @@
   "closing": "2026-09-01",
   "link": "https://x.com/SecretNetwork/status/2074562429523304728",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/secret-network-l1.png",
+  "reasonGroup": "Moving to another chain"
  },
  {
   "project": "YGG Play",
@@ -549,19 +638,23 @@
   "closing": "2026-07-09 (quests end); 2026-07-31 (unstake & claim; site off)",
   "link": "https://x.com/YieldGuild/status/2074151143966478430",
   "linkKind": "X post",
-  "linkNote": "via Yield Guild Games"
+  "linkNote": "via Yield Guild Games",
+  "logo": "logos/ygg-play.png",
+  "reasonGroup": "Refocus or owner decision"
  },
  {
   "project": "Loopring DEX",
   "category": "zkRollup DEX",
   "group": "Chains",
   "chain": "Ethereum",
-  "announced": "2026-07-03",
-  "announcedNote": "",
+  "announced": "2026-06-28",
+  "announcedNote": "first announced on X Jun 28 (post no longer on the profile); link is the Jul 3 asset-return plan",
   "closing": "2026-06-28 (DEX & AMM off); 2026-08-15 (smart-wallet claims)",
   "link": "https://x.com/loopringorg/status/2072987477405835340",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/loopring-dex.png",
+  "reasonGroup": "Weak usage or revenue"
  },
  {
   "project": "Exchange Art",
@@ -573,7 +666,9 @@
   "closing": "2026-08-01",
   "link": "https://x.com/exchgART",
   "linkKind": "X profile",
-  "linkNote": "pinned post"
+  "linkNote": "pinned post",
+  "logo": "logos/exchange-art.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Moonbeam",
@@ -585,7 +680,9 @@
   "closing": "2026-07-31 (GLMR migration deadline)",
   "link": "https://x.com/MoonbeamNetwork/status/2073046469741781197",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/moonbeam.png",
+  "reasonGroup": "Moving to another chain"
  },
  {
   "project": "Polygon zkEVM",
@@ -597,7 +694,9 @@
   "closing": "2026-07-03 (sequencer off); 2027-12-31 (L1 claims close)",
   "link": "https://forum.polygon.technology/t/polygon-zkevm-mainnet-beta-sunset-claim-your-funds/21856",
   "linkKind": "Official site",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/polygon-zkevm.png",
+  "reasonGroup": "Refocus or owner decision"
  },
  {
   "project": "Sophon Chain",
@@ -609,7 +708,9 @@
   "closing": "2026-11-25 (withdraw); 2026-11-30 (mainnet off)",
   "link": "https://x.com/sophon/status/2070192257295335800",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/sophon-chain.png",
+  "reasonGroup": "Weak usage or revenue"
  },
  {
   "project": "Oxium",
@@ -621,7 +722,9 @@
   "closing": "2026-08-01",
   "link": "https://x.com/oxiumxyz",
   "linkKind": "X profile",
-  "linkNote": "pinned post"
+  "linkNote": "pinned post",
+  "logo": "logos/oxium.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Ionic",
@@ -633,7 +736,9 @@
   "closing": "2026-06-18",
   "link": "https://x.com/ionicmoney/status/2067518110635016213",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/ionic.png",
+  "reasonGroup": "Exploit or bad debt"
  },
  {
   "project": "Soundness",
@@ -645,19 +750,23 @@
   "closing": "services offline; no token or user funds",
   "link": "https://x.com/soundnesslabs/status/2067492901886796006",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/soundness.png",
+  "reasonGroup": "Weak usage or revenue"
  },
  {
   "project": "Swellchain",
   "category": "L2",
   "group": "Chains",
   "chain": "Ethereum",
-  "announced": "2026-06-17",
+  "announced": "2026-06-16",
   "announcedNote": "",
-  "closing": "2026-06-15 (withdraw); 2026-06-30 (chain off)",
+  "closing": "2026-06-23 (bridge out; anything left is unrecoverable)",
   "link": "https://x.com/swellnetworkio/status/2067031459731570952",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/swellchain.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Powerloom",
@@ -669,7 +778,9 @@
   "closing": "2026-07-21 (chain off)",
   "link": "https://x.com/powerloom/status/2066566700842221818",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/powerloom.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Satori",
@@ -681,7 +792,9 @@
   "closing": "2026-07-16",
   "link": "https://x.com/satorifinance/status/2066909927973740797",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/satori.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Ventuals",
@@ -693,7 +806,9 @@
   "closing": "2026-06-18",
   "link": "https://x.com/ventuals/status/2066517389169025294",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/ventuals.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Fishing Frenzy",
@@ -705,7 +820,9 @@
   "closing": "2026-06-25",
   "link": "https://x.com/fishingfrenzyco/status/2066376668357566509",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/fishing-frenzy.png",
+  "reasonGroup": "Weak usage or revenue"
  },
  {
   "project": "OpenRank (Karma3 Labs)",
@@ -717,7 +834,9 @@
   "closing": "sites offline; no user funds",
   "link": "https://x.com/SahilDewan/status/2066587393529098534",
   "linkKind": "X post",
-  "linkNote": "Founder post"
+  "linkNote": "Founder post",
+  "logo": "logos/openrank-karma3-labs.png",
+  "reasonGroup": "Weak usage or revenue"
  },
  {
   "project": "Synthetix sUSD",
@@ -729,7 +848,9 @@
   "closing": "2027-06-26 (vested SNX claim opens; claim within 6 months)",
   "link": "https://x.com/synthetix/status/2065431514335379680",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/synthetix-susd.png",
+  "reasonGroup": "Refocus or owner decision"
  },
  {
   "project": "Pudgy Party",
@@ -738,10 +859,12 @@
   "chain": "",
   "announced": "2026-06-12",
   "announcedNote": "",
-  "closing": "immediate (game removed); 2026-12-31 (claim skins in Pudgy World; unofficial source)",
+  "closing": "immediate (game removed)",
   "link": "https://x.com/playpudgyparty/status/2065555998031384917",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/pudgy-party.png",
+  "reasonGroup": "Refocus or owner decision"
  },
  {
   "project": "Goldfinch (Prime)",
@@ -753,7 +876,9 @@
   "closing": "GIP-87 passed 2026-06-23: maintenance mode; Prime wound down",
   "link": "https://gov.goldfinch.finance/t/gip-87-maintenance-mode-of-goldfinch-operations-and-wind-down-goldfinch-prime/2202",
   "linkKind": "Official site",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/goldfinch-prime.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Botanix",
@@ -765,7 +890,9 @@
   "closing": "2026-08-01",
   "link": "https://x.com/botanix/status/2064420116578590941",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/botanix.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Hyli",
@@ -777,7 +904,9 @@
   "closing": "mainnet never launched; sites offline",
   "link": "https://x.com/hyli_org/status/2064678967035224555",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/hyli.png",
+  "reasonGroup": "Weak usage or revenue"
  },
  {
   "project": "Dogechain",
@@ -789,7 +918,9 @@
   "closing": "2026-08-08",
   "link": "https://x.com/DogechainFamily/status/2063978930462175735",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/dogechain.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "NFTfi",
@@ -801,7 +932,9 @@
   "closing": "2026-08-31",
   "link": "https://x.com/NFTfi/status/2061804810752409998",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/nftfi.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "TapTools",
@@ -813,7 +946,9 @@
   "closing": "site offline; Sep 2026 relaunch sale cancelled and refunded",
   "link": "https://x.com/TapTools/status/2061878260410241209",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/taptools.png",
+  "reasonGroup": "Funding ran out"
  },
  {
   "project": "Pingu Exchange",
@@ -825,7 +960,9 @@
   "closing": "2026-07-31",
   "link": "https://x.com/pinguexchange",
   "linkKind": "X profile",
-  "linkNote": "pinned post"
+  "linkNote": "pinned post",
+  "logo": "logos/pingu-exchange.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Radiant Capital",
@@ -837,7 +974,9 @@
   "closing": "2026-12-31 (website off; contracts stay usable)",
   "link": "https://x.com/rdntcapital/status/2061457987441447041",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/radiant-capital.png",
+  "reasonGroup": "Exploit or bad debt"
  },
  {
   "project": "Rova",
@@ -849,7 +988,8 @@
   "closing": "site offline; nothing to withdraw",
   "link": "https://x.com/spenserhuang/status/2061588924875813321",
   "linkKind": "X post",
-  "linkNote": "Co-founder post"
+  "linkNote": "Co-founder post",
+  "reasonGroup": "Weak usage or revenue"
  },
  {
   "project": "TON Bridge",
@@ -861,7 +1001,9 @@
   "closing": "2026-09-01 (legacy bridge off; single source)",
   "link": "https://t.me/tonstatus/215",
   "linkKind": "Official site",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/ton-bridge.png",
+  "reasonGroup": "Refocus or owner decision"
  },
  {
   "project": "Zero Network",
@@ -873,7 +1015,9 @@
   "closing": "2026-07-31 (bridge out)",
   "link": "https://x.com/zerodotnetwork/status/2057529610628128917",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/zero-network.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Everclear",
@@ -885,7 +1029,9 @@
   "closing": "2026-09-30 (claim final USDC distribution)",
   "link": "https://x.com/everclearorg/status/2057488000003477886",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/everclear.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Syndicate Labs",
@@ -897,7 +1043,9 @@
   "closing": "2026-05-10 (Commons Chain off; users repaid on Base); 2026-09-28 (DUNA dissolution vote)",
   "link": "https://x.com/syndicateio/status/2057291537860706672",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/syndicate-labs.png",
+  "reasonGroup": "Weak usage or revenue"
  },
  {
   "project": "Fantasytop",
@@ -909,7 +1057,9 @@
   "closing": "2026-06-18 (final competition); ~2026-06-25 (site off)",
   "link": "https://x.com/fantasy_top_/status/2057120720799383935",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/fantasytop.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Champions Tactics",
@@ -921,7 +1071,8 @@
   "closing": "2026-05-27",
   "link": "https://championstactics.ubisoft.com/faq",
   "linkKind": "Official site",
-  "linkNote": "Ubisoft FAQ"
+  "linkNote": "Ubisoft FAQ",
+  "reasonGroup": "Refocus or owner decision"
  },
  {
   "project": "Ranger Finance",
@@ -933,7 +1084,9 @@
   "closing": "app offline; Earn vaults still withdrawable via Voltr",
   "link": "https://x.com/Baerrett/status/2055015245538832540",
   "linkKind": "X post",
-  "linkNote": "Co-founder post"
+  "linkNote": "Co-founder post",
+  "logo": "logos/ranger-finance.png",
+  "reasonGroup": "Funding ran out"
  },
  {
   "project": "Legend",
@@ -945,7 +1098,8 @@
   "closing": "2026-07-12",
   "link": "https://x.com/jaysonhobby/status/2054253835003347306",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Stream Finance",
@@ -957,7 +1111,9 @@
   "closing": "withdrawals suspended since ~2025-11-04 (insolvency)",
   "link": "https://x.com/StreamDefi/status/2053826155505992169",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/stream-finance.png",
+  "reasonGroup": "Exploit or bad debt"
  },
  {
   "project": "Phi",
@@ -969,7 +1125,9 @@
   "closing": "2026-05-25",
   "link": "https://x.com/phi_xyz/status/2051182324080083227",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/phi.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Carrot",
@@ -981,7 +1139,9 @@
   "closing": "2026-05-14 (withdraw)",
   "link": "https://x.com/deficarrot/status/2049907092664762624",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/carrot.png",
+  "reasonGroup": "Exploit or bad debt"
  },
  {
   "project": "Tapp Exchange",
@@ -993,7 +1153,9 @@
   "closing": "2026-05-31",
   "link": "https://x.com/TappExchange/status/2050138465288012148",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/tapp-exchange.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Over Protocol",
@@ -1005,7 +1167,9 @@
   "closing": "immediate (2026-04-28): wallet, nodes, RPC, explorer off",
   "link": "https://x.com/overprotocol/status/2049096903493840913",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/over-protocol.png",
+  "reasonGroup": "Funding ran out"
  },
  {
   "project": "Foundation",
@@ -1017,7 +1181,9 @@
   "closing": "2026-04-28 (offline); IPFS gateway until 2027-04-27",
   "link": "https://x.com/foundation/status/2048915859444555950",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/foundation.png",
+  "reasonGroup": "Legal or corporate"
  },
  {
   "project": "Wildcard",
@@ -1029,7 +1195,9 @@
   "closing": "2026-05-07 (Thousands Network off)",
   "link": "",
   "linkKind": "none",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/wildcard.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Luckio",
@@ -1041,7 +1209,9 @@
   "closing": "site and withdrawal tool offline; no official refund",
   "link": "https://x.com/luckio/status/2047642254681231545",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/luckio.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "JPG Store",
@@ -1053,7 +1223,9 @@
   "closing": "2026-04-23 (no new listings); 2026-05-23 (site off)",
   "link": "https://x.com/jpgstoreNFT/status/2047385712274645010",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/jpg-store.png",
+  "reasonGroup": "Weak usage or revenue"
  },
  {
   "project": "Comet",
@@ -1065,7 +1237,8 @@
   "closing": "2026-05-23 (site off)",
   "link": "https://x.com/jpgstoreNFT/status/2047385712274645010",
   "linkKind": "X post",
-  "linkNote": "via JPG Store"
+  "linkNote": "via JPG Store",
+  "reasonGroup": "Weak usage or revenue"
  },
  {
   "project": "Mint Blockchain",
@@ -1077,7 +1250,9 @@
   "closing": "2026-04-17 (chain off); 2026-10-20 (withdraw to Ethereum)",
   "link": "https://x.com/mint_blockchain/status/2044980026819617147",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/mint-blockchain.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Pixel Heroes Adventure",
@@ -1089,7 +1264,8 @@
   "closing": "server off & refunds \"to be announced\"",
   "link": "",
   "linkKind": "none",
-  "linkNote": ""
+  "linkNote": "",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "XOCIETY",
@@ -1101,7 +1277,9 @@
   "closing": "\"live service pause\"; no date",
   "link": "https://x.com/xocietyofficial/status/2044699481690849653",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/xociety.png",
+  "reasonGroup": "Weak usage or revenue"
  },
  {
   "project": "Opulous",
@@ -1113,7 +1291,9 @@
   "closing": "2026-04-30",
   "link": "https://x.com/opulousapp/status/2044409892237107327",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/opulous.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Lattice",
@@ -1125,7 +1305,9 @@
   "closing": "2026-05-15 (Redstone chain off)",
   "link": "https://x.com/latticexyz/status/2044103611072835744",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/lattice.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Redstone Network",
@@ -1137,7 +1319,9 @@
   "closing": "2026-05-15 23:59 UTC (chain off / withdraw)",
   "link": "https://x.com/latticexyz/status/2044103611072835744",
   "linkKind": "X post",
-  "linkNote": "via Lattice"
+  "linkNote": "via Lattice",
+  "logo": "logos/redstone-network.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Megaphone",
@@ -1149,7 +1333,9 @@
   "closing": "company no longer operating; nothing to withdraw",
   "link": "https://x.com/megaphone_hq/status/2043224242054217793",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/megaphone.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Aura Finance",
@@ -1158,10 +1344,12 @@
   "chain": "Ethereum",
   "announced": "2026-04-09",
   "announcedNote": "proposal",
-  "closing": "2026-05-13 (pools withdraw-only); 2027-05-10 (rAURA claim)",
+  "closing": "2026-05-13 (pools withdraw-only); ~2027-05-10 (rAURA claim, expected)",
   "link": "https://x.com/AuraFinance/status/2054904140954849648",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/aura-finance.png",
+  "reasonGroup": "Weak usage or revenue"
  },
  {
   "project": "Seamless Protocol",
@@ -1173,19 +1361,23 @@
   "closing": "2026-07-01 (UI offline)",
   "link": "https://x.com/seamlessfi/status/2041572728239747558",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/seamless-protocol.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Rootstock Token Bridge",
   "category": "Bridge",
   "group": "Bridges",
   "chain": "",
-  "announced": "2026-04-07",
+  "announced": "2026-03-11",
   "announcedNote": "",
   "closing": "2026-03-31 (bridging stops); full shutdown mid/late Apr 2026",
-  "link": "https://x.com/rootstock_io/status/2041450828565778814",
-  "linkKind": "X post",
-  "linkNote": ""
+  "link": "https://rootstock.io/blog/token-bridge-sunset-how-to-move-your-assets-and-bridge-to-rootstock-via-stargate/",
+  "linkKind": "Official site",
+  "linkNote": "",
+  "logo": "logos/rootstock-token-bridge.png",
+  "reasonGroup": "Refocus or owner decision"
  },
  {
   "project": "Intergaze",
@@ -1197,7 +1389,9 @@
   "closing": "~2026-04-17 (bridge closed); 2026-05-01 (register wallet for NFT migration)",
   "link": "https://x.com/intergaze_xyz/status/2039881751170818227",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/intergaze.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Dmail",
@@ -1209,7 +1403,9 @@
   "closing": "2026-05-15 (export emails; nodes off)",
   "link": "https://x.com/dmailofficial/status/2039749505902694636",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/dmail.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Hashport",
@@ -1219,21 +1415,11 @@
   "announced": "2026-04-02",
   "announcedNote": "",
   "closing": "2026-05-31",
-  "link": "https://x.com/HashportNetwork/status/2039717605553139868",
-  "linkKind": "X post",
-  "linkNote": ""
- },
- {
-  "project": "Pixiland",
-  "category": "Web3 Gaming",
-  "group": "Gaming",
-  "chain": "",
-  "announced": "2026-04",
-  "announcedNote": "",
-  "closing": "2026-03-01 (withdraw balance & NFTs); Web2 game continues",
-  "link": "https://x.com/pixilandsocial/status/2011772403924517133",
-  "linkKind": "X post",
-  "linkNote": ""
+  "link": "https://hashport-network.medium.com/the-final-chapter-hashport-to-wind-down-operations-on-may-31-2026-12-00-utc-c2e0aa335c46",
+  "linkKind": "Official site",
+  "linkNote": "",
+  "logo": "logos/hashport.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Mercado Coin",
@@ -1245,7 +1431,9 @@
   "closing": "2026-04-17 (last day to sell/spend; rest converted to BRL)",
   "link": "",
   "linkKind": "none",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/mercado-coin.png",
+  "reasonGroup": "Refocus or owner decision"
  },
  {
   "project": "UX Chain (formerly Umee)",
@@ -1257,7 +1445,9 @@
   "closing": "2026-04-30 (liquidations start); 2026-05-15 (fully wound down)",
   "link": "https://x.com/ux_xyz",
   "linkKind": "X profile",
-  "linkNote": "pinned post"
+  "linkNote": "pinned post",
+  "logo": "logos/ux-chain-formerly-umee.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "MilkyWay",
@@ -1269,7 +1459,9 @@
   "closing": "2026-03-26 (L1 chain off)",
   "link": "https://x.com/milky_way_zone/status/2037020332775923746",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/milkyway.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Balancer Labs (company)",
@@ -1278,10 +1470,12 @@
   "chain": "Ethereum + multichain",
   "announced": "2026-03-23",
   "announcedNote": "",
-  "closing": "2026-11-30 (balancer.fi app off; withdraw via legacy.balancer.fi); ~2027-05-31 (BAL redemption opens, end of May); ~2027-11-30 (redemption closes)",
+  "closing": "2026-10-30 (pools withdrawal-only); 2026-11-30 (partner v3 pools paused; withdraw via legacy.balancer.fi); ~2027-05-31 (BAL redemption opens, end of May); ~2027-11-30 (redemption closes)",
   "link": "https://forum.balancer.fi/t/on-the-future-of-balancer-shutting-down-balancer-labs-supporting-the-path-forward/7002",
   "linkKind": "Official site",
-  "linkNote": "founder"
+  "linkNote": "founder",
+  "logo": "logos/balancer-labs-company.png",
+  "reasonGroup": "Exploit or bad debt"
  },
  {
   "project": "Tally",
@@ -1293,11 +1487,13 @@
   "closing": "2026-03-31 (taken over by ScopeLift; now Cactus)",
   "link": "https://x.com/tallyxyz/status/2033917127304814802",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/tally.png",
+  "reasonGroup": "Funding ran out"
  },
  {
   "project": "Genome Protocol",
-  "category": "",
+  "category": "InfoFi",
   "group": "Infra & apps",
   "chain": "Solana",
   "announced": "2026-03-10",
@@ -1305,7 +1501,9 @@
   "closing": "site offline; nothing to withdraw",
   "link": "",
   "linkKind": "none",
-  "linkNote": "Shutdown post was deleted"
+  "linkNote": "Shutdown post was deleted",
+  "logo": "logos/genome-protocol.png",
+  "reasonGroup": "Weak usage or revenue"
  },
  {
   "project": "DataHaven",
@@ -1317,7 +1515,9 @@
   "closing": "immediate (2026-03-04)",
   "link": "https://x.com/DataHaven_xyz",
   "linkKind": "X profile",
-  "linkNote": "profile"
+  "linkNote": "profile",
+  "logo": "logos/datahaven.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Angle Protocol",
@@ -1329,7 +1529,9 @@
   "closing": "2027-03-01 (redemptions end)",
   "link": "https://x.com/angleprotocol/status/2029161525580112263",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/angle-protocol.png",
+  "reasonGroup": "Weak usage or revenue"
  },
  {
   "project": "Genso Online",
@@ -1341,7 +1543,9 @@
   "closing": "2026-04-30 (servers off); later changed to a temporary suspension and handover to a new operator",
   "link": "https://genso.game/en/news/detail/?seq=526c50646445324f2b73776279303643576e372f48513d3d",
   "linkKind": "Official site",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/genso-online.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Colony",
@@ -1353,7 +1557,9 @@
   "closing": "2026-03-31 (end of Q1, front-end off)",
   "link": "",
   "linkKind": "none",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/colony.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Magic Eden EVM",
@@ -1365,7 +1571,9 @@
   "closing": "2026-03-09 (EVM & BTC marketplaces off); 2026-03-27 (BTC API off)",
   "link": "https://x.com/MagicEden/status/2027440753006301398",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/magic-eden-evm.png",
+  "reasonGroup": "Refocus or owner decision"
  },
  {
   "project": "Step Finance",
@@ -1377,7 +1585,9 @@
   "closing": "immediate (2026-02-24)",
   "link": "https://x.com/stepfinance_/status/2025986934112145849",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/step-finance.png",
+  "reasonGroup": "Exploit or bad debt"
  },
  {
   "project": "Remora Markets",
@@ -1389,7 +1599,9 @@
   "closing": "immediate (2026-02-24); rToken redemptions from ~2026-03-02",
   "link": "https://x.com/remoramarkets/status/2025986960938995937",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/remora-markets.png",
+  "reasonGroup": "Exploit or bad debt"
  },
  {
   "project": "Catalog",
@@ -1401,7 +1613,9 @@
   "closing": "2026-03-09",
   "link": "",
   "linkKind": "none",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/catalog.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "ZeroLend",
@@ -1413,7 +1627,9 @@
   "closing": "gradual; markets set to 0% LTV, no cutoff",
   "link": "https://x.com/zerolendxyz/status/2023402141545791866",
   "linkKind": "X post",
-  "linkNote": "Founder notice posted by ZeroLend"
+  "linkNote": "Founder notice posted by ZeroLend",
+  "logo": "logos/zerolend.png",
+  "reasonGroup": "Weak usage or revenue"
  },
  {
   "project": "Polynomial",
@@ -1425,7 +1641,9 @@
   "closing": "2026-03-03 (chain off)",
   "link": "https://x.com/polynomialfi/status/2022344918111494169",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/polynomial.png",
+  "reasonGroup": "Refocus or owner decision"
  },
  {
   "project": "aelf ETransfer",
@@ -1437,7 +1655,9 @@
   "closing": "2026-02-12 (service off)",
   "link": "https://aelf.com/posts/etransfer-service-sunset-announcement",
   "linkKind": "Official site",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/aelf-etransfer.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "ICON Network",
@@ -1449,7 +1669,9 @@
   "closing": "2026-12-31 (ICX→SODA migration closes; chain halts)",
   "link": "https://x.com/sodaholders/status/2019787072957981150",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/icon-network.png",
+  "reasonGroup": "Moving to another chain"
  },
  {
   "project": "GOAT Gaming",
@@ -1461,7 +1683,8 @@
   "closing": "2026-02-13",
   "link": "https://mightybear.notion.site/FAQ-GOAT-Gaming-Gifts-Fun-Sunset-2f6aa9982d20802e850afb0cc56b05c4",
   "linkKind": "Official site",
-  "linkNote": "studio FAQ"
+  "linkNote": "studio FAQ",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Nifty Gateway",
@@ -1473,7 +1696,9 @@
   "closing": "2026-02-23 (platform closed); 2026-04-23 (withdraw NFTs)",
   "link": "https://x.com/niftygateway/status/2016254238347891112",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/nifty-gateway.png",
+  "reasonGroup": "Refocus or owner decision"
  },
  {
   "project": "Rodeo",
@@ -1485,7 +1710,9 @@
   "closing": "2026-03-10",
   "link": "https://x.com/saturnial/status/2016212705036939476",
   "linkKind": "X post",
-  "linkNote": "founder"
+  "linkNote": "founder",
+  "logo": "logos/rodeo.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Forgotten Runiverse",
@@ -1497,7 +1724,9 @@
   "closing": "immediate (2026-01-27)",
   "link": "https://x.com/RuniverseGame/status/2015967471161745673",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/forgotten-runiverse.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "RCADE L3",
@@ -1509,7 +1738,8 @@
   "closing": "2026-02-20",
   "link": "",
   "linkKind": "none",
-  "linkNote": ""
+  "linkNote": "",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Entropy",
@@ -1521,19 +1751,23 @@
   "closing": "testnet only; nothing to withdraw",
   "link": "https://x.com/__tux/status/2015111615801131117",
   "linkKind": "X post",
-  "linkNote": "Founder post"
+  "linkNote": "Founder post",
+  "logo": "logos/entropy.png",
+  "reasonGroup": "Weak usage or revenue"
  },
  {
   "project": "Slingshot",
   "category": "Trading",
   "group": "Trading",
   "chain": "Multichain",
-  "announced": "2026-01-21",
-  "announcedNote": "",
-  "closing": "2026-02-28 (export keys; infra off)",
-  "link": "https://x.com/slingshotcrypto/status/2015912783112499513",
-  "linkKind": "X post",
-  "linkNote": ""
+  "announced": "2026-01-06",
+  "announcedNote": "app sunset date; Magic Eden announced it earlier (trading off Oct 22, 2025)",
+  "closing": "2026-01-06 (app sunset; withdrawals closed Jan 5)",
+  "link": "https://help.magiceden.io/en/articles/12315884-slingshot-is-sunsetting-what-this-means-for-you",
+  "linkKind": "Official site",
+  "linkNote": "Magic Eden (owner)",
+  "logo": "logos/slingshot.png",
+  "reasonGroup": "Refocus or owner decision"
  },
  {
   "project": "Bloktopia",
@@ -1545,7 +1779,9 @@
   "closing": "week of 2026-01-05 (all activity ends)",
   "link": "https://x.com/bloktopia/status/2008213795563270311",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/bloktopia.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Pryzm",
@@ -1557,7 +1793,9 @@
   "closing": "2026-02-09 (chain off)",
   "link": "https://x.com/Pryzm_Zone/status/2000705996969091570",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/pryzm.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Sound xyz",
@@ -1569,7 +1807,9 @@
   "closing": "2026-01-16 (offline); NFTs stay in wallets",
   "link": "https://paragraph.com/@soundxyz/sunsetting-sound",
   "linkKind": "Official site",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/sound-xyz.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Rage Trade",
@@ -1581,7 +1821,9 @@
   "closing": "distributions completed 2025-10-14",
   "link": "https://x.com/rage_trade/status/1975111275668443509",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/rage-trade.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Kinto",
@@ -1593,7 +1835,9 @@
   "closing": "2025-09-30",
   "link": "",
   "linkKind": "none",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/kinto.png",
+  "reasonGroup": "Exploit or bad debt"
  },
  {
   "project": "Pirate Nation",
@@ -1605,7 +1849,9 @@
   "closing": "2025-09-18 (game + Apex/Boss chains off)",
   "link": "https://x.com/PirateNation/status/1957529124102357014",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/pirate-nation.png",
+  "reasonGroup": "Refocus or owner decision"
  },
  {
   "project": "Nyan Heroes",
@@ -1617,7 +1863,9 @@
   "closing": "2025-05-16 (studio closed)",
   "link": "https://x.com/nyanheroes/status/1923349230636421330",
   "linkKind": "X post",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/nyan-heroes.png",
+  "reasonGroup": "Funding ran out"
  },
  {
   "project": "Amplifi",
@@ -1629,7 +1877,8 @@
   "closing": "2026-11-25",
   "link": "",
   "linkKind": "none",
-  "linkNote": ""
+  "linkNote": "",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Corn Network",
@@ -1641,7 +1890,9 @@
   "closing": "2026-06-30",
   "link": "",
   "linkKind": "none",
-  "linkNote": ""
+  "linkNote": "",
+  "logo": "logos/corn-network.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Gifts.Fun",
@@ -1653,7 +1904,9 @@
   "closing": "2026-03-02",
   "link": "https://mightybear.notion.site/FAQ-GOAT-Gaming-Gifts-Fun-Sunset-2f6aa9982d20802e850afb0cc56b05c4",
   "linkKind": "Official site",
-  "linkNote": "studio FAQ"
+  "linkNote": "studio FAQ",
+  "logo": "logos/gifts-fun.png",
+  "reasonGroup": "Not stated"
  },
  {
   "project": "Ember Sword",
@@ -1665,7 +1918,8 @@
   "closing": "2025-05-21",
   "link": "",
   "linkKind": "none",
-  "linkNote": ""
+  "linkNote": "",
+  "reasonGroup": "Funding ran out"
  },
  {
   "project": "Blank Space",
@@ -1677,6 +1931,7 @@
   "closing": "",
   "link": "",
   "linkKind": "none",
-  "linkNote": ""
+  "linkNote": "",
+  "reasonGroup": "Not stated"
  }
 ]

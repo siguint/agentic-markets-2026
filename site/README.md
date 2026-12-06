@@ -16,6 +16,8 @@ UNISWAP_API_KEY=<your key> node site/server.mjs
 
 With a key, the swap card lets the user connect a browser wallet (MetaMask, Rabby or any EIP-1193 wallet), get a quote, and confirm the approval and the swap in that wallet. Without a key, the card only shows prices, read straight from the Uniswap pools onchain. Any static file server works too (for example `python3 -m http.server 8731 --directory site`); it just has no API quotes or swaps. The site must be served over HTTP: opening `index.html` as a file won't load the data.
 
+To run the site with the shutdown-risk agent built in, use `agent-test/server.py` with `SITE_DIR=../site` instead (see [`../agent-test/README.md`](../agent-test/README.md)). It serves the same swap card endpoints, so wallet swaps work there too when `UNISWAP_API_KEY` is set.
+
 To refresh the stored price snapshot (shown where live prices can't run, such as the Claude artifact copy):
 
 ```bash

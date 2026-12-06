@@ -1,0 +1,262 @@
+{
+ "type": "result",
+ "entity": {
+  "id": "llama:barterswap-superposition",
+  "kind": "protocol",
+  "name": "BarterSwap Superposition",
+  "slug": "barterswap-superposition",
+  "logo": "https://icons.llamao.fi/icons/protocols/barterswap?w=48&h=48",
+  "category": "Dexs",
+  "chains": [
+   "Superposition"
+  ],
+  "domain": "barterswap.xyz",
+  "gecko_id": null,
+  "twitter": "BarterDeFi",
+  "symbol": null,
+  "tvl": 0,
+  "dead": false
+ },
+ "result": {
+  "score": 17,
+  "max": 50,
+  "pct": 34,
+  "band": "elevated",
+  "announced": false,
+  "blocks": {
+   "numbers": 1.8,
+   "runway": 15.0,
+   "events": 0.0
+  },
+  "block_max": {
+   "numbers": 10,
+   "runway": 15,
+   "events": 25
+  },
+  "drivers": [
+   {
+    "points": 15.0,
+    "block": "runway",
+    "text": "25 months since the last raise on Nov 19, 2024, 136% of an 18-month runway for $3.0M",
+    "source": null,
+    "tags": []
+   },
+   {
+    "points": 0.8,
+    "block": "numbers",
+    "text": "DEX volume under $1M a month, $626k",
+    "source": "https://defillama.com/protocol/barterswap-superposition",
+    "tags": [
+     "not backtested",
+     "weight \u00d70.17"
+    ]
+   },
+   {
+    "points": 0.5,
+    "block": "numbers",
+    "text": "DEX volume down 52% vs the prior 90 days",
+    "source": "https://defillama.com/protocol/barterswap-superposition",
+    "tags": [
+     "not backtested",
+     "weight \u00d70.17"
+    ]
+   },
+   {
+    "points": 0.5,
+    "block": "numbers",
+    "text": "DEX volume in the last 30 days $54k, under a quarter of the 90-day average $626k",
+    "source": "https://defillama.com/protocol/barterswap-superposition",
+    "tags": [
+     "not backtested",
+     "weight \u00d70.17"
+    ]
+   }
+  ],
+  "runway": {
+   "last_raise": "2024-11-19",
+   "months_since": 25,
+   "total_m": 3,
+   "expected_months": 18,
+   "used": 1.36
+  },
+  "coverage": [
+   "raises",
+   "volume"
+  ]
+ },
+ "actions": {
+  "swap": {
+   "symbol": "",
+   "chains": [],
+   "solana": null
+  },
+  "checklist": [],
+  "watch": true
+ },
+ "summary": "BarterSwap Superposition scores 17 of a possible 50, elevated, almost all from runway: 25 months since the $3.0M seed in November 2024, against an expected 18. DEX volume fell to $54k in the last 30 days from a $626k monthly average, but with no TVL, revenue or token data on-chain numbers are capped at 10 points and add 1.8. No shutdown, exploit or layoff news about Barter. The Superposition chain wind-down in the news is a different project.",
+ "events": [],
+ "activity": {},
+ "charts": {
+  "tvl": {
+   "series": [],
+   "source": null
+  },
+  "second": {
+   "metric": "DEX volume",
+   "kind": "bar",
+   "data": [
+    [
+     "2025-11",
+     564745
+    ],
+    [
+     "2025-12",
+     1537081
+    ],
+    [
+     "2026-01",
+     1156668
+    ],
+    [
+     "2026-02",
+     1070559
+    ],
+    [
+     "2026-03",
+     889164
+    ],
+    [
+     "2026-04",
+     1644936
+    ],
+    [
+     "2026-05",
+     1530636
+    ],
+    [
+     "2026-06",
+     426776
+    ],
+    [
+     "2026-07",
+     410352
+    ],
+    [
+     "2026-08",
+     2815296
+    ],
+    [
+     "2026-09",
+     1440038
+    ],
+    [
+     "2026-10",
+     705815
+    ],
+    [
+     "2026-11",
+     47960
+    ],
+    [
+     "2026-12",
+     6672
+    ]
+   ],
+   "source": "https://defillama.com/protocol/barterswap-superposition",
+   "why": "Monthly. For exchanges, volume shows usage better than fees"
+  }
+ },
+ "data": {
+  "has_revenue_data": false,
+  "volume_ann": 7514956.0,
+  "volume_ann_1y_ago": 4087992.0,
+  "volume_chg90": -0.515032468169423,
+  "volume_30d": 54332.0,
+  "volume_label": "DEX volume",
+  "volume_source": "https://defillama.com/protocol/barterswap-superposition",
+  "raises": [
+   {
+    "date": "2024-11-19",
+    "amount_m": 3,
+    "round": "Seed",
+    "lead": "Maven 11",
+    "source": "DefiLlama"
+   }
+  ],
+  "hacks": [],
+  "hallmarks": [],
+  "twitter": "BarterDeFi",
+  "chains_count": 1,
+  "risky_category": false
+ },
+ "costs": {
+  "x_credits": 0,
+  "x_usd": 0,
+  "x_calls": [],
+  "claude_usd": 0,
+  "claude_tokens": {
+   "input_tokens": 0,
+   "output_tokens": 0
+  }
+ },
+ "posts_reviewed": [
+  {
+   "date": "2026-07",
+   "author": "Fluidity (Superposition chain team) \u00b7 Notion",
+   "official": false,
+   "text": "The team are moving back to Arbitrum One. Move all assets except USDC off Superposition before the expiration in two months (by the 8th of September 12pm UTC 2026). Superposition is transitioning to a product hub on Arbitrum One.",
+   "url": "https://fluidity.notion.site/The-next-month-of-Superposition-user-edition-35a58f1b62ca80be9be7d6c5999ef960",
+   "verdict": {
+    "type": "official_sunset",
+    "about_project": false,
+    "dropped": "Different project: Fluidity's Superposition chain is winding down, not Barter's Superposition liquidity product (which runs on Ethereum). No points."
+   }
+  },
+  {
+   "date": "2026-05-14",
+   "author": "heyAura blog",
+   "official": false,
+   "text": "After a successful vote (with 99.95% of the community voting in favor), we will be going ahead with integrating Barter as a swap/quote provider, alongside other services we already use, like Socket and Li.Fi.",
+   "url": "https://blog.heyaura.com/barter-swap-provider-for-aura/",
+   "verdict": {
+    "type": "none",
+    "about_project": true,
+    "dropped": null
+   }
+  },
+  {
+   "date": "2025 (approx.)",
+   "author": "BeInCrypto interview (via CoinStats)",
+   "official": false,
+   "text": "Superposition v1 is currently in active development. For updates and launch announcements, follow @BarterDeFi on X.",
+   "url": "https://coinstats.app/news/be1f12d0c9614e1b518b33164dd4f7b87620a3eeac5148aca3cd86ff0df0ac6c_Barter-CoFounder-Nikita-Ovchinnik-on-Liquidity-Without-Lockups-and-What-DeFi-Needs-Next/",
+   "verdict": {
+    "type": "none",
+    "about_project": true,
+    "dropped": null
+   }
+  },
+  {
+   "date": "2024-11-19",
+   "author": "The Block",
+   "official": false,
+   "text": "The decentralized finance liquidity solver system Barter announced Tuesday that it has raised $3 million in seed funding.",
+   "url": "https://www.theblock.co/news/business/2024-11-19-maven-11-leads-3-million-seed-round-for-defi-liquidity-infrastructure-firm-barter-327123",
+   "verdict": {
+    "type": "none",
+    "about_project": true,
+    "dropped": null
+   }
+  }
+ ],
+ "notes": [
+  "Example run, no twitterapi.io or Anthropic calls. Posts found by web search and classified by Claude with the same labels and quote check",
+  "X activity needs twitterapi.io and isn't shown"
+ ],
+ "seconds": 0.8,
+ "example": {
+  "title": "Example report",
+  "generated": "Dec 5, 2026",
+  "note": "No credits used: news was found by web search and classified by Claude in a dev session instead of twitterapi.io + Sonnet. Numbers are live DefiLlama data from 2026-12-05."
+ }
+}
