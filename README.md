@@ -14,14 +14,14 @@ Where the code is:
 | What | Where |
 |---|---|
 | **Uniswap Trading API, swaps**: server-side proxy for `/v1/quote`, `/v1/check_approval` and `/v1/swap`, all with `x-permit2-disabled: true` | [`site/server.mjs` L102-L169](site/server.mjs#L102-L169) (`swapQuote` L111, `swapApproval` L138, `swapTx` L156; header at [L34](site/server.mjs#L34)) |
-| **Wallet swap in the page**: connect (EIP-1193), switch or add the chain, quote, approve, swap, wait for receipts | [`site/page.html` L957-L1150](site/page.html#L957-L1150) (`sdActions.swap` at [L1059](site/page.html#L1059), form at [L1090](site/page.html#L1090)) |
-| Checks before anything reaches the wallet: approval is `approve()` on the token, spender = the swap's router, swap from the user, right chain, no ETH sent, price not >2% worse than shown | [`site/page.html` L1016-L1030](site/page.html#L1016-L1030), [L1066-L1077](site/page.html#L1066-L1077) |
+| **Wallet swap in the page**: connect (EIP-1193), switch or add the chain, quote, approve, swap, wait for receipts | [`site/page.html` L957-L1147](site/page.html#L957-L1147) (`sdActions.swap` at [L1063](site/page.html#L1063), form at [L1097](site/page.html#L1097)) |
+| Checks before anything reaches the wallet: approval is `approve()` on the token, spender = the swap's router, swap from the user, right chain, no ETH sent, price not >2% worse than shown | [`site/page.html` L1020-L1034](site/page.html#L1020-L1034), [L1072-L1090](site/page.html#L1072-L1090) |
 | **Uniswap Trading API, prices**: proxy for `POST /v1/quote` (keeps the `x-api-key` off the browser, only quotes listed pairs) | [`site/server.mjs` L63-L96](site/server.mjs#L63-L96) |
 | **Uniswap Trading API**: snapshot quotes for every listed token | [`site/scripts/uniswap-snapshot.mjs` L21-L33](site/scripts/uniswap-snapshot.mjs#L21-L33) and [`site/uniswap-lib.js` L92](site/uniswap-lib.js#L92) (`apiPrice`) |
 | **Uniswap v2/v3/v4 pools read onchain** (no key): v2 `getReserves`, v3 `slot0`, v4 `StateView.getSlot0(poolId)` | [`site/uniswap-lib.js` L58-L90](site/uniswap-lib.js#L58-L90) (`poolPrice`, `onchainPrice`) |
 | ETH → USD from the Uniswap v3 USDC/WETH 0.05% pool | [`site/uniswap-lib.js` L27](site/uniswap-lib.js#L27), [L51](site/uniswap-lib.js#L51) |
 | v4 StateView addresses (Ethereum, OP, Base, Arbitrum, Robinhood Chain) | [`site/uniswap-lib.js` L19](site/uniswap-lib.js#L19) |
-| Swap card | [`site/page.html` L1152-L1186](site/page.html#L1152-L1186) |
+| Swap card | [`site/page.html` L1149-L1183](site/page.html#L1149-L1183) |
 | Tokens, chains, pools (v2/v3/v4 ids) and price snapshot | [`site/data/swaps.json`](site/data/swaps.json) |
 | Agent playbooks: `/check_approval` → `/quote` (with `x-permit2-disabled`) → simulate → `cast send` | `agentPlaybook` in [`site/data/profiles.json`](site/data/profiles.json), section "Optional: sell …" |
 
