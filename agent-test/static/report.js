@@ -16,6 +16,11 @@ const configReady = fetch(API + "/api/config").then((r) => r.json()).then((c) =>
 async function stream(entity, { live = false, fresh = false, x_handle = "" } = {}, h = {}) {
   try {
     const res = await fetch(API + "/api/score", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ entity, live, fresh, x_handle }) });
+    if (!res.ok) {
+      let j = {}; try { j = await res.json(); } catch (e) {}
+      if (j.limit && h.limit) return h.limit(j.limit);
+      if (h.error) h.error(j.error || "Request failed"); return;
+    }
     const reader = res.body.getReader(); const dec = new TextDecoder(); let buf = "";
     for (;;) {
       const { value, done } = await reader.read();
@@ -26,7 +31,8 @@ async function stream(entity, { live = false, fresh = false, x_handle = "" } = {
         const line = buf.slice(0, nl); buf = buf.slice(nl + 1);
         if (!line.trim()) continue;
         const ev = JSON.parse(line);
-        if (h[ev.type]) h[ev.type](ev.type === "step" || ev.type === "error" ? ev.text : ev);
+        if (ev.type === "limit" && !h.limit && h.error) h.error(ev.title + ". " + ev.text);
+        else if (h[ev.type]) h[ev.type](ev.type === "step" || ev.type === "error" ? ev.text : ev);
       }
     }
   } catch (e) { if (h.error) h.error("Request failed: " + e.message); }
@@ -225,5 +231,24 @@ function renderPremade(ev, box, onLive, opts = {}) {
 }
 
 
-window.SR = { API, esc, safeUrl, money, pct, logo, stream, render, renderPremade, configReady, get config() { return config; } };
+// Usage-limit card: says plainly that a limit was hit (not a broken check), why, and when to try again.
+function fwait(s) {
+  if (s <= 90) return "a minute or two";
+  if (s < 3600) return `about ${Math.ceil(s / 60)} min`;
+  const h = Math.round(s / 3600);
+  return `about ${h} hour${h > 1 ? "s" : ""}`;
+}
+function limitCard(n) {
+  return `<section class="sd-card ag-limit" role="status">
+    <svg class="ag-limit-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/>${n.retry_in ? '<path d="M12 7v5l3 2"/>' : '<path d="M12 11v5M12 8h.01"/>'}</svg>
+    <div class="ag-limit-body">
+      <h2>${esc(n.title)}</h2>
+      <p>${esc(n.text)}</p>
+      ${n.retry_in ? `<p class="ag-limit-when">Try again in ${fwait(n.retry_in)}</p>` : ""}
+      <a class="sd-btn" href="./">Browse all shutdowns</a>
+    </div>
+  </section>`;
+}
+
+window.SR = { API, esc, safeUrl, money, pct, logo, stream, render, renderPremade, configReady, limitCard, get config() { return config; } };
 })();
