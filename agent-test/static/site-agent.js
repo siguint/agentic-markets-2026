@@ -150,7 +150,7 @@
       const empty = tb.querySelector("td.sd-empty");
       if (empty) empty.textContent = `No shutdown announced for “${q}” in this list.`;
       const tr = tb.insertRow(); tr.className = "ag-fallback";
-      const td = tr.insertCell(); td.colSpan = 7;
+      const td = tr.insertCell(); td.colSpan = document.querySelectorAll("#all thead th").length || 8;
       td.innerHTML = `<button type="button" class="ag-fallback-btn"><span class="ag-spark" aria-hidden="true">◆</span><span>${empty ? "Check shutdown risk for" : "Not here? Check shutdown risk for"} <b>${esc(q)}</b></span><span class="sd-muted">runway, volume, news</span><span aria-hidden="true">→</span></button>`;
       td.querySelector("button").onclick = () => showCheck(q, { run: true });
     };
